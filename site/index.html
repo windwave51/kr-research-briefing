@@ -457,7 +457,7 @@ section > h2 { font-family: var(--font-display); font-weight: 700; letter-spacin
 <div class="termbar">
   <div class="termbar-inner">
     <nav class="keys" aria-label="바로 가기">
-      <span class="keys-label" aria-hidden="true">바로 가기</span><a href="#nkis">레포트 길잡이</a><a href="#issues">주요 이슈</a><a href="#first">먼저 볼 것</a><a href="#ledger">따라가는 것</a><a href="#all">자료 카드</a><a href="#method">만드는 방법</a>
+      <span class="keys-label" aria-hidden="true">바로 가기</span><a href="#topic">주제 찾기</a><a href="#issues">주요 이슈</a><a href="#all">자료 찾기</a><a href="#fresh">최근 자료</a><a href="#curator">정리자 노트</a>
     </nav>
   </div>
 </div>
@@ -467,10 +467,11 @@ section > h2 { font-family: var(--font-display); font-weight: 700; letter-spacin
   <header class="masthead">
     <div class="kicker"><span class="orgs">한국개발연구원 · 한국은행 · 세종연구소 · 통일연구원 · 국회예산정책처 · 에너지경제연구원 · 자본시장연구원</span><span class="badge">초안</span></div>
     <h1>국내 연구기관 리포트 브리핑</h1>
-    <p class="lede">KDI·한국은행 등 국내 연구기관 7곳의 새 보고서를 이슈별로 묶어, 기관마다 어디서 다르게 보는지와 직전보다 무엇이 바뀌었는지 보여 줍니다. 수치마다 원문 위치(쪽수 등)를 달고 원문과 대조했습니다.</p>
+    <p class="lede">국책·민간 연구기관 보고서로 레포트 주제를 찾고, 믿을 만한 자료를 모아 출처 표기까지 챙기는 곳입니다. 연구기관 7곳의 새 보고서는 이슈별로 묶어 기관마다 어디서 다르게 보는지 정리했습니다.</p>
+    <p class="tiers">자료는 확인한 정도에 따라 세 가지로 나눠 보여 줍니다. <span class="tier t1">원문 대조</span> 원문을 읽고 수치마다 쪽수를 달았습니다 · <span class="tier t2">초록 요약</span> NKIS 초록을 읽고 세 줄로 요약했습니다 · <span class="tier t3">목록</span> 제목·기관·연도만 있습니다.</p>
     <p class="period">수록 <b>2026-10-26 ~ 2026-11-27</b> 발간 보고서 39건 · 마지막 정리 <b>2026-11-28</b><span id="fresh-count" hidden></span>
       <span class="cadence">주요 이슈는 매일이 아니라 새 보고서를 정리할 때 바뀝니다.</span></p>
-    <p class="route">처음이라면 <a href="#issues">이슈 한 장</a> → <a href="#first">먼저 볼 것</a> → <a href="#all">자료 카드</a> 순서로 보세요.</p>
+    <p class="route">처음이라면 <a href="#topic">주제 찾기</a> → <a href="#issues">주요 이슈</a> → <a href="#all">자료 찾기</a>에서 인용 복사 순서로 쓰세요.</p>
     <details class="how">
       <summary>왜 만들었나요?</summary>
       <ol class="why-flow" aria-label="이 사이트를 만든 생각의 흐름">
@@ -486,23 +487,18 @@ section > h2 { font-family: var(--font-display); font-weight: 700; letter-spacin
     </details>
   </header>
 
-  <section class="nkis" id="nkis-section" aria-labelledby="nkis">
-    <h2 id="nkis">레포트 작성 길잡이<small>주제 찾기부터 출처 표기까지</small></h2>
-    <p class="lead">레포트 주제가 막막하거나, 구글링한 자료의 출처가 불안할 때 쓰세요. 국책연구기관 보고서 3,755건(2024년 이후)에서 주제를 뽑고, 제목으로 찾고, 인용문을 바로 복사할 수 있습니다. 목록만 옮겼으니 내용은 원문에서 확인하세요.</p>
-    <p class="meta" id="nkis-meta">목록을 불러오는 중입니다.</p>
-    <div class="nkis-tools">
-      <div class="nkis-draw"><button type="button" class="nkis-btn" id="nkis-draw">주제 뽑기</button>
-        <span class="meta">최근 2년 자료 가운데 하나를 무작위로 보여 줍니다. 레포트 주제를 처음 찾을 때 씁니다.</span></div>
-      <div class="nkis-pick" id="nkis-pick" hidden></div>
-      <div class="nkis-search">
-        <label for="nkis-q">제목 검색</label>
-        <input id="nkis-q" type="search" placeholder="예: 저출생, 최저임금, 공급망" autocomplete="off">
-        <select id="nkis-class" aria-label="분류"><option value="">모든 분류</option></select>
-      </div>
-      <p class="meta" id="nkis-count" aria-live="polite"></p>
-      <ol class="nkis-list" id="nkis-list"></ol>
+  <section class="topicfind" id="topic-section" aria-labelledby="topic">
+    <h2 id="topic">주제 찾기<small>요즘 많이 나오는 낱말과 주제 뽑기</small></h2>
+    <p class="lead">레포트 주제가 막막하거나, 구글링한 자료의 출처가 불안할 때 쓰세요. 국책연구기관 보고서 3,755건(2024년 이후)에서 주제를 뽑고, 아래 자료 찾기에서 같은 낱말로 원문 대조 카드와 NKIS 목록을 함께 찾고, 인용문을 바로 복사할 수 있습니다.</p>
+    <div class="trend" id="trend" hidden>
+      <div><h3>올해 많이 나온 낱말<small id="trend-latest"></small></h3><p class="words" id="trend-top"></p></div>
+      <div><h3>작년보다 늘어난 낱말<small id="trend-base"></small></h3><p class="words" id="trend-rise"></p></div>
+      <p class="meta">NKIS 보고서 제목의 낱말을 해마다 센 것입니다(같은 해 같은 시리즈는 한 번). 올해 자료는 등록이 늦게 몰리므로 건수보다 비중으로 견줬습니다. 낱말을 누르면 자료 찾기로 갑니다.</p>
     </div>
-    <p class="meta nkis-credit">목록 출처: <a href="https://www.nkis.re.kr/" target="_blank" rel="noopener">국가정책연구포털(NKIS)</a>, 경제·인문사회연구회. 제목·기관·연도·분류만 옮겼고 요약하거나 원문과 대조하지 않았습니다. 원문 대조를 거친 자료는 아래 자료 카드입니다.</p>
+    <div class="nkis-draw"><button type="button" class="nkis-btn" id="nkis-draw">주제 뽑기</button>
+      <span class="meta">최근 2년 NKIS 자료 가운데 하나를 무작위로 보여 줍니다.</span></div>
+    <div class="nkis-pick" id="nkis-pick" hidden></div>
+    <p class="meta" id="nkis-meta">NKIS 목록을 불러오는 중입니다.</p>
   </section>
 
   <section aria-labelledby="issues">
@@ -533,56 +529,16 @@ section > h2 { font-family: var(--font-display); font-weight: 700; letter-spacin
     <p class="caption">보고서들이 말한 내용을 정리자가 이슈별로 묶은 것이며, 기관의 공식 의견이나 정리자의 판단이 아닙니다.</p>
   </section>
 
-  <section aria-labelledby="first">
-    <h2 id="first">먼저 볼 것<small>우선순위 기준 번호는 아래 “만드는 방법”에 있습니다</small></h2>
-    <ol class="priority"><li><div class="body">
-  <a class="title" href="#2026-10-27-sejong-us-army-mdtf">[세종포커스] 미 육군 다영역임무부대(MDTF), 거부방어와 확장억제의 새로운 선택지</a>
-  <span class="src">세종연구소 · 세종포커스 · <time>2026-10-27</time><span class="criteria"><span class="crit">3 한국 영향</span><span class="crit">5 관심 주제 · 안보·국방</span></span></span>
-  <span class="sum">미 육군 다영역임무부대 일부의 주한미군 이전이 추진되면서 한국은 이미 미국의 인도-태평양 거부방어 작전체계에 연결되고 있으므로, 배치 여부보다 한반도 방위를 우선에 둔 채 어디까지 연계할지를 정해야 한다는 분석이다.</span>
-  <span class="ask"><b>질문</b> 다영역효과대대가 실제로 이전된다면, 한미가 공개하는 합의에 "한반도 외 임무" 범위가 적힐까, 아니면 모호하게 남을까?</span>
-</div></li><li><div class="body">
-  <a class="title" href="#2026-11-24-sejong-takaichi-stability-korea-japan">[세종정책브리프 2026-32] 다카이치 정권의 정치적 안정성 평가와 한일관계 전망</a>
-  <span class="src">세종연구소 · 세종정책브리프 · <time>2026-11-24</time><span class="criteria"><span class="crit">3 한국 영향</span><span class="crit">5 관심 주제 · 안보·국방</span><span class="crit">6 추적 질문 <a href="#q2">Q2</a></span></span></span>
-  <span class="sum">다카이치 총리의 압승은 조직 지배가 아니라 개인 인기와 야권 분산에서 나와 지지율이 떨어지면 취약하며, 2027년 9월 총재선거까지는 버틸 가능성이 높다고 본다. 한일은 비핵화의 목표가 아니라 순서에서 갈린다고 짚는다.</span>
-  <span class="ask"><b>질문</b> 2027년 9월 자민당 총재선거 전에 지지율이 40%를 밑돌면, 이 글의 "2027년 전후 교체" 시나리오가 힘을 얻을까?</span>
-</div></li><li><div class="body">
-  <a class="title" href="#2026-11-26-bok-economic-outlook-2026-nov">경제전망보고서(2026년 11월)</a>
-  <span class="src">한국은행 (BOK) · 경제전망보고서 · <time>2026-11-26</time><span class="criteria"><span class="crit">1 견해차</span><span class="crit">2 논조 변화</span><span class="crit">3 한국 영향</span><span class="crit outside" title="관심 장부 밖에서 고른 칸">관심 밖</span></span></span>
-  <span class="sum">반도체 경기 호조와 그 파급으로 2026년 3.9%, 2027년 4.1% 성장을 전망하며 8월 전망(3.3%, 2.9%)을 크게 올렸다. 소비자물가는 2026년 2.7%, 2027년 2.4%로 근원물가 중심의 높은 오름세가 이어진다고 본다.</span>
-  <span class="ask"><b>질문</b> 2027년 4.1%와 시장참가자 중윗값 2.7%의 차이는 시장 전망이 따라 올라가며 좁혀질까, 한국은행이 다음 호에서 내리며 좁혀질까?</span>
-</div></li></ol>
-  </section>
 
   <!-- 2026-11-27 피드백("주요 이슈만 알고 싶은 사람은 위쪽 몇 항목만 볼 것"): 핵심은 위에서 끝나고, 아래는 찾아볼 때 -->
-  <p class="browse-divider"><span>여기부터는 자료를 찾아볼 때 보면 됩니다</span></p>
 
-  <section aria-labelledby="ledger">
-    <h2 id="ledger">정리자가 따라가는 것<small>2026-11-28 갱신</small></h2>
-    <div class="issues">
-      <article class="issue-box"><h3>관심 주제</h3><h4>더 볼 주제</h4><ul class="ledger-list"><li><span class="tag">안보·국방</span> 핵 의제와 확장억제가 한반도에 미치는 영향을 더 따라간다 <time>11.24</time></li><li><span class="tag">국제질서</span> 강대국 간 핵 군비통제·정상회의 흐름을 더 따라간다 <time>11.24</time></li></ul></article>
-      <article class="issue-box"><h3>추적 질문</h3><ol class="questions"><li id="q1"><p class="q"><b>Q1</b> 외국인 인구 증가는 지방재정(세입과 공공서비스 비용)에 어떤 영향을 주는가? <time>11.24 추가</time></p>
-  <dl><dt>왜</dt><dd>국회예산정책처는 2045년 비수도권 외국인이 수도권보다 많아진다고 전망했다(NABO 지역인구전망 카드의 "질문으로" 반응)</dd><dt>답이 될 자료</dt><dd>외국인 납세 현황(지방세 항목별), 외국인 인구와 지방재정을 함께 다룬 분석, 외국인 증가에 따른 교육·복지 수요 분석</dd></dl>
-  <p class="empty">아직 답이나 단서가 된 자료가 없습니다.</p>
-</li><li id="q2"><p class="q"><b>Q2</b> 북미대화가 재개되면 첫 합의는 시험 유예에 그치는가, 핵물질 생산 중단과 검증까지 들어가는가? <time>11.24 추가</time></p>
-  <dl><dt>왜</dt><dd>세종연구소 2026-28과 2026-30 브리프가 북미 협상의 초기 목표를 다르게 강조했다(세종 2026-30 카드의 "정리자의 질문")</dd><dt>답이 될 자료</dt><dd>북미 협상 동향과 합의문을 다룬 분석</dd></dl>
-  <ul class="q-log"><li><time>11.28</time> <a href="#2026-11-24-sejong-takaichi-stability-korea-japan">세종 2026-32</a>: 한국은 핵물질 생산·핵실험 중단을 첫 단계로 보지만, 일본은 미사일 사거리·배치·검증이 빠진 중간합의를 불충분하다고 볼 수 있다고 짚음</li></ul>
-</li><li id="q3"><p class="q"><b>Q3</b> 러·우 휴전 논의가 진전돼도 발트 3국은 국방비를 GDP 대비 5% 안팎으로 유지하는가? <time>11.24 추가</time></p>
-  <dl><dt>왜</dt><dd>세종연구소는 종전 뒤에도 발트 3국의 방위투자가 이어진다고 전망했다(세종 2026-31 카드의 "정리자의 질문")</dd><dt>답이 될 자료</dt><dd>발트 3국과 NATO의 국방예산, 휴전 이후 유럽 안보를 다룬 분석</dd></dl>
-  <p class="empty">아직 답이나 단서가 된 자료가 없습니다.</p>
-</li><li id="q4"><p class="q"><b>Q4</b> 미 육군 다영역효과대대가 주한미군에 배치되면, 한미 합의에 한반도 밖 임무 범위가 명시되는가? <time>11.28 추가</time></p>
-  <dl><dt>왜</dt><dd>세종연구소는 이 부대의 배치로 한국이 미국의 인도-태평양 작전체계에 더 깊이 연결되며, 대만해협 위기 때 활용 범위가 쟁점이 된다고 봤다(세종포커스 MDTF 카드의 "정리자의 질문")</dd><dt>답이 될 자료</dt><dd>주한미군 전력 조정과 한미 국방 협의 결과를 다룬 분석</dd></dl>
-  <p class="empty">아직 답이나 단서가 된 자료가 없습니다.</p>
-</li></ol></article>
-    </div>
-    <p class="caption">“먼저 볼 것”의 기준 5는 관심 주제를, 기준 6은 추적 질문을 근거로 합니다. 정리자의 관심사일 뿐 기관의 의견이나 자료의 중요도 평가가 아니며, 관심사만 보지 않도록 세 칸 중 한 칸은 관심 밖 자료로 채웁니다.</p>
-  </section>
 
   <section aria-labelledby="all">
-    <h2 id="all">자료 카드<small>노트를 쓴 자료만 싣습니다</small></h2>
+    <h2 id="all">자료 찾기<small>원문 대조 카드 먼저, 그다음 NKIS 목록</small></h2>
     <div class="filters" id="filters"><div class="filter-row"><span>기관</span><button class="chip" type="button" data-group="org" data-value="all" aria-pressed="true">전체</button><button class="chip" type="button" data-group="org" data-value="sejong" aria-pressed="false">세종연구소</button><button class="chip" type="button" data-group="org" data-value="kinu" aria-pressed="false">통일연구원</button><button class="chip" type="button" data-group="org" data-value="bok" aria-pressed="false">한국은행</button><button class="chip" type="button" data-group="org" data-value="nabo" aria-pressed="false">국회예산정책처</button><button class="chip" type="button" data-group="org" data-value="kcmi" aria-pressed="false">자본시장연구원</button><button class="chip" type="button" data-group="org" data-value="kdi" aria-pressed="false">한국개발연구원</button><button class="chip" type="button" data-group="org" data-value="keei" aria-pressed="false">에너지경제연구원</button></div><div class="filter-row"><span>분야</span><button class="chip" type="button" data-group="sector" data-value="all" aria-pressed="true">전체</button><button class="chip" type="button" data-group="sector" data-value="경제·금융" aria-pressed="false">경제·금융<span class="count">14</span></button><button class="chip" type="button" data-group="sector" data-value="산업·에너지·기후" aria-pressed="false">산업·에너지·기후<span class="count">6</span></button><button class="chip" type="button" data-group="sector" data-value="국제·안보" aria-pressed="false">국제·안보<span class="count">17</span></button><button class="chip" type="button" data-group="sector" data-value="인구·노동" aria-pressed="false">인구·노동<span class="count">5</span></button></div><div class="filter-row" id="topic-row" hidden><span>세부 주제</span><button class="chip" type="button" data-group="topic" data-value="all" aria-pressed="true">전체</button><button class="chip" type="button" data-group="topic" data-value="성장전망" aria-pressed="false" data-sector="경제·금융" title="주제로 다룬 자료 5건, 관련 자료 1건">성장전망<span class="count">5</span></button><button class="chip" type="button" data-group="topic" data-value="물가" aria-pressed="false" data-sector="경제·금융" title="주제로 다룬 자료 3건, 관련 자료 3건">물가<span class="count">3</span></button><button class="chip" type="button" data-group="topic" data-value="재정" aria-pressed="false" data-sector="경제·금융" title="주제로 다룬 자료 4건, 관련 자료 3건">재정<span class="count">4</span></button><button class="chip" type="button" data-group="topic" data-value="금융안정" aria-pressed="false" data-sector="경제·금융" title="주제로 다룬 자료 4건, 관련 자료 2건">금융안정<span class="count">4</span></button><button class="chip" type="button" data-group="topic" data-value="환율" aria-pressed="false" data-sector="경제·금융" title="주제로 다룬 자료 1건, 관련 자료 1건">환율<span class="count">1</span></button><button class="chip" type="button" data-group="topic" data-value="에너지·원자재" aria-pressed="false" data-sector="산업·에너지·기후" title="주제로 다룬 자료 3건, 관련 자료 6건">에너지·원자재<span class="count">3</span></button><button class="chip" type="button" data-group="topic" data-value="AI" aria-pressed="false" data-sector="산업·에너지·기후" title="주제로 다룬 자료 1건, 관련 자료 5건">AI<span class="count">1</span></button><button class="chip" type="button" data-group="topic" data-value="미중관계" aria-pressed="false" data-sector="국제·안보" title="주제로 다룬 자료 1건, 관련 자료 7건">미중관계<span class="count">1</span></button><button class="chip" type="button" data-group="topic" data-value="한미관계" aria-pressed="false" data-sector="국제·안보" title="주제로 다룬 자료 4건, 관련 자료 5건">한미관계<span class="count">4</span></button><button class="chip" type="button" data-group="topic" data-value="한반도·북한" aria-pressed="false" data-sector="국제·안보" title="주제로 다룬 자료 10건, 관련 자료 6건">한반도·북한<span class="count">10</span></button><button class="chip" type="button" data-group="topic" data-value="일본" aria-pressed="false" data-sector="국제·안보" title="주제로 다룬 자료 1건, 관련 자료 1건">일본<span class="count">1</span></button><button class="chip" type="button" data-group="topic" data-value="유럽" aria-pressed="false" data-sector="국제·안보" title="주제로 다룬 자료 1건, 관련 자료 1건">유럽<span class="count">1</span></button><button class="chip" type="button" data-group="topic" data-value="신흥국" aria-pressed="false" data-sector="국제·안보" title="주제로 다룬 자료 1건, 관련 자료 0건">신흥국<span class="count">1</span></button><button class="chip" type="button" data-group="topic" data-value="인구·노동" aria-pressed="false" data-sector="인구·노동" title="주제로 다룬 자료 5건, 관련 자료 5건">인구·노동<span class="count">5</span></button><button class="chip" type="button" data-group="topic" data-value="기후" aria-pressed="false" data-sector="산업·에너지·기후" title="주제로 다룬 자료 4건, 관련 자료 0건">기후<span class="count">4</span></button><button class="chip" type="button" data-group="topic" data-value="안보·국방" aria-pressed="false" data-sector="국제·안보" title="주제로 다룬 자료 6건, 관련 자료 7건">안보·국방<span class="count">6</span></button><button class="chip" type="button" data-group="topic" data-value="국제질서" aria-pressed="false" data-sector="국제·안보" title="주제로 다룬 자료 4건, 관련 자료 4건">국제질서<span class="count">4</span></button></div><div class="filter-row"><span>지역</span><button class="chip" type="button" data-group="region" data-value="all" aria-pressed="true">전체</button><button class="chip" type="button" data-group="region" data-value="미국" aria-pressed="false">미국<span class="count">18</span></button><button class="chip" type="button" data-group="region" data-value="북한" aria-pressed="false">북한<span class="count">15</span></button><button class="chip" type="button" data-group="region" data-value="중국" aria-pressed="false">중국<span class="count">8</span></button><button class="chip" type="button" data-group="region" data-value="러시아" aria-pressed="false">러시아<span class="count">5</span></button><button class="chip" type="button" data-group="region" data-value="일본" aria-pressed="false">일본<span class="count">4</span></button><button class="chip" type="button" data-group="region" data-value="유럽" aria-pressed="false">유럽<span class="count">4</span></button><button class="chip" type="button" data-group="region" data-value="중동" aria-pressed="false">중동<span class="count">3</span></button><button class="chip" type="button" data-group="region" data-value="동남아" aria-pressed="false">동남아<span class="count">2</span></button><button class="chip" type="button" data-group="region" data-value="대만" aria-pressed="false">대만<span class="count">2</span></button></div>
       <div class="filter-row"><span>보기</span><button class="chip" type="button" data-group="new" data-value="all" aria-pressed="true">전체</button><button class="chip" type="button" data-group="new" data-value="1" aria-pressed="false">새 글만<span class="count">8</span></button></div>
       <div class="filter-row"><span>형식</span><button class="chip" type="button" data-group="view" data-value="cards" aria-pressed="true">카드</button><button class="chip" type="button" data-group="view" data-value="list" aria-pressed="false">목록</button></div>
-      <div class="filter-row search-row"><label for="search">검색</label><input id="search" type="search" placeholder="제목·요약·질문·기관에서 찾기" autocomplete="off"><kbd title="어디서든 / 키를 누르면 검색창으로 갑니다">/</kbd></div>
+      <div class="filter-row search-row"><label for="search">검색</label><input id="search" type="search" placeholder="낱말로 카드와 NKIS 목록을 함께 찾기" autocomplete="off"><kbd title="어디서든 / 키를 누르면 검색창으로 갑니다">/</kbd></div>
     </div>
     <p class="filter-note" id="filter-note" aria-live="polite" hidden></p>
     <div class="cards" id="cards">
@@ -1291,6 +1247,14 @@ section > h2 { font-family: var(--font-display); font-weight: 700; letter-spacin
   <footer><a class="open" href="https://www.bok.or.kr/portal/bbs/P0002353/view.do?nttId=11065913&amp;menuNo=200433" target="_blank" rel="noopener">원문 열기</a><span>출처 한국은행 · 원문을 요약·재구성함</span><button class="fold-end" type="button" aria-controls="2026-10-26-bok-youth-employment-body">접기</button></footer>
 </article></div>
     <p class="empty" id="empty" hidden>조건에 맞는 자료가 없습니다. 거르기를 ‘전체’로 바꿔 보세요.</p>
+
+    <div class="nkis-results" id="nkis-results">
+      <h3>NKIS 목록에서 찾은 자료<small id="nkis-count"></small></h3>
+      <p class="meta" id="nkis-hint">검색하거나 주제를 고르면 국책연구기관 보고서 목록(NKIS)도 함께 나옵니다. 초록 요약이 있는 자료를 먼저 보여 줍니다.</p>
+      <ol class="nkis-list" id="nkis-list"></ol>
+      <button type="button" class="nkis-btn" id="nkis-more" hidden>더 보기</button>
+      <p class="meta nkis-credit">목록 출처: <a href="https://www.nkis.re.kr/" target="_blank" rel="noopener">국가정책연구포털(NKIS)</a>, 경제·인문사회연구회. 제목·기관·연도·분류를 옮겼고, 일부 자료는 초록을 읽고 세 줄로 새로 요약했습니다. 원문과 대조하지 않았으니 인용하기 전에 원문을 확인하세요.</p>
+    </div>
   </section>
 
 
@@ -1352,6 +1316,48 @@ section > h2 { font-family: var(--font-display); font-weight: 700; letter-spacin
     </script>
   </section>
 
+
+  <details class="curator" id="curator">
+  <summary><h2>정리자 노트</h2><small>정리자가 먼저 본 자료, 따라가는 주제와 질문, 이 페이지를 만드는 방법</small></summary>
+  <section aria-labelledby="first">
+    <h2 id="first">먼저 볼 것<small>우선순위 기준 번호는 아래 “만드는 방법”에 있습니다</small></h2>
+    <ol class="priority"><li><div class="body">
+  <a class="title" href="#2026-10-27-sejong-us-army-mdtf">[세종포커스] 미 육군 다영역임무부대(MDTF), 거부방어와 확장억제의 새로운 선택지</a>
+  <span class="src">세종연구소 · 세종포커스 · <time>2026-10-27</time><span class="criteria"><span class="crit">3 한국 영향</span><span class="crit">5 관심 주제 · 안보·국방</span></span></span>
+  <span class="sum">미 육군 다영역임무부대 일부의 주한미군 이전이 추진되면서 한국은 이미 미국의 인도-태평양 거부방어 작전체계에 연결되고 있으므로, 배치 여부보다 한반도 방위를 우선에 둔 채 어디까지 연계할지를 정해야 한다는 분석이다.</span>
+  <span class="ask"><b>질문</b> 다영역효과대대가 실제로 이전된다면, 한미가 공개하는 합의에 "한반도 외 임무" 범위가 적힐까, 아니면 모호하게 남을까?</span>
+</div></li><li><div class="body">
+  <a class="title" href="#2026-11-24-sejong-takaichi-stability-korea-japan">[세종정책브리프 2026-32] 다카이치 정권의 정치적 안정성 평가와 한일관계 전망</a>
+  <span class="src">세종연구소 · 세종정책브리프 · <time>2026-11-24</time><span class="criteria"><span class="crit">3 한국 영향</span><span class="crit">5 관심 주제 · 안보·국방</span><span class="crit">6 추적 질문 <a href="#q2">Q2</a></span></span></span>
+  <span class="sum">다카이치 총리의 압승은 조직 지배가 아니라 개인 인기와 야권 분산에서 나와 지지율이 떨어지면 취약하며, 2027년 9월 총재선거까지는 버틸 가능성이 높다고 본다. 한일은 비핵화의 목표가 아니라 순서에서 갈린다고 짚는다.</span>
+  <span class="ask"><b>질문</b> 2027년 9월 자민당 총재선거 전에 지지율이 40%를 밑돌면, 이 글의 "2027년 전후 교체" 시나리오가 힘을 얻을까?</span>
+</div></li><li><div class="body">
+  <a class="title" href="#2026-11-26-bok-economic-outlook-2026-nov">경제전망보고서(2026년 11월)</a>
+  <span class="src">한국은행 (BOK) · 경제전망보고서 · <time>2026-11-26</time><span class="criteria"><span class="crit">1 견해차</span><span class="crit">2 논조 변화</span><span class="crit">3 한국 영향</span><span class="crit outside" title="관심 장부 밖에서 고른 칸">관심 밖</span></span></span>
+  <span class="sum">반도체 경기 호조와 그 파급으로 2026년 3.9%, 2027년 4.1% 성장을 전망하며 8월 전망(3.3%, 2.9%)을 크게 올렸다. 소비자물가는 2026년 2.7%, 2027년 2.4%로 근원물가 중심의 높은 오름세가 이어진다고 본다.</span>
+  <span class="ask"><b>질문</b> 2027년 4.1%와 시장참가자 중윗값 2.7%의 차이는 시장 전망이 따라 올라가며 좁혀질까, 한국은행이 다음 호에서 내리며 좁혀질까?</span>
+</div></li></ol>
+  </section>
+  <section aria-labelledby="ledger">
+    <h2 id="ledger">정리자가 따라가는 것<small>2026-11-28 갱신</small></h2>
+    <div class="issues">
+      <article class="issue-box"><h3>관심 주제</h3><h4>더 볼 주제</h4><ul class="ledger-list"><li><span class="tag">안보·국방</span> 핵 의제와 확장억제가 한반도에 미치는 영향을 더 따라간다 <time>11.24</time></li><li><span class="tag">국제질서</span> 강대국 간 핵 군비통제·정상회의 흐름을 더 따라간다 <time>11.24</time></li></ul></article>
+      <article class="issue-box"><h3>추적 질문</h3><ol class="questions"><li id="q1"><p class="q"><b>Q1</b> 외국인 인구 증가는 지방재정(세입과 공공서비스 비용)에 어떤 영향을 주는가? <time>11.24 추가</time></p>
+  <dl><dt>왜</dt><dd>국회예산정책처는 2045년 비수도권 외국인이 수도권보다 많아진다고 전망했다(NABO 지역인구전망 카드의 "질문으로" 반응)</dd><dt>답이 될 자료</dt><dd>외국인 납세 현황(지방세 항목별), 외국인 인구와 지방재정을 함께 다룬 분석, 외국인 증가에 따른 교육·복지 수요 분석</dd></dl>
+  <p class="empty">아직 답이나 단서가 된 자료가 없습니다.</p>
+</li><li id="q2"><p class="q"><b>Q2</b> 북미대화가 재개되면 첫 합의는 시험 유예에 그치는가, 핵물질 생산 중단과 검증까지 들어가는가? <time>11.24 추가</time></p>
+  <dl><dt>왜</dt><dd>세종연구소 2026-28과 2026-30 브리프가 북미 협상의 초기 목표를 다르게 강조했다(세종 2026-30 카드의 "정리자의 질문")</dd><dt>답이 될 자료</dt><dd>북미 협상 동향과 합의문을 다룬 분석</dd></dl>
+  <ul class="q-log"><li><time>11.28</time> <a href="#2026-11-24-sejong-takaichi-stability-korea-japan">세종 2026-32</a>: 한국은 핵물질 생산·핵실험 중단을 첫 단계로 보지만, 일본은 미사일 사거리·배치·검증이 빠진 중간합의를 불충분하다고 볼 수 있다고 짚음</li></ul>
+</li><li id="q3"><p class="q"><b>Q3</b> 러·우 휴전 논의가 진전돼도 발트 3국은 국방비를 GDP 대비 5% 안팎으로 유지하는가? <time>11.24 추가</time></p>
+  <dl><dt>왜</dt><dd>세종연구소는 종전 뒤에도 발트 3국의 방위투자가 이어진다고 전망했다(세종 2026-31 카드의 "정리자의 질문")</dd><dt>답이 될 자료</dt><dd>발트 3국과 NATO의 국방예산, 휴전 이후 유럽 안보를 다룬 분석</dd></dl>
+  <p class="empty">아직 답이나 단서가 된 자료가 없습니다.</p>
+</li><li id="q4"><p class="q"><b>Q4</b> 미 육군 다영역효과대대가 주한미군에 배치되면, 한미 합의에 한반도 밖 임무 범위가 명시되는가? <time>11.28 추가</time></p>
+  <dl><dt>왜</dt><dd>세종연구소는 이 부대의 배치로 한국이 미국의 인도-태평양 작전체계에 더 깊이 연결되며, 대만해협 위기 때 활용 범위가 쟁점이 된다고 봤다(세종포커스 MDTF 카드의 "정리자의 질문")</dd><dt>답이 될 자료</dt><dd>주한미군 전력 조정과 한미 국방 협의 결과를 다룬 분석</dd></dl>
+  <p class="empty">아직 답이나 단서가 된 자료가 없습니다.</p>
+</li></ol></article>
+    </div>
+    <p class="caption">“먼저 볼 것”의 기준 5는 관심 주제를, 기준 6은 추적 질문을 근거로 합니다. 정리자의 관심사일 뿐 기관의 의견이나 자료의 중요도 평가가 아니며, 관심사만 보지 않도록 세 칸 중 한 칸은 관심 밖 자료로 채웁니다.</p>
+  </section>
   <section class="method" aria-labelledby="method">
     <h2 id="method">이 브리핑을 만드는 방법</h2>
     <p>각 기관 게시판에 새 글이 올라오면 원문을 내려받아 보관하고, 그 원문을 읽고 카드를 씁니다. 카드에는 원문이 말한 것과 정리자의 해석을 섞지 않고, 실제로 읽은 범위를 적습니다.</p>
@@ -1378,6 +1384,7 @@ section > h2 { font-family: var(--font-display); font-weight: 700; letter-spacin
     </div>
     <p class="caption">제외: 국제금융센터 (KCIF). 사이트가 자동 수집을 허용하지 않습니다(robots.txt). 각 게시판의 최신 목록만 보므로 기관의 모든 자료를 다루지는 않습니다.</p>
   </section>
+  </details>
 
   <footer class="notice">
     <ul>
@@ -1719,77 +1726,119 @@ section > h2 { font-family: var(--font-display); font-weight: 700; letter-spacin
 </script>
 
 <style>
-.nkis { margin: 2.5rem 0; }
-.nkis .lead { margin: 0.5rem 0 0.25rem; max-width: 42rem; }
-.nkis h2 small { font-size: var(--step--1); font-weight: 400; color: var(--muted); margin-left: 0.5rem; }
-.nkis .meta, .nkis-more .meta { color: var(--muted); font-size: 0.875rem; margin: 0.25rem 0 0.75rem; }
-.nkis-tools { display: grid; gap: 0.75rem; }
-.nkis-draw { display: flex; flex-wrap: wrap; gap: 0.25rem 0.75rem; align-items: baseline; }
+.masthead .tiers { font-size: 0.875rem; color: var(--muted); max-width: 46rem; }
+.tier { display: inline-block; font-size: 0.75rem; font-weight: 600; border-radius: 3px; padding: 0 0.4rem; margin: 0 0.15rem; border: 1px solid; white-space: nowrap; }
+.tier.t1 { color: var(--accent); border-color: var(--accent); }
+.tier.t2 { color: var(--ink); border-color: var(--ink); border-style: dashed; }
+.tier.t3 { color: var(--muted); border-color: var(--line); }
+.topicfind { margin: 2.5rem 0; }
+.topicfind h2 small, .nkis-results h3 small, .trend h3 small { font-size: var(--step--1); font-weight: 400; color: var(--muted); margin-left: 0.5rem; }
+.topicfind .lead { max-width: 42rem; }
+.topicfind .meta, .nkis-results .meta, .nkis-more .meta { color: var(--muted); font-size: 0.875rem; margin: 0.25rem 0 0.75rem; }
+.trend { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 0.5rem 1.5rem; margin: 1rem 0; }
+.trend h3 { font-size: 0.9375rem; margin: 0 0 0.4rem; }
+.trend .meta { grid-column: 1 / -1; margin: 0; }
+.trend .words { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0; }
+.trend .words button { font: inherit; font-size: 0.8125rem; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 0.05rem 0.6rem; cursor: pointer; }
+.trend .words button:hover { border-color: var(--accent); color: var(--accent); }
+.trend .words b { font-family: var(--font-mono); font-weight: 400; font-size: 0.75rem; color: var(--muted); margin-left: 0.3rem; }
+.nkis-draw { display: flex; flex-wrap: wrap; gap: 0.25rem 0.75rem; align-items: baseline; margin-top: 1rem; }
 .nkis-draw .meta { margin: 0; }
 .nkis-btn { font: inherit; font-size: 0.875rem; font-weight: 600; color: var(--accent); background: none; border: 1px solid var(--accent); border-radius: 999px; padding: 0.2rem 0.9rem; cursor: pointer; }
 .nkis-btn:hover { background: var(--accent-soft); }
-.nkis-pick { border: 1px solid var(--line); border-left: 3px solid var(--accent); background: var(--surface); padding: 0.75rem 1rem; border-radius: 3px; }
-.nkis-pick .t { font-weight: 700; font-size: 1.0625rem; overflow-wrap: anywhere; }
+.nkis-pick { margin-top: 0.75rem; border: 1px solid var(--line); border-left: 3px solid var(--accent); background: var(--surface); padding: 0.75rem 1rem; border-radius: 3px; }
+.nkis-pick .t { font-weight: 700; font-size: 1.0625rem; }
 .nkis-pick .same { margin-top: 0.4rem; font-size: 0.875rem; }
 .nkis-pick .same button { font: inherit; font-size: 0.8125rem; color: var(--accent); background: none; border: 1px dashed var(--accent); border-radius: 999px; padding: 0 0.6rem; margin: 0.15rem 0.25rem 0 0; cursor: pointer; }
-.nkis-search { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
-.nkis-search label { font-size: 0.875rem; color: var(--muted); }
-.nkis-search input { flex: 1 1 12rem; min-width: 0; font: inherit; padding: 0.3rem 0.5rem; border: 1px solid var(--line); border-radius: 3px; background: var(--surface); color: var(--ink); }
-.nkis-search select { font: inherit; font-size: 0.875rem; padding: 0.3rem; border: 1px solid var(--line); border-radius: 3px; background: var(--surface); color: var(--ink); max-width: 100%; }
-.nkis-list, .nkis-more ul, .nkis-topic ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-.nkis-list li, .nkis-more li, .nkis-topic li { padding: 0.45rem 0; border-bottom: 1px solid var(--line); }
-.nkis-list a, .nkis-more a, .nkis-pick a { overflow-wrap: anywhere; }
+.nkis-results { margin-top: 1.75rem; border-top: 2px solid var(--line); padding-top: 1rem; }
+.nkis-results h3 { font-size: 1.0625rem; margin: 0 0 0.25rem; }
+.nkis-list, .nkis-more ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.nkis-list li, .nkis-more li { padding: 0.55rem 0; border-bottom: 1px solid var(--line); }
+.nkis-row a { overflow-wrap: anywhere; }
 .nkis-row .who { display: block; font-family: var(--font-mono); font-size: 0.8125rem; color: var(--muted); }
+.nkis-row ol.m { margin: 0.35rem 0 0.2rem; padding-left: 1.25rem; font-size: 0.9375rem; }
+.nkis-row ol.m li { padding: 0.05rem 0; border: 0; }
 .nkis-cite { font: inherit; font-size: 0.75rem; color: var(--muted); background: none; border: 1px solid var(--line); border-radius: 3px; padding: 0 0.4rem; margin: 0.2rem 0.3rem 0 0; cursor: pointer; }
 .nkis-cite:hover { color: var(--ink); border-color: var(--ink); }
+.card footer .nkis-cite { margin: 0 0 0 0.4rem; }
 .nkis-more { margin-top: 1.25rem; }
-.nkis-more h4 small, .nkis-topic h4 small { font-weight: 400; color: var(--muted); font-size: 0.8125rem; margin-left: 0.4rem; }
-.nkis-topic { margin: 0.75rem 0 1rem; padding: 0.75rem 1rem; border: 1px dashed var(--line); border-radius: 3px; }
-.nkis-topic h4 { margin: 0 0 0.4rem; font-size: 0.9375rem; }
-.nkis-topic .all { margin-top: 0.5rem; }
+.nkis-more h4 small { font-weight: 400; color: var(--muted); font-size: 0.8125rem; margin-left: 0.4rem; }
+#nkis-more { margin-top: 0.75rem; }
+details.curator { margin: 3rem 0 2rem; border-top: 2px solid var(--line); padding-top: 0.5rem; }
+details.curator > summary { cursor: pointer; list-style: none; padding: 0.5rem 0; }
+details.curator > summary::-webkit-details-marker { display: none; }
+details.curator > summary h2 { display: inline; margin: 0; }
+details.curator > summary h2::before { content: "▸ "; color: var(--muted); }
+details.curator[open] > summary h2::before { content: "▾ "; }
+details.curator > summary small { display: block; color: var(--muted); font-size: 0.875rem; margin-top: 0.25rem; }
 </style>
 <script>
 (function () {
-  var D = null, CLASS = document.getElementById("nkis-class"), Q = document.getElementById("nkis-q");
-  var LIST = document.getElementById("nkis-list"), COUNT = document.getElementById("nkis-count");
-  var topicFilter = "";
-  function link(it) { return "https://www.nkis.re.kr/subject_view1.do?otpId=" + encodeURIComponent(it.id) + "&otpSeq=" + encodeURIComponent(it.s || "0"); }
-  function cite(it, style) {
-    var who = it.w || it.a, url = link(it);
-    if (style === "apa") return who + ". (" + it.y + "). " + it.t + ". " + (it.w ? it.a + ". " : "") + url;
-    var mark = it.k === "보고서" ? ["『", "』"] : ["「", "」"];
-    return who + "(" + it.y + "). " + mark[0] + it.t + mark[1] + ". " + (it.w ? it.a + ". " : "") + url;
+  var D = null, LIST = document.getElementById("nkis-list"), COUNT = document.getElementById("nkis-count");
+  var HINT = document.getElementById("nkis-hint"), MORE = document.getElementById("nkis-more"), SEARCH = document.getElementById("search");
+  var CITES = {"2026-11-27-sejong-vietnam-to-lam": {"w": "천승우", "y": "2026", "t": "[세종정책브리프 2026-33] 「또 럼」체제의 베트남: 국가 쇄신과 한국의 대응", "a": "세종연구소", "p": "세종정책브리프", "u": "https://www.sejong.org/web/boad/1/egoread.php?bd=3&seq=13294"}, "2026-11-27-kinu-nk-flag-redesign": {"w": "이지순", "y": "2026", "t": "북한 국기 변경의 상징정치적 함의: 새별거리 준공식에서 시작된 국기의 재편", "a": "통일연구원", "p": "온라인시리즈", "u": "https://www.kinu.or.kr/main/module/report/view.do?idx=132936&nav_code=mai1674786581"}, "2026-11-26-kinu-kim-credentials-ten-ambassadors": {"w": "서보혁", "y": "2026", "t": "김정은 국무위원장의10개국 대사 신임장 접수의 함의", "a": "통일연구원", "p": "온라인시리즈", "u": "https://www.kinu.or.kr/main/module/report/view.do?idx=132935&nav_code=mai1674786581"}, "2026-11-26-bok-economic-outlook-2026-nov": {"w": "", "y": "2026", "t": "경제전망보고서(2026년 11월)", "a": "한국은행", "p": "경제전망보고서", "u": "https://www.bok.or.kr/portal/bbs/P0002359/view.do?nttId=11067100&menuNo=200066"}, "2026-11-24-sejong-takaichi-stability-korea-japan": {"w": "진창수", "y": "2026", "t": "[세종정책브리프 2026-32] 다카이치 정권의 정치적 안정성 평가와 한일관계 전망", "a": "세종연구소", "p": "세종정책브리프", "u": "https://www.sejong.org/web/boad/1/egoread.php?bd=3&seq=13288"}, "2026-11-24-sejong-baltic-threat-perception": {"w": "이성원", "y": "2026", "t": "[세종정책브리프 2026-31] 발트 3국의 위협 인식은 어떻게 형성되고 강화되는가?", "a": "세종연구소", "p": "세종정책브리프", "u": "https://www.sejong.org/web/boad/1/egoread.php?bd=3&seq=13287"}, "2026-11-24-nabo-film-industry-finance": {"w": "박승민", "y": "2026", "t": "[NABO Focus 제181호] 한국 영화산업에 대한 효과적인 재정지원 방향은?", "a": "국회예산정책처", "p": "NABO Focus", "u": "https://www.nabo.go.kr/ko/periodical/focusView.do?idx=9563&key=2507040015"}, "2026-11-23-sejong-nk-foreign-policy-realignment": {"w": "최은주", "y": "2026", "t": "[세종정책브리프 2026-30] 북한 대외정책의 재편과 주요국 관계의 변화: 북중·북러·북미관계와 대남정책을 중심으로", "a": "세종연구소", "p": "세종정책브리프", "u": "https://www.sejong.org/web/boad/1/egoread.php?bd=3&seq=13281"}, "2026-11-23-kcmi-stock-stabilization-fund": {"w": "이효섭", "y": "2026", "t": "한국 증권시장안정펀드(증안펀드)의 바람직한 역할", "a": "자본시장연구원", "p": "자본시장포커스", "u": "https://www.kcmi.re.kr/publications/pub_detail_view?syear=OPIN&zcd=002001016&zno=1949&cno=6891"}, "2026-11-20-kinu-us-china-russia-summit": {"w": "김민성", "y": "2026", "t": "2026년 미·중·러 정상회의 평가: 핵 의제 및 한반도에의 함의", "a": "통일연구원", "p": "온라인시리즈", "u": "https://www.kinu.or.kr/main/module/report/view.do?idx=132931&nav_code=mai1674786581"}, "2026-11-19-nabo-fire-service-finance": {"w": "이미연, 문소희", "y": "2026", "t": "[NABO Focus 제180호] 소방재정 현황과 향후 과제: 인건비의 국가·지방 부담 구조를 중심으로", "a": "국회예산정책처", "p": "NABO Focus", "u": "https://www.nabo.go.kr/ko/periodical/focusView.do?idx=9561&key=2507040015"}, "2026-11-19-bok-won-appreciation-effects": {"w": "", "y": "2026", "t": "[제2026-30호] 원화절상의 경제적 영향: 부문별 파급 차별화와 양극화 완화 가능성", "a": "한국은행", "p": "BOK 이슈노트", "u": "https://www.bok.or.kr/portal/bbs/P0002353/view.do?nttId=11066803&menuNo=200433"}, "2026-11-18-nabo-regional-population-outlook": {"w": "", "y": "2026", "t": "NABO 지역인구전망: 2026~2045 — 같은 대한민국, 다른 인구구조 (NABO Regional Demographic Outlook)", "a": "국회예산정책처", "p": "경제전망·정책분석", "u": "https://www.nabo.go.kr/ko/report/outlookAllView.do?idx=9557&key=2507040041"}, "2026-11-18-kdi-economic-outlook-2026-2h": {"w": "", "y": "2026", "t": "KDI 경제전망, 2026 하반기 (KDI Economic Outlook, 제43권 제4호)", "a": "한국개발연구원", "p": "KDI 경제전망", "u": "https://www.kdi.re.kr/research/economy?pub_no=19321"}, "2026-11-17-kinu-pyongyang-general-hospital": {"w": "조현정", "y": "2026", "t": "평양종합병원 개원 1년의 성과와 한계: 의료보장의 질과 형평성을 중심으로", "a": "통일연구원", "p": "온라인시리즈", "u": "https://www.kinu.or.kr/main/module/report/view.do?idx=132930&nav_code=mai1674786581"}, "2026-11-17-bok-ai-productivity": {"w": "", "y": "2026", "t": "[제2026-29호] AI 확산과 생산성 효과: 더 널리, 더 효율적으로, 그러나 아직 얕게", "a": "한국은행", "p": "BOK 이슈노트", "u": "https://www.bok.or.kr/portal/bbs/P0002353/view.do?nttId=11066699&menuNo=200433"}, "2026-11-16-keei-weto-2026": {"w": "신동현", "y": "2026", "t": "WETO 2026(세계 에너지 전환 전망 2026)의 주요 내용 및 시사점", "a": "에너지경제연구원", "p": "세계 에너지시장 인사이트", "u": "https://www.keei.re.kr/board.es?mid=a10103020000&bid=0014&act=view&list_no=128567"}, "2026-11-16-keei-us-midterms-climate-energy": {"w": "신정수", "y": "2026", "t": "미국 중간선거 결과가 미국 기후·에너지 정책, 글로벌 에너지산업 및 COP에 미치는 영향", "a": "에너지경제연구원", "p": "세계 에너지시장 인사이트", "u": "https://www.keei.re.kr/board.es?mid=a10103020000&bid=0014&act=view&list_no=128568"}, "2026-11-16-keei-oil-price-midterms": {"w": "", "y": "2026", "t": "국제유가, 미국 중간선거 이후 중동전쟁 종식에 대한 기대감 확대로 하락", "a": "에너지경제연구원", "p": "세계 에너지시장 인사이트", "u": "https://www.keei.re.kr/board.es?mid=a10103020000&bid=0014&act=view&list_no=128566"}, "2026-11-16-kdi-real-wage-productivity": {"w": "송호규, 정수환", "y": "2026", "t": "기업 생산성 분석으로 살펴본 실질임금 정체의 배경과 시사점", "a": "한국개발연구원", "p": "KDI 현안분석", "u": "https://www.kdi.re.kr/research/analysisView?art_no=3830"}, "2026-11-16-kcmi-us-corporate-funding": {"w": "김은화", "y": "2026", "t": "미국 기업의 자금조달 여건 악화 및 리스크 요인", "a": "자본시장연구원", "p": "자본시장포커스", "u": "https://www.kcmi.re.kr/publications/pub_detail_view?syear=2026&zcd=002001016&zno=1947&cno=6887"}, "2026-11-16-kcmi-multifamily-mbs": {"w": "이재연", "y": "2026", "t": "기업형 임대주택 공급 확대를 위한 정부보증 멀티패밀리 MBS 도입 검토", "a": "자본시장연구원", "p": "자본시장포커스", "u": "https://www.kcmi.re.kr/publications/pub_detail_view?syear=2026&zcd=002001016&zno=1947&cno=6889"}, "2026-11-16-kcmi-kosdaq-distress": {"w": "강소현", "y": "2026", "t": "코스닥시장 부실과 우량기업에 미치는 영향", "a": "자본시장연구원", "p": "자본시장포커스", "u": "https://www.kcmi.re.kr/publications/pub_detail_view?syear=2026&zcd=002001016&zno=1947&cno=6888"}, "2026-11-12-nabo-climate-insurance": {"w": "장우윤", "y": "2026", "t": "[NABO Focus 제179호] 기후보험의 재정적 이슈와 시사점: 재정적 지속가능성과 기후위기 취약계층 지원을 중심으로", "a": "국회예산정책처", "p": "NABO Focus", "u": "https://www.nabo.go.kr/ko/periodical/focusView.do?idx=9536&key=2507040015"}, "2026-11-12-kdi-chip-boom-oil-consumption": {"w": "김지연, 마창석, 이승희", "y": "2026", "t": "최근 반도체 호황과 유가 상승이 민간소비에 미치는 영향", "a": "한국개발연구원", "p": "KDI 현안분석", "u": "https://www.kdi.re.kr/research/analysisView?art_no=3829"}, "2026-11-11-kinu-china-fifth-plenum": {"w": "이재영", "y": "2026", "t": "중국 20기 5중전회와 권력 집중의 딜레마: 중국의 대외전략과 한반도에 던지는 함의", "a": "통일연구원", "p": "온라인시리즈", "u": "https://www.kinu.or.kr/main/module/report/view.do?idx=132928&nav_code=mai1674786581"}, "2026-11-09-kdi-monthly-trends-2026-11": {"w": "", "y": "2026", "t": "KDI 경제동향 2026.11 (Monthly Economic Trends)", "a": "한국개발연구원", "p": "KDI 경제동향", "u": "https://www.kdi.re.kr/research/monTrends?pub_no=19322"}, "2026-11-06-sejong-nk-china-russia-alignment": {"w": "이정규", "y": "2026", "t": "[세종정책브리프 2026-29] 북중러 삼각연대 심화와 우리의 대응전략", "a": "세종연구소", "p": "세종정책브리프", "u": "https://www.sejong.org/web/boad/1/egoread.php?bd=3&seq=13245"}, "2026-11-05-sejong-us-midterms-angry-trump": {"w": "조비연", "y": "2026", "t": "[세종포커스] 민주당의 압승, '성난 트럼프'의 시작인가? 2026년 미 중간선거와 한반도에 대한 함의", "a": "세종연구소", "p": "세종포커스", "u": "https://www.sejong.org/web/boad/1/egoread.php?bd=1&seq=13238"}, "2026-11-05-kinu-us-midterms-korea-policy": {"w": "민태은", "y": "2026", "t": "2026년 미국 중간선거 이후 대 한반도 정책 전망과 한국의 대응", "a": "통일연구원", "p": "온라인시리즈", "u": "https://www.kinu.or.kr/main/module/report/view.do?idx=132926&nav_code=mai1674786581"}, "2026-11-05-kinu-nk-cyber-threat": {"w": "나용우", "y": "2026", "t": "북한 사이버위협의 진화와 한국의 대응: 바이낸스(Binance) 사건과 김여정 담화를 중심으로", "a": "통일연구원", "p": "온라인시리즈", "u": "https://www.kinu.or.kr/main/module/report/view.do?idx=132925&nav_code=mai1674786581"}, "2026-11-04-sejong-midterms-post-trump-order": {"w": "윤여철", "y": "2026", "t": "[세종포커스] 2026년 미국 중간선거와 포스트 트럼프 국제질서", "a": "세종연구소", "p": "세종포커스", "u": "https://www.sejong.org/web/boad/1/egoread.php?bd=1&seq=13230"}, "2026-11-03-kdi-nursing-home-skilled-nurses": {"w": "권정현", "y": "2026", "t": "노인요양시설의 숙련 간호인력 확충 효과와 정책 방향", "a": "한국개발연구원", "p": "KDI FOCUS", "u": "https://www.kdi.re.kr/research/focusView?pub_no=19320"}, "2026-10-30-sejong-next-nk-us-summit": {"w": "이성윤", "y": "2026", "t": "[세종정책브리프 2026-28] 차기 북·미정상회담에 대한 전략적 고찰: 관련국의 이해관계와 초기 합의의 성립 조건", "a": "세종연구소", "p": "세종정책브리프", "u": "https://www.sejong.org/web/boad/1/egoread.php?bd=3&seq=13214"}, "2026-10-28-sejong-kim-death-rumor-verification": {"w": "정성장", "y": "2026", "t": "[세종포커스] 김정은 사망설의 모순과 대북 정보 검증의 과제 - 정보 접근 가능성과 의료 이송·사망 은폐 주장에 대한 비판적 검토 -", "a": "세종연구소", "p": "세종포커스", "u": "https://www.sejong.org/web/boad/1/egoread.php?bd=1&seq=13204"}, "2026-10-28-bok-carbon-neutral-pathways": {"w": "", "y": "2026", "t": "[제2026-28호] 탄소중립 이행경로의 경제적 영향", "a": "한국은행", "p": "BOK 이슈노트", "u": "https://www.bok.or.kr/portal/bbs/P0002353/view.do?nttId=11065979&menuNo=200433"}, "2026-10-27-sejong-us-army-mdtf": {"w": "조비연", "y": "2026", "t": "[세종포커스] 미 육군 다영역임무부대(MDTF), 거부방어와 확장억제의 새로운 선택지", "a": "세종연구소", "p": "세종포커스", "u": "https://www.sejong.org/web/boad/1/egoread.php?bd=1&seq=13201"}, "2026-10-27-nabo-early-childhood-integration": {"w": "최해인", "y": "2026", "t": "[NABO Focus 제178호] 유보통합 완성을 위한 남은 과제, 무엇인가?", "a": "국회예산정책처", "p": "NABO Focus", "u": "https://www.nabo.go.kr/ko/periodical/focusView.do?idx=9483&key=2507040015"}, "2026-10-26-bok-youth-employment": {"w": "", "y": "2026", "t": "[제2026-27호] 청년고용 부진 및 정책 과제", "a": "한국은행", "p": "BOK 이슈노트", "u": "https://www.bok.or.kr/portal/bbs/P0002353/view.do?nttId=11065913&menuNo=200433"}}, shown = 10, found = [];
+  function nkisLink(it) { return "https://www.nkis.re.kr/subject_view1.do?otpId=" + encodeURIComponent(it.id) + "&otpSeq=" + encodeURIComponent(it.s || "0"); }
+  // 인용 문구: 한국식(저자(연도). 『제목』. 기관. 주소)과 APA(저자. (연도). 제목. 기관. 주소). 저자가 없으면 기관을 저자로 쓴다
+  function cite(c, style, book) {
+    var who = c.w || c.a, org = c.w ? c.a + ". " : "";
+    if (style === "apa") return who + ". (" + c.y + "). " + c.t + ". " + org + c.u;
+    var mark = book ? ["『", "』"] : ["「", "」"];
+    return who + "(" + c.y + "). " + mark[0] + c.t + mark[1] + ". " + org + c.u;
   }
   function copy(text, button) {
     function done() { var old = button.textContent; button.textContent = "복사됨"; setTimeout(function () { button.textContent = old; }, 1200); }
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function () { window.prompt("복사하세요", text); });
     else window.prompt("복사하세요", text);
   }
+  function citeButtons(c, book, into) {
+    [["한국식 인용", "ko"], ["APA 인용", "apa"]].forEach(function (k) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "nkis-cite"; b.textContent = k[0];
+      b.addEventListener("click", function (e) { e.stopPropagation(); copy(cite(c, k[1], book), b); });
+      into.append(b);
+    });
+  }
+  function tier(cls, text) { var s = document.createElement("span"); s.className = "tier " + cls; s.textContent = text; return s; }
   function row(it, tag) {
     var li = document.createElement(tag || "li"), a = document.createElement("a"), who = document.createElement("span");
     li.className = "nkis-row";
-    a.href = link(it); a.target = "_blank"; a.rel = "noopener"; a.textContent = it.t + " ↗";
+    a.href = nkisLink(it); a.target = "_blank"; a.rel = "noopener"; a.textContent = it.t + " ↗";
     who.className = "who"; who.textContent = it.a + " · " + it.y + " · " + it.c + " · " + it.k + (it.w ? " · " + it.w : "");
-    li.append(a, who);
-    [["한국식 인용", "ko"], ["APA 인용", "apa"]].forEach(function (c) {
-      var b = document.createElement("button");
-      b.type = "button"; b.className = "nkis-cite"; b.textContent = c[0];
-      b.addEventListener("click", function () { copy(cite(it, c[1]), b); });
-      li.append(b);
-    });
+    li.append(it.m ? tier("t2", "초록 요약") : tier("t3", "목록"), " ", a, who);
+    if (it.m) {
+      var ol = document.createElement("ol"); ol.className = "m";
+      it.m.forEach(function (line) { var l = document.createElement("li"); l.textContent = line; ol.append(l); });
+      li.append(ol);
+    }
+    citeButtons({ w: it.w, y: it.y, t: it.t, a: it.a, u: nkisLink(it) }, it.k === "보고서", li);
     return li;
   }
-  function search() {
-    if (!D) return;
-    var words = Q.value.trim().toLowerCase().split(/\s+/).filter(Boolean), cls = CLASS.value;
+  function pressedTopic() {
+    var p = document.querySelector('.chip[data-group="topic"][aria-pressed="true"]');
+    return p && p.dataset.value !== "all" ? p.dataset.value : "";
+  }
+  function render() {
     LIST.replaceChildren();
-    if (!words.length && !cls && !topicFilter) { COUNT.textContent = "제목에 들어갈 낱말을 적거나 분류를 고르세요."; return; }
-    var found = D.items.filter(function (it) {
-      var t = it.t.toLowerCase();
-      return (!cls || it.c === cls) && (!topicFilter || it.g.indexOf(topicFilter) >= 0) && words.every(function (w) { return t.indexOf(w) >= 0; });
+    found.slice(0, shown).forEach(function (i) { LIST.append(row(D.items[i])); });
+    MORE.hidden = found.length <= shown;
+  }
+  function results() {
+    if (!D) return;
+    var words = (SEARCH.value || "").trim().toLowerCase().split(/\s+/).filter(Boolean), topic = pressedTopic();
+    shown = 10; found = [];
+    if (!words.length && !topic) { COUNT.textContent = ""; HINT.hidden = false; render(); return; }
+    HINT.hidden = true;
+    D.items.forEach(function (it, i) {
+      var t = (it.t + " " + it.a + " " + (it.m || []).join(" ")).toLowerCase();
+      if ((!topic || it.g.indexOf(topic) >= 0) && words.every(function (w) { return t.indexOf(w) >= 0; })) found.push(i);
     });
-    COUNT.textContent = (topicFilter ? "주제 ‘" + topicFilter + "’ · " : "") + found.length + "건" + (found.length > 40 ? " (최근 40건만 보임)" : "");
-    found.slice(0, 40).forEach(function (it) { LIST.append(row(it)); });
+    found.sort(function (x, y) { return (D.items[y].m ? 1 : 0) - (D.items[x].m ? 1 : 0) || x - y; });
+    COUNT.textContent = (topic ? "주제 ‘" + topic + "’" : "") + (topic && words.length ? " · " : "") + (words.length ? "‘" + words.join(" ") + "’" : "") + " · " + found.length + "건";
+    render();
+  }
+  function search(word) {
+    SEARCH.value = word; SEARCH.dispatchEvent(new Event("input", { bubbles: true }));
+    document.getElementById("all").scrollIntoView({ behavior: "smooth" });
   }
   function goTopic(tag) {
     var chip = document.querySelector('.chip[data-group="topic"][data-value="' + CSS.escape(tag) + '"]');
@@ -1808,61 +1857,68 @@ section > h2 { font-family: var(--font-display); font-weight: 700; letter-spacin
     var tags = it.g.filter(function (g) { return document.querySelector('.chip[data-group="topic"][data-value="' + CSS.escape(g) + '"]'); });
     if (tags.length) {
       var same = document.createElement("div");
-      same.className = "same"; same.textContent = "이 페이지에서 같은 주제로 정리한 자료: ";
-      tags.forEach(function (g) {
-        var b = document.createElement("button"); b.type = "button"; b.textContent = g;
-        b.addEventListener("click", function () { goTopic(g); }); same.append(b);
-      });
+      same.className = "same"; same.textContent = "같은 주제로 정리한 자료 보기: ";
+      tags.forEach(function (g) { var b = document.createElement("button"); b.type = "button"; b.textContent = g; b.addEventListener("click", function () { goTopic(g); }); same.append(b); });
       box.append(same);
     }
     box.hidden = false;
   }
-  function pointers(ids, title, count) {
-    var wrap = document.createElement("div"), h = document.createElement("h4"), ul = document.createElement("ul"), small = document.createElement("small");
-    h.textContent = title; small.textContent = "NKIS 목록" + (count ? " · 제목이 맞는 " + count + "건 중 " + ids.length + "건" : "") + " · 요약·원문 대조 없음";
-    h.append(small); wrap.append(h);
-    ids.forEach(function (i) { ul.append(row(D.items[i])); });
-    wrap.append(ul);
-    return wrap;
+  function words(el, list, rise) {
+    list.forEach(function (w) {
+      var b = document.createElement("button"), n = document.createElement("b");
+      b.type = "button"; b.textContent = w[0];
+      n.textContent = rise ? w[1] + "건 (작년까지 " + w[2] + "건)" : w[1] + "건";
+      b.append(n); b.addEventListener("click", function () { search(w[0]); }); el.append(b);
+    });
   }
-  function topicBox() {
-    var pressed = document.querySelector('.chip[data-group="topic"][aria-pressed="true"]');
-    var tag = pressed ? pressed.dataset.value : "all", box = document.getElementById("nkis-topic");
-    if (!box) {
-      box = document.createElement("div"); box.id = "nkis-topic"; box.className = "nkis-topic";
-      var note = document.getElementById("filter-note"); note.parentNode.insertBefore(box, note.nextSibling);
-    }
-    var ids = (D.topics || {})[tag] || [];
-    box.replaceChildren();
-    box.hidden = tag === "all" || !ids.length;
-    if (box.hidden) return;
-    box.append(pointers(ids, "‘" + tag + "’ 더 찾아볼 자료", D.topic_counts[tag]));
-    var all = document.createElement("button");
-    all.type = "button"; all.className = "nkis-btn all"; all.textContent = "NKIS 목록에서 모두 보기";
-    all.addEventListener("click", function () { topicFilter = tag; Q.value = ""; CLASS.value = ""; search(); document.getElementById("nkis-section").scrollIntoView({ behavior: "smooth" }); });
-    box.append(all);
+  // 자료 카드: 원문 대조 배지와 인용 복사 버튼
+  document.querySelectorAll("article.card").forEach(function (card) {
+    var c = CITES[card.id];
+    var flags = card.querySelector(".flags");
+    if (flags) flags.prepend(tier("t1", "원문 대조"));
+    var foot = card.querySelector("footer");
+    if (c && foot) { var span = document.createElement("span"); citeButtons(c, false, span); foot.insertBefore(span, foot.querySelector(".fold-end")); }
+  });
+  // 정리자 노트(접힘) 안으로 가는 링크는 접힌 칸을 먼저 연다
+  var curator = document.getElementById("curator");
+  function openFor(id) {
+    var el = id && document.getElementById(id);
+    if (el && curator && curator.contains(el) && !curator.open) { curator.open = true; el.scrollIntoView(); }
   }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (a) openFor(decodeURIComponent(a.getAttribute("href").slice(1)));
+  }, true);
+  window.addEventListener("hashchange", function () { openFor(decodeURIComponent(location.hash.slice(1))); });
+  openFor(decodeURIComponent(location.hash.slice(1)));
+
   fetch("nkis.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function (d) {
     D = d;
-    document.getElementById("nkis-meta").textContent = "목록 출처 국가정책연구포털(NKIS) · " + d.updated + " 받음 · 보고서·정책자료 " + d.items.length.toLocaleString("ko-KR") + "건";
-    var classes = {};
-    d.items.forEach(function (it) { if (it.c) classes[it.c] = (classes[it.c] || 0) + 1; });
-    Object.keys(classes).sort(function (a, b) { return classes[b] - classes[a]; }).forEach(function (c) {
-      var o = document.createElement("option"); o.value = c; o.textContent = c + " (" + classes[c] + ")"; CLASS.append(o);
-    });
+    document.getElementById("nkis-meta").textContent = "목록 출처 국가정책연구포털(NKIS) · " + d.updated + " 받음 · 보고서·정책자료 " + d.items.length.toLocaleString("ko-KR") + "건 · 초록 요약 " + (d.summarized || 0) + "건";
+    var tr = d.trend || {};
+    if (tr.top && tr.top.length) {
+      document.getElementById("trend-latest").textContent = tr.latest + "년 등록 " + tr.docs[tr.latest] + "건";
+      document.getElementById("trend-base").textContent = tr.base + "년 대비";
+      words(document.getElementById("trend-top"), tr.top, false);
+      words(document.getElementById("trend-rise"), tr.rise, true);
+      document.getElementById("trend").hidden = false;
+    }
     document.querySelectorAll(".sheet[data-sheet]").forEach(function (sheet) {
       var ids = (d.sheets || {})[sheet.dataset.sheet] || [];
       if (!ids.length) return;
-      var more = pointers(ids, "더 찾아볼 자료");
-      more.className = "nkis-more";
-      sheet.insertBefore(more, sheet.querySelector(".sheet-foot"));
+      var wrap = document.createElement("div"), h = document.createElement("h4"), small = document.createElement("small"), ul = document.createElement("ul");
+      wrap.className = "nkis-more"; h.textContent = "더 찾아볼 자료"; small.textContent = "NKIS 목록";
+      h.append(small); wrap.append(h);
+      ids.forEach(function (i) { ul.append(row(d.items[i])); });
+      wrap.append(ul);
+      sheet.insertBefore(wrap, sheet.querySelector(".sheet-foot"));
     });
     document.getElementById("nkis-draw").addEventListener("click", draw);
-    Q.addEventListener("input", function () { topicFilter = ""; search(); });
-    CLASS.addEventListener("change", function () { topicFilter = ""; search(); });
+    SEARCH.addEventListener("input", results);
+    MORE.addEventListener("click", function () { shown += 20; render(); });
     var filters = document.getElementById("filters");
-    if (filters) filters.addEventListener("click", function () { setTimeout(topicBox, 0); });
-    search();
+    if (filters) filters.addEventListener("click", function () { setTimeout(results, 0); });
+    results();
   }).catch(function () { document.getElementById("nkis-meta").textContent = "NKIS 목록을 불러오지 못했습니다."; });
 })();
 </script>
