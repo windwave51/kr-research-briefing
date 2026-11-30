@@ -457,7 +457,7 @@ section > h2 { font-family: var(--font-display); font-weight: 700; letter-spacin
 <div class="termbar">
   <div class="termbar-inner">
     <nav class="keys" aria-label="바로 가기">
-      <span class="keys-label" aria-hidden="true">바로 가기</span><a href="#issues">주요 이슈</a><a href="#first">먼저 볼 것</a><a href="#ledger">따라가는 것</a><a href="#all">자료 카드</a><a href="#method">만드는 방법</a>
+      <span class="keys-label" aria-hidden="true">바로 가기</span><a href="#nkis">레포트 길잡이</a><a href="#issues">주요 이슈</a><a href="#first">먼저 볼 것</a><a href="#ledger">따라가는 것</a><a href="#all">자료 카드</a><a href="#method">만드는 방법</a>
     </nav>
   </div>
 </div>
@@ -485,6 +485,25 @@ section > h2 { font-family: var(--font-display); font-weight: 700; letter-spacin
       <p>프로그램이 각 기관 게시판의 새 글을 모으면, 정리자가 AI(Claude)의 도움을 받아 원문을 읽고 카드로 요약합니다. 카드의 수치는 원문 해당 쪽과 하나씩 대조하고, 같은 이슈를 두 기관 이상이 다루면 ‘이슈 한 장’으로 묶습니다. <a href="#method">자세한 방법</a></p>
     </details>
   </header>
+
+  <section class="nkis" id="nkis-section" aria-labelledby="nkis">
+    <h2 id="nkis">레포트 작성 길잡이<small>주제 찾기부터 출처 표기까지</small></h2>
+    <p class="lead">레포트 주제가 막막하거나, 구글링한 자료의 출처가 불안할 때 쓰세요. 국책연구기관 보고서 3,755건(2024년 이후)에서 주제를 뽑고, 제목으로 찾고, 인용문을 바로 복사할 수 있습니다. 목록만 옮겼으니 내용은 원문에서 확인하세요.</p>
+    <p class="meta" id="nkis-meta">목록을 불러오는 중입니다.</p>
+    <div class="nkis-tools">
+      <div class="nkis-draw"><button type="button" class="nkis-btn" id="nkis-draw">주제 뽑기</button>
+        <span class="meta">최근 2년 자료 가운데 하나를 무작위로 보여 줍니다. 레포트 주제를 처음 찾을 때 씁니다.</span></div>
+      <div class="nkis-pick" id="nkis-pick" hidden></div>
+      <div class="nkis-search">
+        <label for="nkis-q">제목 검색</label>
+        <input id="nkis-q" type="search" placeholder="예: 저출생, 최저임금, 공급망" autocomplete="off">
+        <select id="nkis-class" aria-label="분류"><option value="">모든 분류</option></select>
+      </div>
+      <p class="meta" id="nkis-count" aria-live="polite"></p>
+      <ol class="nkis-list" id="nkis-list"></ol>
+    </div>
+    <p class="meta nkis-credit">목록 출처: <a href="https://www.nkis.re.kr/" target="_blank" rel="noopener">국가정책연구포털(NKIS)</a>, 경제·인문사회연구회. 제목·기관·연도·분류만 옮겼고 요약하거나 원문과 대조하지 않았습니다. 원문 대조를 거친 자료는 아래 자료 카드입니다.</p>
+  </section>
 
   <section aria-labelledby="issues">
     <h2 id="issues">주요 이슈<small>한 줄을 누르면 설명과 근거 자료가 펼쳐집니다 · 2026-11-28 정리</small></h2>
@@ -1333,24 +1352,6 @@ section > h2 { font-family: var(--font-display); font-weight: 700; letter-spacin
     </script>
   </section>
 
-  <section class="nkis" id="nkis-section" aria-labelledby="nkis">
-    <h2 id="nkis">더 찾아보기<small>국가정책연구포털(NKIS) 목록</small></h2>
-    <p class="meta" id="nkis-meta">목록을 불러오는 중입니다.</p>
-    <div class="nkis-tools">
-      <div class="nkis-draw"><button type="button" class="nkis-btn" id="nkis-draw">주제 뽑기</button>
-        <span class="meta">최근 2년 자료 가운데 하나를 무작위로 보여 줍니다. 레포트 주제를 처음 찾을 때 씁니다.</span></div>
-      <div class="nkis-pick" id="nkis-pick" hidden></div>
-      <div class="nkis-search">
-        <label for="nkis-q">제목 검색</label>
-        <input id="nkis-q" type="search" placeholder="예: 저출생, 최저임금, 공급망" autocomplete="off">
-        <select id="nkis-class" aria-label="분류"><option value="">모든 분류</option></select>
-      </div>
-      <p class="meta" id="nkis-count" aria-live="polite"></p>
-      <ol class="nkis-list" id="nkis-list"></ol>
-    </div>
-    <p class="meta nkis-credit">목록 출처: <a href="https://www.nkis.re.kr/" target="_blank" rel="noopener">국가정책연구포털(NKIS)</a>, 경제·인문사회연구회. 제목·기관·연도·분류만 옮겼고 요약하거나 원문과 대조하지 않았습니다. 인용하기 전에 원문을 확인하세요. 원문 대조를 거친 자료는 위의 자료 카드입니다.</p>
-  </section>
-
   <section class="method" aria-labelledby="method">
     <h2 id="method">이 브리핑을 만드는 방법</h2>
     <p>각 기관 게시판에 새 글이 올라오면 원문을 내려받아 보관하고, 그 원문을 읽고 카드를 씁니다. 카드에는 원문이 말한 것과 정리자의 해석을 섞지 않고, 실제로 읽은 범위를 적습니다.</p>
@@ -1719,6 +1720,7 @@ section > h2 { font-family: var(--font-display); font-weight: 700; letter-spacin
 
 <style>
 .nkis { margin: 2.5rem 0; }
+.nkis .lead { margin: 0.5rem 0 0.25rem; max-width: 42rem; }
 .nkis h2 small { font-size: var(--step--1); font-weight: 400; color: var(--muted); margin-left: 0.5rem; }
 .nkis .meta, .nkis-more .meta { color: var(--muted); font-size: 0.875rem; margin: 0.25rem 0 0.75rem; }
 .nkis-tools { display: grid; gap: 0.75rem; }
@@ -1842,7 +1844,7 @@ section > h2 { font-family: var(--font-display); font-weight: 700; letter-spacin
   }
   fetch("nkis.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function (d) {
     D = d;
-    document.getElementById("nkis-meta").textContent = "국책연구기관이 NKIS에 올린 " + d.since + "년 이후 보고서·정책자료 " + d.items.length.toLocaleString("ko-KR") + "건의 목록입니다 (" + d.updated + " 받음).";
+    document.getElementById("nkis-meta").textContent = "목록 출처 국가정책연구포털(NKIS) · " + d.updated + " 받음 · 보고서·정책자료 " + d.items.length.toLocaleString("ko-KR") + "건";
     var classes = {};
     d.items.forEach(function (it) { if (it.c) classes[it.c] = (classes[it.c] || 0) + 1; });
     Object.keys(classes).sort(function (a, b) { return classes[b] - classes[a]; }).forEach(function (c) {
