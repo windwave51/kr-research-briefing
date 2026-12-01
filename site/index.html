@@ -467,10 +467,22 @@ section > h2 { font-family: var(--font-display); font-weight: 700; letter-spacin
   <header class="masthead">
     <div class="kicker"><span class="orgs">한국개발연구원 · 한국은행 · 세종연구소 · 통일연구원 · 국회예산정책처 · 에너지경제연구원 · 자본시장연구원</span><span class="badge">초안</span></div>
     <h1>국내 연구기관 리포트 브리핑</h1>
-    <p class="lede">국책·민간 연구기관 보고서로 레포트 주제를 찾고, 믿을 만한 자료를 모아 출처 표기까지 챙기는 곳입니다. 연구기관 7곳의 새 보고서는 이슈별로 묶어 기관마다 어디서 다르게 보는지 정리했습니다.</p>
-    <p class="tiers">자료는 확인한 정도에 따라 세 가지로 나눠 보여 줍니다. <span class="tier t1">원문 대조</span> 원문을 읽고 수치마다 쪽수를 달았습니다 · <span class="tier t2">초록 요약</span> NKIS 초록을 읽고 세 줄로 요약했습니다 · <span class="tier t3">목록</span> 제목·기관·연도만 있습니다.</p>
+    <p class="lede">학부생이 국책·민간 연구기관 보고서로 레포트 주제를 찾고, 믿을 만한 자료를 모아 출처 표기까지 챙기는 곳입니다. 연구기관 7곳의 새 보고서는 이슈별로 묶어 기관마다 어디서 다르게 보는지 정리했습니다.</p>
+    <p class="vsai-line"><b>모든 자료가 실제 보고서로 이어지고, '원문 대조' 자료의 수치는 원문 쪽수로 확인할 수 있습니다.</b></p>
+    <details class="vsai"><summary>AI 검색과 무엇이 다른가요?</summary>
+      <ul>
+        <li><b>지어낸 출처가 없습니다.</b> 연구기관 게시판과 국가정책연구포털(NKIS)에 실제로 올라온 보고서만 싣습니다.</li>
+        <li><b>수치를 원문에서 확인할 수 있습니다.</b> '원문 대조' 자료는 수치마다 원문 쪽을 달았고, 원문과 맞춰 보지 못한 수치는 싣지 않습니다.</li>
+        <li><b>인용 정보가 정확합니다.</b> 저자·연도·기관을 게시판과 NKIS 서지에서 그대로 가져와 APA·Chicago·MLA로 만듭니다.</li>
+        <li><b>기관마다 다른 시각을 합치지 않습니다.</b> 같은 이슈에서 기관끼리 어디서 갈리는지 그대로 보여 줍니다.</li>
+        <li><b>어디까지 확인했는지 밝힙니다.</b> 원문 대조 · 초록 요약 · 목록, 그리고 전문·일부·요약문만 읽었는지를 표시합니다.</li>
+      </ul>
+      <p>AI를 쓰지 말라는 뜻은 아닙니다. 여기서 고른 자료를 AI에 붙여 "이 자료만 근거로" 쓰게 하면 출처를 지어내는 일을 줄일 수 있습니다.</p>
+    </details>
+    <p class="tiers">자료는 확인한 정도에 따라 세 가지로 나눠 보여 줍니다. <span class="tier t1">원문 대조</span> 원문을 읽고 수치마다 쪽수를 달았습니다 · <span class="tier t2">초록 요약</span> NKIS 초록을 AI의 도움을 받아 세 줄로 정리했습니다(원문 대조 없음) · <span class="tier t3">목록</span> 제목·기관·연도만 있습니다.</p>
     <p class="period">수록 <b>2026-10-26 ~ 2026-11-27</b> 발간 보고서 39건 · 마지막 정리 <b>2026-11-28</b><span id="fresh-count" hidden></span>
       <span class="cadence">주요 이슈는 매일이 아니라 새 보고서를 정리할 때 바뀝니다.</span></p>
+    <p class="when"><b>언제 바뀌나요?</b> 매일 자동으로 바뀌지 않습니다. 연구기관 7곳의 새 보고서는 정리자가 읽고 정리할 때 카드로 더해지고(카드의 "새 글" 표시는 그날 정리했다는 뜻), 정리 전 새 글은 <a href="#fresh">최근 자료</a>에 목록으로 먼저 보입니다. NKIS 목록은 2026-11-30에 받은 것입니다.</p>
     <p class="route">처음이라면 <a href="#topic">주제 찾기</a> → <a href="#issues">주요 이슈</a> → <a href="#all">자료 찾기</a>에서 인용 복사 순서로 쓰세요.</p>
     <details class="how">
       <summary>왜 만들었나요?</summary>
@@ -493,7 +505,8 @@ section > h2 { font-family: var(--font-display); font-weight: 700; letter-spacin
     <div class="trend" id="trend" hidden>
       <div><h3>올해 많이 나온 낱말<small id="trend-latest"></small></h3><p class="words" id="trend-top"></p></div>
       <div><h3>작년보다 늘어난 낱말<small id="trend-base"></small></h3><p class="words" id="trend-rise"></p></div>
-      <p class="meta">NKIS 보고서 제목의 낱말을 해마다 센 것입니다(같은 해 같은 시리즈는 한 번). 올해 자료는 등록이 늦게 몰리므로 건수보다 비중으로 견줬습니다. 낱말을 누르면 자료 찾기로 갑니다.</p>
+      <div class="trend-pick" id="trend-pick" hidden></div>
+      <p class="meta">NKIS 보고서 제목의 낱말을 해마다 센 것입니다(같은 해 같은 시리즈는 한 번). 올해 자료는 등록이 늦게 몰리므로 건수보다 비중으로 견줬습니다. 낱말을 누르면 바로 아래에 자료가 펼쳐집니다.</p>
     </div>
     <div class="nkis-draw"><button type="button" class="nkis-btn" id="nkis-draw">주제 뽑기</button>
       <span class="meta">최근 2년 NKIS 자료 가운데 하나를 무작위로 보여 줍니다.</span></div>
@@ -510,20 +523,19 @@ section > h2 { font-family: var(--font-display); font-weight: 700; letter-spacin
   <div class="sheet" data-sheet="nk-us-first-deal"><section class="tldr"><h4>세 줄 요약</h4><ol><li>북미 대화가 다시 열리면 첫 합의가 시험 유예에 그칠지, 핵물질 생산 중단·검증까지 갈지가 걸려 있다.</li><li>세종연구소 2026-28은 시험 유예를 현실적인 첫 목표로 보고, 2026-30은 <strong>생산 중단·검증을 대화 전에 미국과 협의하라</strong>고 한다.</li><li>세종 2026-32는 생산·핵실험 중단만으론 일본이 불충분하게 볼 수 있다고 하고, 통일연구원은 북핵 희석을 경계하며 긴장완화를 먼저 두자고 한다.</li></ol></section><figure class="chart"><figcaption>핵탄두 보유량(2026년, 기)</figcaption><ul class="bars"><li><span class="lab">러시아</span><span class="bar"><i style="width:100.0%"></i></span><span class="val">5,420</span></li><li><span class="lab">미국</span><span class="bar"><i style="width:93.0%"></i></span><span class="val">5,042</span></li><li><span class="lab">중국</span><span class="bar"><i style="width:11.4%"></i></span><span class="val">620</span></li></ul><p class="src">출처: 통일연구원 CO 26-83, PDF p. 3 (SIPRI 기반 저자 작성)</p></figure><section><h4>어디서 갈리나</h4><ul><li><strong>첫 합의의 범위</strong>: 세종 2026-28은 시험 중단과 생산 동결에 대가를 따로 두자고 하고<span class="ref">PDF p. 3</span>, 세종 2026-30은 시험 제한만으론 핵능력 확대를 못 막는다고 본다<span class="ref">PDF p. 30–31</span>.</li><li>한·일의 순서: 세종 2026-32는 일본이 미사일·검증 없는 중간합의를 불충분하게 볼 수 있다고 한다<span class="ref">PDF p. 16</span>.</li></ul></section><section><h4>무엇이 바뀌었나</h4><ul><li>10-30(세종 2026-28)에서 11-23(2026-30) 사이 무게가 시험 유예에서 생산 중단·검증의 사전 협의로 옮겨 갔다(두 글은 필자가 다르다).</li><li>11-24(세종 2026-32)에 한·일 기대치 차이가 더해졌다.</li></ul></section><section class="think"><h4>생각해 볼 질문</h4><div class="q"><p class="q-title">첫 합의는 시험 유예에 그칠까, 핵물질 생산 중단과 검증까지 들어갈까? (추적 질문 <a href="#q2">Q2</a>)</p><ul><li><b>갈리는 지점</b>세종 2026-28은 둘을 서로 다른 성과로 보고<span class="ref">PDF p. 2, 22</span>, 2026-30은 생산 중단·검증을 초기에 다루라고 한다<span class="ref">PDF p. 30–31</span>.</li><li><b>확인할 단서</b>북미 첫 회담 의제에 생산 동결이나 검증이 들어가는지</li></ul><label class="my-take"><b>내 생각은?</b><textarea data-take="nk-us-first-deal|q1" rows="2" placeholder="나는 ___ 라고 본다. 근거 하나: ___"></textarea><small class="take-note">이 브라우저에만 저장되고 공개되지 않습니다</small></label><div class="discuss" data-term="북미 협상의 첫 단계 · 질문 1" hidden></div></div><div class="q"><p class="q-title">시험 유예만으로 회담이 열리면, 미국이 내놓는 대가가 한미 연합방위에 닿을까?</p><ul><li><b>갈리는 지점</b>세종 2026-28은 연합방위를 약화하는 거래를 막으라 하고<span class="ref">PDF p. 22</span>, 통일연구원은 확장억제가 협상에 오를 가능성을 경고한다<span class="ref">PDF p. 9–11</span>.</li><li><b>확인할 단서</b>북미 회담 의제·결과 문서에 연합훈련 조정·확장억제가 들어가는지</li></ul><label class="my-take"><b>내 생각은?</b><textarea data-take="nk-us-first-deal|q2" rows="2" placeholder="나는 ___ 라고 본다. 근거 하나: ___"></textarea><small class="take-note">이 브라우저에만 저장되고 공개되지 않습니다</small></label><div class="discuss" data-term="북미 협상의 첫 단계 · 질문 2" hidden></div></div></section><details class="evidence"><summary>근거 보기<small>기관별 시각 · 핵심 수치 · 원문 쪽 포함</small></summary><section><h4>기관별 시각</h4><ul><li><strong>세종연구소 2026-28 (10-30, 이성윤)</strong>: 초기 목표로는 접촉 재개와 제한적 시험 유예가 현실적이라고 본다. 시험 중단과 핵물질 생산 동결은 서로 다른 성과이니 각각 대가를 따로 두고, 초기에 핵시설 전체 목록 제출을 기대하기는 어렵다고 한다. 한국은 미국 본토 위협을 줄이는 대가로 연합방위 핵심 기능을 약화하거나, 검증되지 않은 약속에 큰 보상을 먼저 주는 거래를 막아야 한다고 권한다. (<a href="#2026-10-30-sejong-next-nk-us-summit">세종 2026-28</a>, PDF p. 2–3, 22)</li><li><strong>통일연구원 (11-20, 김민성)</strong>: 11-19 미·중·러 정상회의 공동선언에 북핵 합의는 없었고, 핵 의제도 이행 목표 없는 원칙 수준이었다. 강대국 핵 군비통제 논의에서 "비핵화"라는 말이 섞여 쓰이면 북한이 군비통제 당사국을 자처할 여지가 생기고, 한미 확장억제가 협상 대상으로 오를 수 있다고 경고한다. (<a href="#2026-11-20-kinu-us-china-russia-summit">통일연구원 CO 26-83</a>, PDF p. 5, 9–11)</li><li><strong>세종연구소 2026-30 (11-23, 최은주)</strong>: 시험 제한 중심 합의만으로는 핵물질 생산과 핵능력 확대를 막기 어렵다며, 초기 협상에서 핵물질 생산 중단과 검증을 어떻게 다룰지 대화 재개 전에 미국과 협의하라고 한다. 북중·북러 협력이 북한에게 미국과의 관계 개선을 서두르지 않을 여건을 주지만, 제재 완화와 안전보장에서 미국을 대체하지는 못한다고 본다. (<a href="#2026-11-23-sejong-nk-foreign-policy-realignment">세종 2026-30</a>, PDF p. 25–26, 30–31)</li><li><strong>세종연구소 2026-32 (11-24, 진창수)</strong>: 한일은 비핵화 목표가 아니라 순서에서 갈린다고 본다. 한국은 핵물질 생산·핵실험 중단을 첫 단계로 보지만, 일본은 미사일 사거리·배치·검증이 빠진 중간합의를 불충분하다고 볼 수 있고, 납치 문제와 대만 유사시 역할에서도 차이가 드러날 수 있다고 한다. (<a href="#2026-11-24-sejong-takaichi-stability-korea-japan">세종 2026-32</a>, PDF p. 16–17)</li><li><strong>통일연구원 (11-26, 서보혁)</strong>: 김정은이 11-22 10개국 대사의 신임장을 처음 직접 받은 것은 대외정책 직할과 대외관계 확대 의지를 보여 주지만, 그 이면에 핵보유국 지위를 기정사실화하려는 의도가 있다고 본다. 북핵은 "핵전쟁 없는 세계"의 일부로 장기 목표에 두고, 당면 과제는 긴장완화와 대화 분위기 조성에 두자고 권한다. (<a href="#2026-11-26-kinu-kim-credentials-ten-ambassadors">통일연구원 CO 26-84</a>, PDF p. 2–5)</li></ul></section><section><h4>핵심 수치</h4><div class="table-wrap"><table><thead><tr><th>지표</th><th>값</th><th>출처</th></tr></thead><tbody><tr><td>중국 핵탄두 보유량 (2026년)</td><td>620기, 2016년 대비 +138.5%</td><td>통일연구원, PDF p. 3 (SIPRI 기반 저자 작성)</td></tr><tr><td>미국·러시아 핵탄두 보유량 (2026년)</td><td>5,042기 · 5,420기</td><td>통일연구원, PDF p. 3</td></tr><tr><td>New START 제한 (2026-02 만료)</td><td>배치 전략 핵탄두 1,550기, 운반수단 700기</td><td>통일연구원, PDF p. 2</td></tr><tr><td>북한군 군사분계선 침범 (2026년 8~9월)</td><td>50여 회 (한국군 집계)</td><td>세종 2026-30, PDF p. 22</td></tr><tr><td>김정은에게 신임장을 낸 나라 (11-22)</td><td>10개국, 그중 북한 상주공관 8개국</td><td>통일연구원 CO 26-84, PDF p. 2</td></tr></tbody></table></div></section></details><p class="sheet-foot">보고서 5건 · 정리 2026-11-30 · 원문이 말한 내용만 묶었으며 정리자의 판단은 넣지 않았습니다. 쪽 표시는 원문 쪽입니다.</p></div></details></li></ul>
     </div>
     <div class="issue-group">
-    <p class="group-head"><b>그 밖의 이슈</b>최근 정리에서 나온 이슈입니다. 누르면 한 문단 설명과 관련 자료가 펼쳐집니다.</p><ul class="issue-lines"><li><details><summary><span class="sec">경제·금융</span><span class="t">물가와 통화정책</span><span class="n">자료 3 · 기관 2</span></summary>
-  <p>한국은행은 근원물가가 2026·2027년 모두 2.6%로 높은 오름세를 이어간다고 보고(<a href="#2026-11-26-bok-economic-outlook-2026-nov">한국은행 경제전망</a>), KDI는 긴축 유지를 권한다. 한국은행 이슈노트는 원화절상이 수입물가를 거쳐 물가 하방압력이 될 수 있다고 본다(<a href="#2026-11-18-kdi-economic-outlook-2026-2h">KDI 경제전망</a>, <a href="#2026-11-19-bok-won-appreciation-effects">원화절상</a>).</p></details></li><li><details><summary><span class="sec">경제·금융</span><span class="t">증시 급락과 시장안정 수단</span><span class="n">자료 2 · 기관 1</span></summary>
-  <p>11월 2~6일 외국인이 코스피에서 10.4조원을 순매도한 가운데, 자본시장연구원은 증안펀드를 지수 방어가 아니라 거래 기능 회복에 쓰라고 하고(<a href="#2026-11-23-kcmi-stock-stabilization-fund">증안펀드</a>), 같은 기관은 앞서 코스닥 한계기업 비중이 29.4%(2025년)까지 올랐다고 짚었다(<a href="#2026-11-16-kcmi-kosdaq-distress">코스닥 부실</a>).</p></details></li><li><details><summary><span class="sec">경제·금융</span><span class="t">한 세원에 묶인 재정</span><span class="n">자료 2 · 기관 1</span></summary>
-  <p>국회예산정책처는 소방공무원 인건비의 지방 부담(<a href="#2026-11-19-nabo-fire-service-finance">소방재정</a>)과 극장 입장권 부과금에 기대는 영화발전기금(<a href="#2026-11-24-nabo-film-industry-finance">영화산업</a>)처럼 재원이 한쪽에 묶인 구조를 짚었다.</p></details></li><li><details><summary><span class="sec">산업·에너지·기후</span><span class="t">유가와 중동</span><span class="n">자료 1 · 기관 1</span></summary>
-  <p>미국 중간선거 뒤 중동전쟁 종식 기대로 유가가 급락·반등을 거듭했고, 미·이란 협상과 호르무즈 재개방이 변수로 꼽힌다(<a href="#2026-11-16-keei-oil-price-midterms">국제유가</a>).</p></details></li><li><details><summary><span class="sec">산업·에너지·기후</span><span class="t">에너지 전환과 미국 정치</span><span class="n">자료 3 · 기관 2</span></summary>
-  <p>IRENA는 2035년까지 실행 단계로의 전환을 강조하고(<a href="#2026-11-16-keei-weto-2026">WETO 2026</a>), 에너지경제연구원은 중간선거 뒤에도 연방 기후정책 전환은 어렵다고 본다(<a href="#2026-11-16-keei-us-midterms-climate-energy">미국 기후·에너지</a>). 한국은행은 탄소중립이 2060년까지 성장률을 연평균 0.06~0.07%p 낮춘다고 추정했다(<a href="#2026-10-28-bok-carbon-neutral-pathways">탄소중립</a>).</p></details></li><li><details><summary><span class="sec">산업·에너지·기후</span><span class="t">AI 확산의 두 얼굴</span><span class="n">자료 2 · 기관 1</span></summary>
-  <p>생성형 AI 업무 활용률은 66.5%로 올랐지만 생산성 전환은 아직 얕고(<a href="#2026-11-17-bok-ai-productivity">AI 생산성</a>), AI 노출 직무에서 청년 초급 일자리 수요가 줄고 있다(<a href="#2026-10-26-bok-youth-employment">청년고용</a>).</p></details></li><li><details><summary><span class="sec">산업·에너지·기후</span><span class="t">공급망 거점의 재편</span><span class="n">자료 1 · 기관 1</span></summary>
-  <p>베트남은 상품 수출의 77.3%를 외국인투자기업이 맡고 미국(수출의 약 32.3%)과 중국(최대 수입국) 사이에 놓여 있으며, 2025년 대베트남 FDI에서 중국(약 57억 달러)이 한국(약 53억 달러)을 앞섰다(<a href="#2026-11-27-sejong-vietnam-to-lam">베트남</a>).</p></details></li><li><details><summary><span class="sec">국제·안보</span><span class="t">북미 협상의 첫 단계</span><span class="n">자료 4 · 기관 2</span></summary>
-  <p>세종 2026-28은 초기 합의로 접촉 재개와 제한적 시험 유예가 현실적이라고 보고(<a href="#2026-10-30-sejong-next-nk-us-summit">북미정상회담</a>), 세종 2026-30은 초기에 핵물질 생산 중단과 검증을 미국과 미리 협의하라고 한다(<a href="#2026-11-23-sejong-nk-foreign-policy-realignment">북한 대외정책</a>). 세종 2026-32는 한국이 첫 단계로 보는 핵물질 생산·핵실험 중단을 일본은 미사일·검증이 빠지면 불충분하다고 볼 수 있다고 짚는다(<a href="#2026-11-24-sejong-takaichi-stability-korea-japan">다카이치</a>). 통일연구원은 비핵화를 장기 목표로 두고 긴장완화를 먼저 하자고 한다(<a href="#2026-11-26-kinu-kim-credentials-ten-ambassadors">대사 신임장</a>).</p></details></li><li><details><summary><span class="sec">국제·안보</span><span class="t">주한미군과 거부방어</span><span class="n">자료 1 · 기관 1</span></summary>
-  <p>세종포커스는 미 육군 다영역효과대대의 주한미군 이전이 추진되고 제3 MDTF가 한미연합훈련에 참여해, 타이폰이 오지 않아도 한국이 미국의 인도-태평양 작전체계에 연결되고 있다고 본다(<a href="#2026-10-27-sejong-us-army-mdtf">MDTF</a>).</p></details></li><li><details><summary><span class="sec">국제·안보</span><span class="t">김정은 시대의 상징과 대외 행보</span><span class="n">자료 3 · 기관 2</span></summary>
-  <p>통일연구원은 김정은이 헌법 개정으로 넘겨받은 권한으로 10개국 대사의 신임장을 처음 직접 받았고(<a href="#2026-11-26-kinu-kim-credentials-ten-ambassadors">대사 신임장</a>), 국기 종횡비를 1:2에서 1:1.65로 바꾸며 흰색의 의미를 민족에서 당·수령 충성으로 옮겼다고 분석한다(<a href="#2026-11-27-kinu-nk-flag-redesign">국기</a>). 세종포커스는 10월 사망설이 공개 자료만으로도 신뢰하기 어려웠다며 대북 정보 검증 원칙을 제시했다(<a href="#2026-10-28-sejong-kim-death-rumor-verification">사망설</a>).</p></details></li><li><details><summary><span class="sec">국제·안보</span><span class="t">주변국 지도부의 재편</span><span class="n">자료 2 · 기관 1</span></summary>
-  <p>일본은 다카이치 총리가 중의원 465석 중 316석을 얻었지만 비례 득표율은 약 36.7%였고(<a href="#2026-11-24-sejong-takaichi-stability-korea-japan">다카이치</a>), 베트남은 또 럼이 당서기장·국가주석을 겸하며 연 10% 이상 성장을 내걸었다(필자는 7~8%대를 현실적으로 봄, <a href="#2026-11-27-sejong-vietnam-to-lam">베트남</a>).</p></details></li><li><details><summary><span class="sec">인구·노동</span><span class="t">지역 인구의 분화</span><span class="n">자료 1 · 기관 1</span></summary>
-  <p>전국 인구는 2045년 4,884만명으로 줄고, 지역 인구변동의 주된 요인이 이동에서 자연감소로 바뀐다는 전망(<a href="#2026-11-18-nabo-regional-population-outlook">지역인구전망</a>).</p></details></li><li><details><summary><span class="sec">인구·노동</span><span class="t">청년과 임금</span><span class="n">자료 2 · 기관 2</span></summary>
-  <p>청년고용은 실업률보다 질에서 악화되고(<a href="#2026-10-26-bok-youth-employment">청년고용</a>), 실질임금은 2026년 상반기 0.3% 상승에 그쳤다(<a href="#2026-11-16-kdi-real-wage-productivity">실질임금</a>).</p></details></li><li><details><summary><span class="sec">인구·노동</span><span class="t">돌봄 인력의 질</span><span class="n">자료 1 · 기관 1</span></summary>
+    <p class="group-head"><b>그 밖의 이슈</b>최근 정리에서 나온 이슈입니다. 누르면 한 문단 설명과 관련 자료가 펼쳐집니다.</p><ul class="issue-lines"><li><details><summary><span class="sec">경제·금융</span><span class="t">근원물가 · 원화절상 · 긴축 기조</span><span class="n">자료 3 · 기관 2</span></summary>
+  <p>한국은행은 근원물가가 2026·2027년 모두 2.6%로 높은 오름세를 이어간다고 보고(<a href="#2026-11-26-bok-economic-outlook-2026-nov">한국은행 경제전망</a>), KDI는 긴축 유지를 권한다. 한국은행 이슈노트는 원화절상이 수입물가를 거쳐 물가 하방압력이 될 수 있다고 본다(<a href="#2026-11-18-kdi-economic-outlook-2026-2h">KDI 경제전망</a>, <a href="#2026-11-19-bok-won-appreciation-effects">원화절상</a>).</p></details></li><li><details><summary><span class="sec">경제·금융</span><span class="t">외국인 순매도 · 증안펀드 · 코스닥 한계기업</span><span class="n">자료 2 · 기관 1</span></summary>
+  <p>11월 2~6일 외국인이 코스피에서 10.4조원을 순매도한 가운데, 자본시장연구원은 증안펀드를 지수 방어가 아니라 거래 기능 회복에 쓰라고 하고(<a href="#2026-11-23-kcmi-stock-stabilization-fund">증안펀드</a>), 같은 기관은 앞서 코스닥 한계기업 비중이 29.4%(2025년)까지 올랐다고 짚었다(<a href="#2026-11-16-kcmi-kosdaq-distress">코스닥 부실</a>).</p></details></li><li><details><summary><span class="sec">경제·금융</span><span class="t">소방공무원 인건비 · 영화발전기금 · 지방재정</span><span class="n">자료 2 · 기관 1</span></summary>
+  <p>국회예산정책처는 소방공무원 인건비의 지방 부담(<a href="#2026-11-19-nabo-fire-service-finance">소방재정</a>)과 극장 입장권 부과금에 기대는 영화발전기금(<a href="#2026-11-24-nabo-film-industry-finance">영화산업</a>)처럼 재원이 한쪽에 묶인 구조를 짚었다.</p></details></li><li><details><summary><span class="sec">산업·에너지·기후</span><span class="t">국제유가 · 미·이란 협상 · 호르무즈 해협</span><span class="n">자료 1 · 기관 1</span></summary>
+  <p>미국 중간선거 뒤 중동전쟁 종식 기대로 유가가 급락·반등을 거듭했고, 미·이란 협상과 호르무즈 재개방이 변수로 꼽힌다(<a href="#2026-11-16-keei-oil-price-midterms">국제유가</a>).</p></details></li><li><details><summary><span class="sec">산업·에너지·기후</span><span class="t">에너지전환 전망 · 미국 중간선거 · 탄소중립 비용</span><span class="n">자료 3 · 기관 2</span></summary>
+  <p>IRENA는 2035년까지 실행 단계로의 전환을 강조하고(<a href="#2026-11-16-keei-weto-2026">WETO 2026</a>), 에너지경제연구원은 중간선거 뒤에도 연방 기후정책 전환은 어렵다고 본다(<a href="#2026-11-16-keei-us-midterms-climate-energy">미국 기후·에너지</a>). 한국은행은 탄소중립이 2060년까지 성장률을 연평균 0.06~0.07%p 낮춘다고 추정했다(<a href="#2026-10-28-bok-carbon-neutral-pathways">탄소중립</a>).</p></details></li><li><details><summary><span class="sec">산업·에너지·기후</span><span class="t">생성형 AI 활용률 · AI 생산성 · 청년 초급 일자리</span><span class="n">자료 2 · 기관 1</span></summary>
+  <p>생성형 AI 업무 활용률은 66.5%로 올랐지만 생산성 전환은 아직 얕고(<a href="#2026-11-17-bok-ai-productivity">AI 생산성</a>), AI 노출 직무에서 청년 초급 일자리 수요가 줄고 있다(<a href="#2026-10-26-bok-youth-employment">청년고용</a>).</p></details></li><li><details><summary><span class="sec">산업·에너지·기후</span><span class="t">베트남 · 외국인투자기업 · 대베트남 FDI</span><span class="n">자료 1 · 기관 1</span></summary>
+  <p>베트남은 상품 수출의 77.3%를 외국인투자기업이 맡고 미국(수출의 약 32.3%)과 중국(최대 수입국) 사이에 놓여 있으며, 2025년 대베트남 FDI에서 중국(약 57억 달러)이 한국(약 53억 달러)을 앞섰다(<a href="#2026-11-27-sejong-vietnam-to-lam">베트남</a>).</p></details></li><li><details><summary><span class="sec">국제·안보</span><span class="t">주한미군 · 다영역임무부대 · 거부방어</span><span class="n">자료 1 · 기관 1</span></summary>
+  <p>세종포커스는 미 육군 다영역효과대대의 주한미군 이전이 추진되고 제3 MDTF가 한미연합훈련에 참여해, 타이폰이 오지 않아도 한국이 미국의 인도-태평양 작전체계에 연결되고 있다고 본다(<a href="#2026-10-27-sejong-us-army-mdtf">MDTF</a>).</p></details></li><li><details><summary><span class="sec">국제·안보</span><span class="t">대사 신임장 · 국기 변경 · 사망설 검증</span><span class="n">자료 3 · 기관 2</span></summary>
+  <p>통일연구원은 김정은이 헌법 개정으로 넘겨받은 권한으로 10개국 대사의 신임장을 처음 직접 받았고(<a href="#2026-11-26-kinu-kim-credentials-ten-ambassadors">대사 신임장</a>), 국기 종횡비를 1:2에서 1:1.65로 바꾸며 흰색의 의미를 민족에서 당·수령 충성으로 옮겼다고 분석한다(<a href="#2026-11-27-kinu-nk-flag-redesign">국기</a>). 세종포커스는 10월 사망설이 공개 자료만으로도 신뢰하기 어려웠다며 대북 정보 검증 원칙을 제시했다(<a href="#2026-10-28-sejong-kim-death-rumor-verification">사망설</a>).</p></details></li><li><details><summary><span class="sec">국제·안보</span><span class="t">다카이치 정권 · 또 럼 체제 · 일본 총선</span><span class="n">자료 2 · 기관 1</span></summary>
+  <p>일본은 다카이치 총리가 중의원 465석 중 316석을 얻었지만 비례 득표율은 약 36.7%였고(<a href="#2026-11-24-sejong-takaichi-stability-korea-japan">다카이치</a>), 베트남은 또 럼이 당서기장·국가주석을 겸하며 연 10% 이상 성장을 내걸었다(필자는 7~8%대를 현실적으로 봄, <a href="#2026-11-27-sejong-vietnam-to-lam">베트남</a>).</p></details></li><li><details><summary><span class="sec">인구·노동</span><span class="t">지역 인구 전망 · 자연감소 · 인구 이동</span><span class="n">자료 1 · 기관 1</span></summary>
+  <p>전국 인구는 2045년 4,884만명으로 줄고, 지역 인구변동의 주된 요인이 이동에서 자연감소로 바뀐다는 전망(<a href="#2026-11-18-nabo-regional-population-outlook">지역인구전망</a>).</p></details></li><li><details><summary><span class="sec">인구·노동</span><span class="t">청년고용 · 실질임금 · 비반도체 생산성</span><span class="n">자료 2 · 기관 2</span></summary>
+  <p>청년고용은 실업률보다 질에서 악화되고(<a href="#2026-10-26-bok-youth-employment">청년고용</a>), 실질임금은 2026년 상반기 0.3% 상승에 그쳤다(<a href="#2026-11-16-kdi-real-wage-productivity">실질임금</a>).</p></details></li><li><details><summary><span class="sec">인구·노동</span><span class="t">요양시설 · 숙련 간호인력 · 건강보험 진료비</span><span class="n">자료 1 · 기관 1</span></summary>
   <p>요양시설의 숙련 간호인력을 늘리면 건강보험 진료비가 준다는 분석(<a href="#2026-11-03-kdi-nursing-home-skilled-nurses">요양 간호인력</a>).</p></details></li></ul>
     </div>
     <p class="caption">보고서들이 말한 내용을 정리자가 이슈별로 묶은 것이며, 기관의 공식 의견이나 정리자의 판단이 아닙니다.</p>
@@ -1360,6 +1372,7 @@ section > h2 { font-family: var(--font-display); font-weight: 700; letter-spacin
   </section>
   <section class="method" aria-labelledby="method">
     <h2 id="method">이 브리핑을 만드는 방법</h2>
+    <p class="ai-use"><b>AI 사용 범위.</b> 노트와 요약은 정리자가 AI(Claude)의 도움을 받아 씁니다. '원문 대조' 자료의 수치는 원문 문장과 맞춰 본 것만 싣고 쪽수를 붙이며, 이 검사를 통과하지 못하면 페이지를 만들지 않습니다. NKIS '초록 요약'은 초록을 바탕으로 AI의 도움을 받아 정리한 것으로, 원문과 대조하지 않았습니다. 2026-12-01에 요약 104건 중 20건을 무작위로 골라 초록 전문과 대조했습니다. 초록과 어긋나는 내용은 없었지만 초록 뒷부분의 결론이 빠졌거나 일반론에 그친 5건이 있어 고쳤습니다.</p>
     <p>각 기관 게시판에 새 글이 올라오면 원문을 내려받아 보관하고, 그 원문을 읽고 카드를 씁니다. 카드에는 원문이 말한 것과 정리자의 해석을 섞지 않고, 실제로 읽은 범위를 적습니다.</p>
     <ol class="steps">
       <li><b>새 글 확인</b>: 프로그램이 각 기관 게시판의 최신 목록을 보고 새 보고서의 원문을 저장합니다. 이 단계에는 AI를 쓰지 않습니다.</li>
@@ -1726,6 +1739,26 @@ section > h2 { font-family: var(--font-display); font-weight: 700; letter-spacin
 </script>
 
 <style>
+.masthead .vsai-line { margin: 0.5rem 0 0.25rem; max-width: 46rem; }
+.masthead details.vsai { font-size: 0.9375rem; max-width: 46rem; margin: 0 0 0.5rem; }
+.masthead details.vsai > summary { cursor: pointer; color: var(--accent); font-weight: 600; font-size: 0.875rem; }
+.masthead details.vsai ul { margin: 0.4rem 0; padding-left: 1.2rem; }
+.masthead details.vsai li { margin: 0.2rem 0; }
+.flag.verify { font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent); border: 1px solid var(--accent); border-radius: 3px; padding: 0 0.35rem; }
+.linkcopy { font: inherit; font-size: 0.75rem; color: var(--muted); background: none; border: 1px solid var(--line); border-radius: 3px; padding: 0 0.4rem; margin-left: 0.4rem; cursor: pointer; }
+.linkcopy:hover { color: var(--ink); border-color: var(--ink); }
+.ai-use { font-size: 0.9375rem; border-left: 3px solid var(--accent); padding-left: 0.75rem; }
+.masthead .when { font-size: 0.875rem; color: var(--muted); max-width: 46rem; }
+.masthead .when b { color: var(--ink); }
+details.more-filters { margin-top: 0.25rem; }
+details.more-filters > summary { cursor: pointer; font-size: 0.875rem; color: var(--muted); padding: 0.25rem 0; }
+.org-notes { margin: 0.1rem 0 0.5rem; padding: 0; list-style: none; font-size: 0.8125rem; color: var(--muted); display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0.1rem 1rem; }
+.org-notes b { color: var(--ink); font-weight: 600; }
+.trend-pick { grid-column: 1 / -1; border: 1px solid var(--line); border-left: 3px solid var(--accent); background: var(--surface); border-radius: 3px; padding: 0.6rem 0.9rem; }
+.trend-pick h4 { margin: 0 0 0.3rem; font-size: 0.9375rem; }
+.trend-pick h4 small { font-weight: 400; color: var(--muted); font-size: 0.8125rem; margin-left: 0.4rem; }
+.trend .words button[aria-expanded="true"] { border-color: var(--accent); color: var(--accent); }
+.nkis-row .nosum { display: block; font-size: 0.75rem; color: var(--muted); }
 .masthead .tiers { font-size: 0.875rem; color: var(--muted); max-width: 46rem; }
 .tier { display: inline-block; font-size: 0.75rem; font-weight: 600; border-radius: 3px; padding: 0 0.4rem; margin: 0 0.15rem; border: 1px solid; white-space: nowrap; }
 .tier.t1 { color: var(--accent); border-color: var(--accent); }
@@ -1800,13 +1833,27 @@ details.curator > summary small { display: block; color: var(--muted); font-size
       into.append(b);
     });
   }
+  // 고정 링크 복사(2026-12-01): 조별 과제에서 같은 근거를 나누기 쉽게
+  function linkButton(id) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "linkcopy"; b.textContent = "링크 복사";
+    b.addEventListener("click", function (e) { e.stopPropagation(); copy(location.origin + location.pathname + "#" + id, b); });
+    return b;
+  }
   function tier(cls, text) { var s = document.createElement("span"); s.className = "tier " + cls; s.textContent = text; return s; }
   function row(it, tag) {
     var li = document.createElement(tag || "li"), a = document.createElement("a"), who = document.createElement("span");
     li.className = "nkis-row";
     a.href = nkisLink(it); a.target = "_blank"; a.rel = "noopener"; a.textContent = it.t + " ↗";
     who.className = "who"; who.textContent = it.a + " · " + it.y + " · " + it.c + " · " + it.k + (it.w ? " · " + it.w : "");
-    li.append(it.m ? tier("t2", "초록 요약") : tier("t3", "목록"), " ", a, who);
+    var badge = it.m ? tier("t2", "초록 요약") : tier("t3", "목록");
+    badge.title = it.m ? "NKIS 초록을 AI의 도움을 받아 세 줄로 정리했습니다. 원문과 대조하지 않았습니다" : "제목·기관·연도만 있습니다";
+    li.append(badge, " ", a, who);
+    if (!it.m) {
+      var no = document.createElement("span"); no.className = "nosum";
+      no.textContent = "요약 없음 · 제목을 누르면 NKIS에서 초록을 볼 수 있습니다";
+      li.append(no);
+    }
     if (it.m) {
       var ol = document.createElement("ol"); ol.className = "m";
       it.m.forEach(function (line) { var l = document.createElement("li"); l.textContent = line; ol.append(l); });
@@ -1865,26 +1912,103 @@ details.curator > summary small { display: block; color: var(--muted); font-size
     }
     box.hidden = false;
   }
+  // 낱말을 누르면 낱말 칸 아래에 자료 5건을 펼친다(2026-12-01 사용자 테스트 1: 누를 때마다 자료 찾기로 넘어가 불편).
+  // 자료 찾기로 옮기는 것은 "모두 보기"를 누를 때만
+  function pickWord(word, button) {
+    var box = document.getElementById("trend-pick");
+    var open = button.getAttribute("aria-expanded") === "true";
+    document.querySelectorAll('.trend .words button[aria-expanded="true"]').forEach(function (x) { x.setAttribute("aria-expanded", "false"); });
+    if (open) { box.hidden = true; return; }
+    button.setAttribute("aria-expanded", "true");
+    var w = word.toLowerCase(), hit = [];
+    D.items.forEach(function (it, i) { if ((it.t + " " + (it.m || []).join(" ")).toLowerCase().indexOf(w) >= 0) hit.push(i); });
+    hit.sort(function (x, y) { return (D.items[y].m ? 1 : 0) - (D.items[x].m ? 1 : 0) || x - y; });
+    box.replaceChildren();
+    var h = document.createElement("h4"), small = document.createElement("small"), ul = document.createElement("ul");
+    h.textContent = "‘" + word + "’ 자료"; small.textContent = hit.length + "건 중 " + Math.min(5, hit.length) + "건 · 요약 있는 자료 먼저";
+    h.append(small); box.append(h);
+    ul.className = "nkis-list";
+    hit.slice(0, 5).forEach(function (i) { ul.append(row(D.items[i])); });
+    box.append(ul);
+    var all = document.createElement("button");
+    all.type = "button"; all.className = "nkis-btn"; all.textContent = "자료 찾기에서 모두 보기";
+    all.style.marginTop = "0.5rem";
+    all.addEventListener("click", function () { search(word); });
+    box.append(all);
+    box.hidden = false;
+  }
   function words(el, list, rise) {
     list.forEach(function (w) {
       var b = document.createElement("button"), n = document.createElement("b");
       b.type = "button"; b.textContent = w[0];
       n.textContent = rise ? w[1] + "건 (작년까지 " + w[2] + "건)" : w[1] + "건";
-      b.append(n); b.addEventListener("click", function () { search(w[0]); }); el.append(b);
+      b.append(n); b.setAttribute("aria-expanded", "false");
+      b.addEventListener("click", function () { pickWord(w[0], b); }); el.append(b);
     });
   }
+  // 거르기(2026-12-01 사용자 테스트 1 "기관이 무엇을 다루는지 몰라 기관 분류를 쓸까"): 검색 → 분야 → 세부 주제 → 형식 순서로 두고,
+  // 기관·지역·새 글은 "더 거르기"로 접는다. 기관 칩에는 무엇을 다루는 곳인지 한 줄 설명을 붙인다
+  (function () {
+    var f = document.getElementById("filters");
+    if (!f) return;
+    function rowOf(group) { var c = f.querySelector('.chip[data-group="' + group + '"]'); return c && c.closest(".filter-row"); }
+    var search = f.querySelector(".search-row"), sector = rowOf("sector"), topic = document.getElementById("topic-row"), view = rowOf("view");
+    var org = rowOf("org"), region = rowOf("region"), fresh = rowOf("new");
+    [search, sector, topic, view].forEach(function (r) { if (r) f.append(r); });
+    var more = document.createElement("details"), sum = document.createElement("summary");
+    more.className = "more-filters"; sum.textContent = "더 거르기: 기관 · 지역 · 새 글";
+    more.append(sum);
+    [org, region, fresh].forEach(function (r) { if (r) more.append(r); });
+    var ORGS = {"kdi": "경제 전반: 경제전망, 성장·노동·재정 정책 분석", "bok": "중앙은행: 통화정책, 물가·금융시장, 경제전망", "nabo": "국회 소속: 나라 예산·재정, 경제전망, 정책 비용 분석", "sejong": "외교·안보·국제정치, 한반도 정세", "kinu": "북한·통일, 남북관계와 주변국 정세", "keei": "에너지·자원, 국제 에너지시장, 기후·에너지 전환", "kcmi": "증권·자본시장, 금융투자 산업과 규제"};
+    if (org) {
+      var notes = document.createElement("ul"); notes.className = "org-notes";
+      org.querySelectorAll(".chip[data-value]").forEach(function (chip) {
+        var d = ORGS[chip.dataset.value];
+        if (!d) return;
+        chip.title = d;
+        var li = document.createElement("li"), b = document.createElement("b");
+        b.textContent = chip.textContent.trim(); li.append(b, " " + d); notes.append(li);
+      });
+      org.after(notes);
+    }
+    f.append(more);
+  })();
+  document.querySelectorAll(".flag.new").forEach(function (flag) {
+    flag.title = "정리자가 " + flag.textContent.replace(/^새 글 · /, "") + "에 새로 정리한 자료입니다";
+  });
   // 자료 카드: 원문 대조 배지와 인용 복사 버튼
   document.querySelectorAll("article.card").forEach(function (card) {
     var c = CITES[card.id];
     var flags = card.querySelector(".flags");
     if (flags) flags.prepend(tier("t1", "원문 대조"));
+    // 검증 표시(2026-12-01): 수치 표의 줄 수와 원문 쪽 표시 수를 겉면에 보인다
+    var nums = 0;
+    card.querySelectorAll(".part").forEach(function (part) {
+      var h = part.querySelector("h4");
+      if (h && h.textContent.trim() === "수치") nums += part.querySelectorAll("tbody tr").length;
+    });
+    var refs = card.querySelectorAll(".ref").length;
+    if (flags && (nums || refs)) {
+      var v = document.createElement("span"); v.className = "flag verify";
+      v.textContent = (nums ? "수치 " + nums + "개 · " : "") + "원문 쪽 표시 " + refs + "곳";
+      v.title = "펼치면 수치와 원문 쪽 표시를 볼 수 있습니다";
+      flags.append(v);
+    }
     var foot = card.querySelector("footer");
-    if (c && foot) { var span = document.createElement("span"); citeButtons(c, !!c.b, span); foot.insertBefore(span, foot.querySelector(".fold-end")); }
+    if (c && foot) { var span = document.createElement("span"); citeButtons(c, !!c.b, span); span.append(linkButton(card.id)); foot.insertBefore(span, foot.querySelector(".fold-end")); }
+  });
+  // 이슈 한 장에도 고정 링크(#sheet-아이디)를 달고, 그 주소로 들어오면 펼친다
+  document.querySelectorAll(".sheet[data-sheet]").forEach(function (sheet) {
+    var li = sheet.closest("li");
+    if (li) li.id = "sheet-" + sheet.dataset.sheet;
+    var foot = sheet.querySelector(".sheet-foot");
+    if (foot) foot.append(linkButton("sheet-" + sheet.dataset.sheet));
   });
   // 정리자 노트(접힘) 안으로 가는 링크는 접힌 칸을 먼저 연다
   var curator = document.getElementById("curator");
   function openFor(id) {
     var el = id && document.getElementById(id);
+    if (el && /^sheet-/.test(id)) { var d = el.querySelector("details"); if (d) d.open = true; el.scrollIntoView(); return; }
     if (el && curator && curator.contains(el) && !curator.open) { curator.open = true; el.scrollIntoView(); }
   }
   document.addEventListener("click", function (e) {
