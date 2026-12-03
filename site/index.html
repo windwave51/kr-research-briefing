@@ -467,7 +467,8 @@ section > h2 { font-family: var(--font-display); font-weight: 700; letter-spacin
   <header class="masthead">
     <div class="kicker"><span class="orgs">한국개발연구원 · 한국은행 · 세종연구소 · 통일연구원 · 국회예산정책처 · 에너지경제연구원 · 자본시장연구원</span><span class="badge">초안</span></div>
     <h1>국내 연구기관 리포트 브리핑</h1>
-    <p class="lede">학부생이 국책·민간 연구기관 보고서로 레포트 주제를 찾고, 믿을 만한 자료를 모아 출처 표기까지 챙기는 곳입니다. 연구기관 7곳의 새 보고서는 이슈별로 묶어 기관마다 어디서 다르게 보는지 정리했습니다.</p>
+    <p class="subtitle">금융논술·면접 준비생을 위한 국책연구기관 보고서 안내</p>
+    <p class="lede">금융논술·면접을 준비하며 시사·경제 이슈에 대해 본인의 판단과 근거를 세우려는 사람을 위한 곳입니다. 한국은행·KDI 같은 연구기관의 긴 보고서에서 핵심 수치와 원문 쪽을 짚고, 연구기관 7곳의 새 보고서는 이슈별로 묶어 기관마다 어디서 다르게 보는지 정리했습니다.</p>
     <p class="vsai-line"><b>모든 자료가 실제 보고서로 이어지고, '원문 대조' 자료의 수치는 원문 쪽수로 확인할 수 있습니다.</b></p>
     <details class="vsai"><summary>AI 검색과 무엇이 다른가요?</summary>
       <ul>
@@ -500,15 +501,15 @@ section > h2 { font-family: var(--font-display); font-weight: 700; letter-spacin
   </header>
 
   <section class="topicfind" id="topic-section" aria-labelledby="topic">
-    <h2 id="topic">주제 찾기<small>요즘 많이 나오는 낱말과 주제 뽑기</small></h2>
-    <p class="lead">레포트 주제가 막막하거나, 구글링한 자료의 출처가 불안할 때 쓰세요. 국책연구기관 보고서 3,755건(2024년 이후)에서 주제를 뽑고, 아래 자료 찾기에서 같은 낱말로 원문 대조 카드와 NKIS 목록을 함께 찾고, 인용문을 바로 복사할 수 있습니다.</p>
+    <h2 id="topic">주제 찾기<small>요즘 많이 나오는 낱말과 학습 주제 랜덤 설정</small></h2>
+    <p class="lead">무엇부터 공부할지 정하기 어렵거나, 찾은 자료의 출처가 불안할 때 쓰세요. 국책연구기관 보고서 3,755건(2024년 이후)에서 주제를 뽑고, 아래 자료 찾기에서 같은 낱말로 원문 대조 카드와 NKIS 목록을 함께 찾고, 인용문을 바로 복사할 수 있습니다.</p>
     <div class="trend" id="trend" hidden>
       <div><h3>올해 많이 나온 낱말<small id="trend-latest"></small></h3><p class="words" id="trend-top"></p></div>
       <div><h3>작년보다 늘어난 낱말<small id="trend-base"></small></h3><p class="words" id="trend-rise"></p></div>
       <div class="trend-pick" id="trend-pick" hidden></div>
       <p class="meta">NKIS 보고서 제목의 낱말을 해마다 센 것입니다(같은 해 같은 시리즈는 한 번). 올해 자료는 등록이 늦게 몰리므로 건수보다 비중으로 견줬습니다. 낱말을 누르면 바로 아래에 자료가 펼쳐집니다.</p>
     </div>
-    <div class="nkis-draw"><button type="button" class="nkis-btn" id="nkis-draw">주제 뽑기</button>
+    <div class="nkis-draw"><button type="button" class="nkis-btn" id="nkis-draw">학습 주제 랜덤 설정</button>
       <span class="meta">최근 2년 NKIS 자료 가운데 하나를 무작위로 보여 줍니다.</span></div>
     <div class="nkis-pick" id="nkis-pick" hidden></div>
     <p class="meta" id="nkis-meta">NKIS 목록을 불러오는 중입니다.</p>
@@ -1917,6 +1918,7 @@ details.more-filters > summary { cursor: pointer; font-size: 0.875rem; color: va
 .trend .words button { font: inherit; font-size: 0.8125rem; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 0.05rem 0.6rem; cursor: pointer; }
 .trend .words button:hover { border-color: var(--accent); color: var(--accent); }
 .trend .words b { font-family: var(--font-mono); font-weight: 400; font-size: 0.75rem; color: var(--muted); margin-left: 0.3rem; }
+.subtitle { margin: 0.25rem 0 0.75rem; font-size: 1.0625rem; font-weight: 600; color: var(--muted); }
 .nkis-draw { display: flex; flex-wrap: wrap; gap: 0.25rem 0.75rem; align-items: baseline; margin-top: 1rem; }
 .nkis-draw .meta { margin: 0; }
 .nkis-btn { font: inherit; font-size: 0.875rem; font-weight: 600; color: var(--accent); background: none; border: 1px solid var(--accent); border-radius: 999px; padding: 0.2rem 0.9rem; cursor: pointer; }
