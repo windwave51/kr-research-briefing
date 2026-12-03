@@ -457,7 +457,7 @@ section > h2 { font-family: var(--font-display); font-weight: 700; letter-spacin
 <div class="termbar">
   <div class="termbar-inner">
     <nav class="keys" aria-label="바로 가기">
-      <span class="keys-label" aria-hidden="true">바로 가기</span><a href="#topic">주제 찾기</a><a href="#issues">주요 이슈</a><a href="#fresh">최근 자료</a><a href="#curator">정리자 노트</a><a href="#all">자료 찾기</a>
+      <span class="keys-label" aria-hidden="true">바로 가기</span><a href="#topic">주제 찾기</a><a href="#issues">주요 이슈</a><a href="#curator">정리자 노트</a><a href="#all">자료 찾기</a>
     </nav>
   </div>
 </div>
@@ -515,6 +515,74 @@ section > h2 { font-family: var(--font-display); font-weight: 700; letter-spacin
   <p>요양시설의 숙련 간호인력을 늘리면 건강보험 진료비가 준다는 분석(<a href="#2026-11-03-kdi-nursing-home-skilled-nurses">요양 간호인력</a>).</p></details></li></ul>
     </div>
     <p class="caption">보고서들이 말한 내용을 정리자가 이슈별로 묶은 것이며, 기관의 공식 의견이나 정리자의 판단이 아닙니다.</p>
+    <section class="fresh" aria-labelledby="fresh">
+      <style>
+      .fresh { margin: 2.5rem 0 0; border-top: 1px solid var(--line); padding-top: 1rem; }
+      #fresh { scroll-margin-top: 4rem; }
+      .fresh-more { margin-top: 0.5rem; }
+      .fresh-more > summary { cursor: pointer; width: fit-content; color: var(--accent); font-weight: 600; font-size: 0.9375rem; padding: 0.25rem 0; }
+      .fresh-more > summary small { font-weight: 400; color: var(--muted); margin-left: 0.4rem; }
+      .fresh-more .bar { margin-top: 0.75rem; }
+      .fresh .bar { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: baseline; justify-content: space-between; }
+      .fresh .refresh { font-family: var(--font-mono); font-size: 0.875rem; border: 1px solid var(--accent); border-radius: 3px;
+        padding: 0.2rem 0.7rem; text-decoration: none; white-space: nowrap; }
+      .fresh .refresh:hover { background: var(--accent-soft); }
+      .fresh h3 small { font-size: var(--step--1); font-weight: 400; color: var(--muted); margin-left: 0.5rem; }
+      .fresh .meta { color: var(--muted); font-size: 0.875rem; margin: 0.25rem 0 0.75rem; }
+      .fresh ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+      .fresh li { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: 0 0.75rem; padding: 0.45rem 0;
+        border-bottom: 1px solid var(--line); }
+      .fresh li time, .fresh li .who { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--muted); }
+      .fresh li .who { grid-column: 2; }
+      .fresh li a { grid-column: 2; grid-row: 1; min-width: 0; overflow-wrap: anywhere; }
+      @media (max-width: 30rem) { .fresh li { grid-template-columns: minmax(0, 1fr); } .fresh li a, .fresh li .who { grid-column: 1; grid-row: auto; } }
+      </style>
+      <h3 id="fresh">정리 전 새 보고서<small>아직 카드를 쓰지 않은 최근 30일 자료, 최근 5건</small></h3>
+      <p class="meta" id="fresh-meta">수집 기록을 불러오는 중입니다.</p>
+      <ol id="fresh-list"></ol>
+      <details class="fresh-more" id="fresh-more">
+      <summary>모두 보기<small id="fresh-more-n"></small></summary>
+      <ol id="fresh-more-list"></ol>
+      <div class="bar"><a class="refresh" href="https://github.com/windwave51/kr-research-briefing/actions/workflows/collect.yml" target="_blank" rel="noopener">동향 갱신 ↗</a></div>
+      <p class="meta">동향 갱신은 기관 게시판의 최신 목록만 다시 확인합니다(요약·판단 없음). 버튼을 누르면 GitHub 실행 화면이 열리고, 저장소 소유자가 "Run workflow"를 누르면 3~5분 뒤 이 목록이 바뀝니다.</p>
+      </details>
+      <script>
+      (function () {
+        var meta = document.getElementById("fresh-meta"), list = document.getElementById("fresh-list"),
+            moreList = document.getElementById("fresh-more-list"), moreN = document.getElementById("fresh-more-n"), SHOW = 5;
+        function kst(iso) {
+          var d = new Date(iso); if (isNaN(d)) return "";
+          return new Intl.DateTimeFormat("ko-KR", {timeZone: "Asia/Seoul", dateStyle: "medium", timeStyle: "short"}).format(d);
+        }
+        fetch("new.json", {cache: "no-store"}).then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function (d) {
+          var problems = [];
+          (d.institutions || []).forEach(function (i) { if (i.problems && i.problems.length) problems.push(i.problems.join(", ")); });
+          meta.textContent = "마지막 확인 " + kst(d.updated_at) + " · " + (d.items || []).length + "건" +
+            (problems.length ? " · 확인 안 된 곳: " + problems.join(", ") : "");
+          var shown = 0;
+          (d.items || []).forEach(function (it) {
+            if (!/^https?:[/][/]/.test(it.url || "")) return;
+            var li = document.createElement("li"), t = document.createElement("time"), a = document.createElement("a"),
+                who = document.createElement("span");
+            t.textContent = it.published || "날짜 없음";
+            a.href = it.url; a.target = "_blank"; a.rel = "noopener"; a.textContent = it.title + " ↗";
+            who.className = "who"; who.textContent = it.institution + " · " + it.publication;
+            li.append(t, a, who); (shown++ < SHOW ? list : moreList).append(li);
+          });
+          // 2026-12-04 R4 피드백("많기만 하고 할 게 없다"): 최근 5건만 보이고 나머지와 동향 갱신은 "모두 보기" 안에
+          moreN.textContent = shown > SHOW ? "나머지 " + (shown - SHOW) + "건 · 동향 갱신" : "동향 갱신";
+          if (!(d.items || []).length) meta.textContent += " · 정리 전 자료가 없습니다.";
+          // 머리글 기간 줄에도 정리 전 건수를 붙이고 이 절로 잇는다(2026-11-27, 아티팩트판에는 이 자리가 비어 있다)
+          var head = document.getElementById("fresh-count");
+          if (head && (d.items || []).length) {
+            var link = document.createElement("a");
+            link.href = "#fresh"; link.textContent = "정리 전 새 자료 " + d.items.length + "건";
+            head.replaceChildren(" · ", link); head.hidden = false;
+          }
+        }).catch(function () { meta.textContent = "수집 기록을 불러오지 못했습니다."; });
+      })();
+      </script>
+    </section>
   </section>
 
 
@@ -523,63 +591,6 @@ section > h2 { font-family: var(--font-display); font-weight: 700; letter-spacin
 
 
 
-  <section class="fresh" aria-labelledby="fresh" data-tab="fresh">
-    <style>
-    .fresh { margin: 2.5rem 0; }
-    .fresh .bar { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: baseline; justify-content: space-between; }
-    .fresh .refresh { font-family: var(--font-mono); font-size: 0.875rem; border: 1px solid var(--accent); border-radius: 3px;
-      padding: 0.2rem 0.7rem; text-decoration: none; white-space: nowrap; }
-    .fresh .refresh:hover { background: var(--accent-soft); }
-    .fresh h2 small { font-size: var(--step--1); font-weight: 400; color: var(--muted); margin-left: 0.5rem; }
-    .fresh .meta { color: var(--muted); font-size: 0.875rem; margin: 0.25rem 0 0.75rem; }
-    .fresh ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-    .fresh li { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: 0 0.75rem; padding: 0.45rem 0;
-      border-bottom: 1px solid var(--line); }
-    .fresh li time, .fresh li .who { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--muted); }
-    .fresh li .who { grid-column: 2; }
-    .fresh li a { grid-column: 2; grid-row: 1; min-width: 0; overflow-wrap: anywhere; }
-    @media (max-width: 30rem) { .fresh li { grid-template-columns: minmax(0, 1fr); } .fresh li a, .fresh li .who { grid-column: 1; grid-row: auto; } }
-    </style>
-    <div class="bar">
-      <h2 id="fresh">새로 올라온 자료<small>아직 카드를 쓰지 않은 최근 30일 자료</small></h2>
-      <a class="refresh" href="https://github.com/windwave51/kr-research-briefing/actions/workflows/collect.yml" target="_blank" rel="noopener">동향 갱신 ↗</a>
-    </div>
-    <p class="meta" id="fresh-meta">수집 기록을 불러오는 중입니다.</p>
-    <ol id="fresh-list"></ol>
-    <p class="meta">동향 갱신은 기관 게시판의 최신 목록만 다시 확인합니다(요약·판단 없음). 버튼을 누르면 GitHub 실행 화면이 열리고, 저장소 소유자가 "Run workflow"를 누르면 3~5분 뒤 이 목록이 바뀝니다.</p>
-    <script>
-    (function () {
-      var meta = document.getElementById("fresh-meta"), list = document.getElementById("fresh-list");
-      function kst(iso) {
-        var d = new Date(iso); if (isNaN(d)) return "";
-        return new Intl.DateTimeFormat("ko-KR", {timeZone: "Asia/Seoul", dateStyle: "medium", timeStyle: "short"}).format(d);
-      }
-      fetch("new.json", {cache: "no-store"}).then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function (d) {
-        var problems = [];
-        (d.institutions || []).forEach(function (i) { if (i.problems && i.problems.length) problems.push(i.problems.join(", ")); });
-        meta.textContent = "마지막 확인 " + kst(d.updated_at) + " · " + (d.items || []).length + "건" +
-          (problems.length ? " · 확인 안 된 곳: " + problems.join(", ") : "");
-        (d.items || []).forEach(function (it) {
-          if (!/^https?:[/][/]/.test(it.url || "")) return;
-          var li = document.createElement("li"), t = document.createElement("time"), a = document.createElement("a"),
-              who = document.createElement("span");
-          t.textContent = it.published || "날짜 없음";
-          a.href = it.url; a.target = "_blank"; a.rel = "noopener"; a.textContent = it.title + " ↗";
-          who.className = "who"; who.textContent = it.institution + " · " + it.publication;
-          li.append(t, a, who); list.append(li);
-        });
-        if (!(d.items || []).length) meta.textContent += " · 정리 전 자료가 없습니다.";
-        // 머리글 기간 줄에도 정리 전 건수를 붙이고 이 절로 잇는다(2026-11-27, 아티팩트판에는 이 자리가 비어 있다)
-        var head = document.getElementById("fresh-count");
-        if (head && (d.items || []).length) {
-          var link = document.createElement("a");
-          link.href = "#fresh"; link.textContent = "정리 전 새 자료 " + d.items.length + "건";
-          head.replaceChildren(" · ", link); head.hidden = false;
-        }
-      }).catch(function () { meta.textContent = "수집 기록을 불러오지 못했습니다."; });
-    })();
-    </script>
-  </section>
 
 
   <details class="curator" id="curator" data-tab="curator">
@@ -648,7 +659,7 @@ section > h2 { font-family: var(--font-display); font-weight: 700; letter-spacin
       <p>AI를 쓰지 말라는 뜻은 아닙니다. 자료마다 있는 "담기"로 고른 자료를 묶음으로 복사해 AI에 붙이면, "이 자료만 근거로" 쓰게 해서 출처를 지어내는 일을 줄일 수 있습니다.</p>
     </details>
     <p class="tiers">자료는 확인한 정도에 따라 세 가지로 나눠 보여 줍니다. <span class="tier t1">원문 대조</span> 원문을 읽고 수치마다 쪽수를 달았습니다 · <span class="tier t2">초록 요약</span> NKIS 초록을 AI의 도움을 받아 세 줄로 정리했습니다(원문 대조 없음) · <span class="tier t3">목록</span> 제목·기관·연도만 있습니다.</p>
-    <p class="when"><b>언제 바뀌나요?</b> 매일 자동으로 바뀌지 않습니다. 연구기관 7곳의 새 보고서는 정리자가 읽고 정리할 때 카드로 더해지고(카드의 "새 글" 표시는 그날 정리했다는 뜻), 정리 전 새 글은 <a href="#fresh">최근 자료</a>에 목록으로 먼저 보입니다. NKIS 목록은 2026-11-30에 받은 것입니다.</p>
+    <p class="when"><b>언제 바뀌나요?</b> 매일 자동으로 바뀌지 않습니다. 연구기관 7곳의 새 보고서는 정리자가 읽고 정리할 때 카드로 더해지고(카드의 "새 글" 표시는 그날 정리했다는 뜻), 정리 전 새 글은 주요 이슈 아래 <a href="#fresh">정리 전 새 보고서</a>에 목록으로 먼저 보입니다. NKIS 목록은 2026-11-30에 받은 것입니다.</p>
     <details class="how">
       <summary>왜 만들었나요?</summary>
       <ol class="why-flow" aria-label="이 사이트를 만든 생각의 흐름">
