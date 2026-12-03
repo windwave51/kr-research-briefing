@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-03T14:08:32+00:00",
+ "updated_at": "2026-12-03T19:09:55+00:00",
  "window_since": "2026-11-03",
  "items": [
   {
@@ -118,37 +118,37 @@
  "institutions": [
   {
    "institution": "한국개발연구원 (KDI)",
-   "checked_at": "2026-12-03T14:07:47+00:00",
+   "checked_at": "2026-12-03T19:09:15+00:00",
    "problems": []
   },
   {
    "institution": "한국은행 (BOK)",
-   "checked_at": "2026-12-03T14:07:56+00:00",
+   "checked_at": "2026-12-03T19:09:26+00:00",
    "problems": []
   },
   {
    "institution": "세종연구소",
-   "checked_at": "2026-12-03T14:08:06+00:00",
+   "checked_at": "2026-12-03T19:09:31+00:00",
    "problems": []
   },
   {
    "institution": "통일연구원 (KINU)",
-   "checked_at": "2026-12-03T14:08:17+00:00",
+   "checked_at": "2026-12-03T19:09:39+00:00",
    "problems": []
   },
   {
    "institution": "국회예산정책처 (NABO)",
-   "checked_at": "2026-12-03T14:08:26+00:00",
+   "checked_at": "2026-12-03T19:09:48+00:00",
    "problems": []
   },
   {
    "institution": "에너지경제연구원 (KEEI)",
-   "checked_at": "2026-12-03T14:08:28+00:00",
+   "checked_at": "2026-12-03T19:09:50+00:00",
    "problems": []
   },
   {
    "institution": "자본시장연구원 (KCMI)",
-   "checked_at": "2026-12-03T14:08:32+00:00",
+   "checked_at": "2026-12-03T19:09:55+00:00",
    "problems": []
   }
  ]
