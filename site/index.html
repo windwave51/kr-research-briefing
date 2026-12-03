@@ -500,7 +500,7 @@ section > h2 { font-family: var(--font-display); font-weight: 700; letter-spacin
     </details>
   </header>
 
-  <section class="topicfind" id="topic-section" aria-labelledby="topic">
+  <section class="topicfind" id="topic-section" aria-labelledby="topic" data-tab="topic">
     <h2 id="topic">주제 찾기<small>요즘 많이 나오는 낱말과 학습 주제 랜덤 설정</small></h2>
     <p class="lead">무엇부터 공부할지 정하기 어렵거나, 찾은 자료의 출처가 불안할 때 쓰세요. 국책연구기관 보고서 3,755건(2024년 이후)에서 주제를 뽑고, 아래 자료 찾기에서 같은 낱말로 원문 대조 카드와 NKIS 목록을 함께 찾고, 인용문을 바로 복사할 수 있습니다.</p>
     <div class="trend" id="trend" hidden>
@@ -515,7 +515,7 @@ section > h2 { font-family: var(--font-display); font-weight: 700; letter-spacin
     <p class="meta" id="nkis-meta">NKIS 목록을 불러오는 중입니다.</p>
   </section>
 
-  <section aria-labelledby="issues">
+  <section aria-labelledby="issues" data-tab="issues">
     <h2 id="issues">주요 이슈<small>한 줄을 누르면 설명과 근거 자료가 펼쳐집니다 · 2026-12-01 정리</small></h2>
     <div class="issue-group">
     <p class="group-head"><b>이슈 한 장</b>같은 이슈를 두 기관 이상이 다룬 경우, 쟁점·기관별 시각·원문 대조 수치·바뀐 점으로 나눠 한 장으로 묶습니다. 지금 2개입니다.</p>
@@ -548,7 +548,7 @@ section > h2 { font-family: var(--font-display); font-weight: 700; letter-spacin
 
 
 
-  <section class="fresh" aria-labelledby="fresh">
+  <section class="fresh" aria-labelledby="fresh" data-tab="fresh">
     <style>
     .fresh { margin: 2.5rem 0; }
     .fresh .bar { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: baseline; justify-content: space-between; }
@@ -607,7 +607,7 @@ section > h2 { font-family: var(--font-display); font-weight: 700; letter-spacin
   </section>
 
 
-  <details class="curator" id="curator">
+  <details class="curator" id="curator" data-tab="curator">
   <summary><h2>정리자 노트</h2><small>정리자가 먼저 본 자료, 따라가는 주제와 질문, 이 페이지를 만드는 방법</small></summary>
   <section aria-labelledby="first">
     <h2 id="first">먼저 볼 것<small>우선순위 기준 번호는 아래 “만드는 방법”에 있습니다</small></h2>
@@ -680,7 +680,7 @@ section > h2 { font-family: var(--font-display); font-weight: 700; letter-spacin
   </section>
   </details>
 
-  <section aria-labelledby="all">
+  <section aria-labelledby="all" data-tab="all">
     <h2 id="all">자료 찾기<small>원문 대조 카드 먼저, 그다음 NKIS 목록</small></h2>
     <div class="filters" id="filters"><div class="filter-row"><span>기관</span><button class="chip" type="button" data-group="org" data-value="all" aria-pressed="true">전체</button><button class="chip" type="button" data-group="org" data-value="nabo" aria-pressed="false">국회예산정책처</button><button class="chip" type="button" data-group="org" data-value="bok" aria-pressed="false">한국은행</button><button class="chip" type="button" data-group="org" data-value="sejong" aria-pressed="false">세종연구소</button><button class="chip" type="button" data-group="org" data-value="keei" aria-pressed="false">에너지경제연구원</button><button class="chip" type="button" data-group="org" data-value="kcmi" aria-pressed="false">자본시장연구원</button><button class="chip" type="button" data-group="org" data-value="kinu" aria-pressed="false">통일연구원</button><button class="chip" type="button" data-group="org" data-value="kdi" aria-pressed="false">한국개발연구원</button></div><div class="filter-row"><span>분야</span><button class="chip" type="button" data-group="sector" data-value="all" aria-pressed="true">전체</button><button class="chip" type="button" data-group="sector" data-value="경제·금융" aria-pressed="false">경제·금융<span class="count">17</span></button><button class="chip" type="button" data-group="sector" data-value="산업·에너지·기후" aria-pressed="false">산업·에너지·기후<span class="count">10</span></button><button class="chip" type="button" data-group="sector" data-value="국제·안보" aria-pressed="false">국제·안보<span class="count">20</span></button><button class="chip" type="button" data-group="sector" data-value="인구·노동" aria-pressed="false">인구·노동<span class="count">7</span></button></div><div class="filter-row" id="topic-row" hidden><span>세부 주제</span><button class="chip" type="button" data-group="topic" data-value="all" aria-pressed="true">전체</button><button class="chip" type="button" data-group="topic" data-value="성장전망" aria-pressed="false" data-sector="경제·금융" title="주제로 다룬 자료 6건, 관련 자료 1건">성장전망<span class="count">6</span></button><button class="chip" type="button" data-group="topic" data-value="물가" aria-pressed="false" data-sector="경제·금융" title="주제로 다룬 자료 3건, 관련 자료 4건">물가<span class="count">3</span></button><button class="chip" type="button" data-group="topic" data-value="재정" aria-pressed="false" data-sector="경제·금융" title="주제로 다룬 자료 5건, 관련 자료 4건">재정<span class="count">5</span></button><button class="chip" type="button" data-group="topic" data-value="금융안정" aria-pressed="false" data-sector="경제·금융" title="주제로 다룬 자료 5건, 관련 자료 2건">금융안정<span class="count">5</span></button><button class="chip" type="button" data-group="topic" data-value="환율" aria-pressed="false" data-sector="경제·금융" title="주제로 다룬 자료 1건, 관련 자료 2건">환율<span class="count">1</span></button><button class="chip" type="button" data-group="topic" data-value="에너지·원자재" aria-pressed="false" data-sector="산업·에너지·기후" title="주제로 다룬 자료 5건, 관련 자료 7건">에너지·원자재<span class="count">5</span></button><button class="chip" type="button" data-group="topic" data-value="기술·반도체" aria-pressed="false" data-sector="산업·에너지·기후" title="주제로 다룬 자료 1건, 관련 자료 10건">기술·반도체<span class="count">1</span></button><button class="chip" type="button" data-group="topic" data-value="AI" aria-pressed="false" data-sector="산업·에너지·기후" title="주제로 다룬 자료 2건, 관련 자료 5건">AI<span class="count">2</span></button><button class="chip" type="button" data-group="topic" data-value="미중관계" aria-pressed="false" data-sector="국제·안보" title="주제로 다룬 자료 1건, 관련 자료 7건">미중관계<span class="count">1</span></button><button class="chip" type="button" data-group="topic" data-value="한미관계" aria-pressed="false" data-sector="국제·안보" title="주제로 다룬 자료 4건, 관련 자료 5건">한미관계<span class="count">4</span></button><button class="chip" type="button" data-group="topic" data-value="한반도·북한" aria-pressed="false" data-sector="국제·안보" title="주제로 다룬 자료 11건, 관련 자료 6건">한반도·북한<span class="count">11</span></button><button class="chip" type="button" data-group="topic" data-value="일본" aria-pressed="false" data-sector="국제·안보" title="주제로 다룬 자료 1건, 관련 자료 1건">일본<span class="count">1</span></button><button class="chip" type="button" data-group="topic" data-value="유럽" aria-pressed="false" data-sector="국제·안보" title="주제로 다룬 자료 2건, 관련 자료 1건">유럽<span class="count">2</span></button><button class="chip" type="button" data-group="topic" data-value="신흥국" aria-pressed="false" data-sector="국제·안보" title="주제로 다룬 자료 1건, 관련 자료 0건">신흥국<span class="count">1</span></button><button class="chip" type="button" data-group="topic" data-value="인구·노동" aria-pressed="false" data-sector="인구·노동" title="주제로 다룬 자료 7건, 관련 자료 6건">인구·노동<span class="count">7</span></button><button class="chip" type="button" data-group="topic" data-value="기후" aria-pressed="false" data-sector="산업·에너지·기후" title="주제로 다룬 자료 4건, 관련 자료 1건">기후<span class="count">4</span></button><button class="chip" type="button" data-group="topic" data-value="안보·국방" aria-pressed="false" data-sector="국제·안보" title="주제로 다룬 자료 7건, 관련 자료 7건">안보·국방<span class="count">7</span></button><button class="chip" type="button" data-group="topic" data-value="국제질서" aria-pressed="false" data-sector="국제·안보" title="주제로 다룬 자료 4건, 관련 자료 4건">국제질서<span class="count">4</span></button></div><div class="filter-row"><span>지역</span><button class="chip" type="button" data-group="region" data-value="all" aria-pressed="true">전체</button><button class="chip" type="button" data-group="region" data-value="미국" aria-pressed="false">미국<span class="count">21</span></button><button class="chip" type="button" data-group="region" data-value="북한" aria-pressed="false">북한<span class="count">16</span></button><button class="chip" type="button" data-group="region" data-value="중국" aria-pressed="false">중국<span class="count">9</span></button><button class="chip" type="button" data-group="region" data-value="유럽" aria-pressed="false">유럽<span class="count">6</span></button><button class="chip" type="button" data-group="region" data-value="러시아" aria-pressed="false">러시아<span class="count">5</span></button><button class="chip" type="button" data-group="region" data-value="중동" aria-pressed="false">중동<span class="count">4</span></button><button class="chip" type="button" data-group="region" data-value="일본" aria-pressed="false">일본<span class="count">4</span></button><button class="chip" type="button" data-group="region" data-value="동남아" aria-pressed="false">동남아<span class="count">2</span></button><button class="chip" type="button" data-group="region" data-value="대만" aria-pressed="false">대만<span class="count">2</span></button></div>
       <div class="filter-row"><span>보기</span><button class="chip" type="button" data-group="new" data-value="all" aria-pressed="true">전체</button><button class="chip" type="button" data-group="new" data-value="1" aria-pressed="false">새 글만<span class="count">8</span></button></div>
@@ -1697,6 +1697,8 @@ section > h2 { font-family: var(--font-display); font-weight: 700; letter-spacin
   var ticking = false;
   function markCurrent() {
     ticking = false;
+    // GitHub판은 탭 보기라 지금 탭을 그쪽 스크립트가 표시한다(2026-12-04)
+    if (document.documentElement.hasAttribute("data-tabs")) return;
     var line = (document.querySelector(".termbar") || {}).offsetHeight || 0;
     var current = -1;
     heads.forEach(function (h, i) { if (h && h.getBoundingClientRect().top <= line + 80) current = i; });
@@ -2037,6 +2039,7 @@ details.curator > summary small { display: block; color: var(--muted); font-size
   }
   function search(word) {
     SEARCH.value = word; SEARCH.dispatchEvent(new Event("input", { bubbles: true }));
+    if (window.krTab) window.krTab("all");
     document.getElementById("all").scrollIntoView({ behavior: "smooth" });
   }
   function goTopic(tag) {
@@ -2045,6 +2048,7 @@ details.curator > summary small { display: block; color: var(--muted); font-size
     var sector = document.querySelector('.chip[data-group="sector"][data-value="' + CSS.escape(chip.dataset.sector || "") + '"]');
     if (sector) sector.click();
     chip.click();
+    if (window.krTab) window.krTab("all");
     document.getElementById("all").scrollIntoView({ behavior: "smooth" });
   }
   function draw() {
@@ -2325,6 +2329,64 @@ details.curator > summary small { display: block; color: var(--muted); font-size
   });
   save();
   syncButtons();
+})();
+</script>
+
+<style>
+[data-tab], li[id^="sheet-"] { scroll-margin-top: 3.25rem; }
+[data-tab][hidden] { margin: 0 !important; padding: 0 !important; border: 0 !important; }
+</style>
+<script>
+(function () {
+  var panels = [].slice.call(document.querySelectorAll("main [data-tab]"));
+  if (!panels.length) return;
+  document.documentElement.setAttribute("data-tabs", "");
+  var keyBar = document.querySelector(".keys");
+  var keys = [].slice.call(document.querySelectorAll('.keys a[href^="#"]'));
+  var current = null;
+  function byId(id) {
+    if (!id) return null;
+    try { return document.getElementById(decodeURIComponent(id)); } catch (e) { return null; }
+  }
+  function panelOf(el) { return el && el.closest ? el.closest("[data-tab]") : null; }
+  function keyOf(panel) {
+    return keys.filter(function (a) { return panelOf(byId(a.getAttribute("href").slice(1))) === panel; })[0];
+  }
+  function show(panel) {
+    if (!panel || panel === current) return;
+    current = panel;
+    panels.forEach(function (p) {
+      if (p === panel) p.removeAttribute("hidden"); else p.setAttribute("hidden", "until-found");
+    });
+    if (panel.tagName === "DETAILS") panel.open = true;
+    var key = keyOf(panel);
+    keys.forEach(function (a) { if (a === key) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+    if (key && keyBar && keyBar.scrollWidth > keyBar.clientWidth) {
+      if (key.offsetLeft < keyBar.scrollLeft) keyBar.scrollLeft = key.offsetLeft - 8;
+      else if (key.offsetLeft + key.offsetWidth > keyBar.scrollLeft + keyBar.clientWidth)
+        keyBar.scrollLeft = key.offsetLeft + key.offsetWidth - keyBar.clientWidth + 8;
+    }
+  }
+  window.krTab = function (name) { show(panels.filter(function (p) { return p.dataset.tab === name; })[0]); };
+  // 다른 스크립트(카드 펼치기, 이슈 한 장 열기)보다 먼저 탭을 연다: window의 캡처 단계가 document보다 앞선다
+  window.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (a) show(panelOf(byId(a.getAttribute("href").slice(1))));
+  }, true);
+  window.addEventListener("hashchange", function () {
+    var el = byId(location.hash.slice(1)), p = panelOf(el);
+    if (p && p !== current) { show(p); el.scrollIntoView(); }
+  });
+  panels.forEach(function (p) { p.addEventListener("beforematch", function () { show(p); }); });
+  var start = byId(location.hash.slice(1)), first = panelOf(byId((keys[0] || {getAttribute: function () { return ""; }}).getAttribute("href").slice(1)));
+  show(panelOf(start) || first || panels[0]);
+  // 주소가 다른 탭 안을 가리키면, 탭을 바꾼 뒤 그 자리로 다시 간다(새로고침 때 브라우저가 옛 위치로 되돌리지 않게)
+  if (start && panelOf(start)) {
+    try { history.scrollRestoration = "manual"; } catch (e) {}
+    var go = function () { start.scrollIntoView({ behavior: "instant" }); };
+    requestAnimationFrame(go);
+    window.addEventListener("load", go);
+  }
 })();
 </script>
 
