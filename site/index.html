@@ -457,7 +457,7 @@ section > h2 { font-family: var(--font-display); font-weight: 700; letter-spacin
 <div class="termbar">
   <div class="termbar-inner">
     <nav class="keys" aria-label="바로 가기">
-      <span class="keys-label" aria-hidden="true">바로 가기</span><a href="#topic">주제 찾기</a><a href="#issues">주요 이슈</a><a href="#all">자료 찾기</a><a href="#fresh">최근 자료</a><a href="#curator">정리자 노트</a>
+      <span class="keys-label" aria-hidden="true">바로 가기</span><a href="#topic">주제 찾기</a><a href="#issues">주요 이슈</a><a href="#fresh">최근 자료</a><a href="#curator">정리자 노트</a><a href="#all">자료 찾기</a>
     </nav>
   </div>
 </div>
@@ -545,6 +545,140 @@ section > h2 { font-family: var(--font-display); font-weight: 700; letter-spacin
 
   <!-- 2026-11-27 피드백("주요 이슈만 알고 싶은 사람은 위쪽 몇 항목만 볼 것"): 핵심은 위에서 끝나고, 아래는 찾아볼 때 -->
 
+
+
+
+  <section class="fresh" aria-labelledby="fresh">
+    <style>
+    .fresh { margin: 2.5rem 0; }
+    .fresh .bar { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: baseline; justify-content: space-between; }
+    .fresh .refresh { font-family: var(--font-mono); font-size: 0.875rem; border: 1px solid var(--accent); border-radius: 3px;
+      padding: 0.2rem 0.7rem; text-decoration: none; white-space: nowrap; }
+    .fresh .refresh:hover { background: var(--accent-soft); }
+    .fresh h2 small { font-size: var(--step--1); font-weight: 400; color: var(--muted); margin-left: 0.5rem; }
+    .fresh .meta { color: var(--muted); font-size: 0.875rem; margin: 0.25rem 0 0.75rem; }
+    .fresh ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+    .fresh li { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: 0 0.75rem; padding: 0.45rem 0;
+      border-bottom: 1px solid var(--line); }
+    .fresh li time, .fresh li .who { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--muted); }
+    .fresh li .who { grid-column: 2; }
+    .fresh li a { grid-column: 2; grid-row: 1; min-width: 0; overflow-wrap: anywhere; }
+    @media (max-width: 30rem) { .fresh li { grid-template-columns: minmax(0, 1fr); } .fresh li a, .fresh li .who { grid-column: 1; grid-row: auto; } }
+    </style>
+    <div class="bar">
+      <h2 id="fresh">새로 올라온 자료<small>아직 카드를 쓰지 않은 최근 30일 자료</small></h2>
+      <a class="refresh" href="https://github.com/windwave51/kr-research-briefing/actions/workflows/collect.yml" target="_blank" rel="noopener">동향 갱신 ↗</a>
+    </div>
+    <p class="meta" id="fresh-meta">수집 기록을 불러오는 중입니다.</p>
+    <ol id="fresh-list"></ol>
+    <p class="meta">동향 갱신은 기관 게시판의 최신 목록만 다시 확인합니다(요약·판단 없음). 버튼을 누르면 GitHub 실행 화면이 열리고, 저장소 소유자가 "Run workflow"를 누르면 3~5분 뒤 이 목록이 바뀝니다.</p>
+    <script>
+    (function () {
+      var meta = document.getElementById("fresh-meta"), list = document.getElementById("fresh-list");
+      function kst(iso) {
+        var d = new Date(iso); if (isNaN(d)) return "";
+        return new Intl.DateTimeFormat("ko-KR", {timeZone: "Asia/Seoul", dateStyle: "medium", timeStyle: "short"}).format(d);
+      }
+      fetch("new.json", {cache: "no-store"}).then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function (d) {
+        var problems = [];
+        (d.institutions || []).forEach(function (i) { if (i.problems && i.problems.length) problems.push(i.problems.join(", ")); });
+        meta.textContent = "마지막 확인 " + kst(d.updated_at) + " · " + (d.items || []).length + "건" +
+          (problems.length ? " · 확인 안 된 곳: " + problems.join(", ") : "");
+        (d.items || []).forEach(function (it) {
+          if (!/^https?:[/][/]/.test(it.url || "")) return;
+          var li = document.createElement("li"), t = document.createElement("time"), a = document.createElement("a"),
+              who = document.createElement("span");
+          t.textContent = it.published || "날짜 없음";
+          a.href = it.url; a.target = "_blank"; a.rel = "noopener"; a.textContent = it.title + " ↗";
+          who.className = "who"; who.textContent = it.institution + " · " + it.publication;
+          li.append(t, a, who); list.append(li);
+        });
+        if (!(d.items || []).length) meta.textContent += " · 정리 전 자료가 없습니다.";
+        // 머리글 기간 줄에도 정리 전 건수를 붙이고 이 절로 잇는다(2026-11-27, 아티팩트판에는 이 자리가 비어 있다)
+        var head = document.getElementById("fresh-count");
+        if (head && (d.items || []).length) {
+          var link = document.createElement("a");
+          link.href = "#fresh"; link.textContent = "정리 전 새 자료 " + d.items.length + "건";
+          head.replaceChildren(" · ", link); head.hidden = false;
+        }
+      }).catch(function () { meta.textContent = "수집 기록을 불러오지 못했습니다."; });
+    })();
+    </script>
+  </section>
+
+
+  <details class="curator" id="curator">
+  <summary><h2>정리자 노트</h2><small>정리자가 먼저 본 자료, 따라가는 주제와 질문, 이 페이지를 만드는 방법</small></summary>
+  <section aria-labelledby="first">
+    <h2 id="first">먼저 볼 것<small>우선순위 기준 번호는 아래 “만드는 방법”에 있습니다</small></h2>
+    <ol class="priority"><li><div class="body">
+  <a class="title" href="#2026-11-30-sejong-nuclear-submarine-act">[세종포커스] 대한민국 핵추진잠수함 특별법의 핵심 입법 과제 ― 프랑스 군용원자력 법제의 시사점과 한국형 제도 설계 ―</a>
+  <span class="src">세종연구소 · 세종포커스 · <time>2026-11-30</time><span class="criteria"><span class="crit">3 한국 영향</span><span class="crit">4 시의성</span><span class="crit">5 관심 주제 · 안보·국방</span></span></span>
+  <span class="sum">국회에 계류된 두 핵잠 특별법안을 '전 수명주기 국가책임법'으로 만들어야 하며, 프랑스처럼 국방 영역 안에서도 사업 추진 조직과 안전규제 조직을 나눠야 한다는 주장이다.</span>
+  <span class="ask"><b>질문</b> 국방위원회 통합 대안에 사용후핵연료 '인출' 사전승인과 독립 규제책임자 조항이 들어갈까?</span>
+</div></li><li><div class="body">
+  <a class="title" href="#2026-11-29-bok-semiconductor-income-distribution">[제2026-31호] 반도체發 소득개선의 분배 및 지출 파급경로</a>
+  <span class="src">한국은행 (BOK) · BOK 이슈노트 · <time>2026-11-29</time><span class="criteria"><span class="crit">3 한국 영향</span><span class="crit outside" title="관심 장부 밖에서 고른 칸">관심 밖</span></span></span>
+  <span class="sum">올해 반도체 '초과' 부가가치 약 576조원은 약 90%가 기업이익으로 가고 기업에 귀속된 소득의 81%가 저축되지만, 성과급·배당·정부지출을 거쳐 내년 이후 내수를 받칠 것이라는 분석이다.</span>
+  <span class="ask"><b>질문</b> 기업에 쌓인 저축 266조원이 내년 설비투자로 얼마나 이어질까?</span>
+</div></li><li><div class="body">
+  <a class="title" href="#2026-11-30-keei-eu-energy-transition-industry">EU의 산업 경쟁력 지원을 위한 에너지전환 정책 방향과 국내 시사점</a>
+  <span class="src">에너지경제연구원 (KEEI) · 세계 에너지시장 인사이트 · <time>2026-11-30</time><span class="criteria"><span class="crit">3 한국 영향</span></span></span>
+  <span class="sum">유럽이 높은 에너지비용과 중국의 제조업 부상으로 제조업이 위축되자 에너지전환 정책을 산업 경쟁력 강화 쪽으로 돌리고 있으며, CBAM 대상을 457개 최종소비재로 넓히는 안을 의회가 승인했다고 정리한다.</span>
+  <span class="ask"><b>질문</b> CBAM 대상이 넓어지면 한국의 대EU 수출 중 어느 품목이 새로 걸릴까?</span>
+</div></li></ol>
+  </section>
+  <section aria-labelledby="ledger">
+    <h2 id="ledger">정리자가 따라가는 것<small>2026-12-01 갱신</small></h2>
+    <div class="issues">
+      <article class="issue-box"><h3>관심 주제</h3><h4>더 볼 주제</h4><ul class="ledger-list"><li><span class="tag">안보·국방</span> 핵 의제와 확장억제가 한반도에 미치는 영향을 더 따라간다 <time>11.24</time></li><li><span class="tag">국제질서</span> 강대국 간 핵 군비통제·정상회의 흐름을 더 따라간다 <time>11.24</time></li></ul></article>
+      <article class="issue-box"><h3>추적 질문</h3><ol class="questions"><li id="q1"><p class="q"><b>Q1</b> 외국인 인구 증가는 지방재정(세입과 공공서비스 비용)에 어떤 영향을 주는가? <time>11.24 추가</time></p>
+  <dl><dt>왜</dt><dd>국회예산정책처는 2045년 비수도권 외국인이 수도권보다 많아진다고 전망했다(NABO 지역인구전망 카드의 "질문으로" 반응)</dd><dt>답이 될 자료</dt><dd>외국인 납세 현황(지방세 항목별), 외국인 인구와 지방재정을 함께 다룬 분석, 외국인 증가에 따른 교육·복지 수요 분석</dd></dl>
+  <ul class="q-log"><li><time>12.01</time> <a href="#2026-12-01-nabo-regional-aging-fiscal">NABO Focus 제182호</a>: 충북·충남·인천·경기를 순유입과 생산연령 중심의 외국인 인구 증가가 자연감소를 일부 완충하는 '유입·완충형'으로 분류했으나, 지역별 세입·세출 영향은 추계하지 않았다고 밝힘</li></ul>
+</li><li id="q2"><p class="q"><b>Q2</b> 북미대화가 재개되면 첫 합의는 시험 유예에 그치는가, 핵물질 생산 중단과 검증까지 들어가는가? <time>11.24 추가</time></p>
+  <dl><dt>왜</dt><dd>세종연구소 2026-28과 2026-30 브리프가 북미 협상의 초기 목표를 다르게 강조했다(세종 2026-30 카드의 "정리자의 질문")</dd><dt>답이 될 자료</dt><dd>북미 협상 동향과 합의문을 다룬 분석</dd></dl>
+  <ul class="q-log"><li><time>11.28</time> <a href="#2026-11-24-sejong-takaichi-stability-korea-japan">세종 2026-32</a>: 한국은 핵물질 생산·핵실험 중단을 첫 단계로 보지만, 일본은 미사일 사거리·배치·검증이 빠진 중간합의를 불충분하다고 볼 수 있다고 짚음</li></ul>
+</li><li id="q3"><p class="q"><b>Q3</b> 러·우 휴전 논의가 진전돼도 발트 3국은 국방비를 GDP 대비 5% 안팎으로 유지하는가? <time>11.24 추가</time></p>
+  <dl><dt>왜</dt><dd>세종연구소는 종전 뒤에도 발트 3국의 방위투자가 이어진다고 전망했다(세종 2026-31 카드의 "정리자의 질문")</dd><dt>답이 될 자료</dt><dd>발트 3국과 NATO의 국방예산, 휴전 이후 유럽 안보를 다룬 분석</dd></dl>
+  <p class="empty">아직 답이나 단서가 된 자료가 없습니다.</p>
+</li><li id="q4"><p class="q"><b>Q4</b> 미 육군 다영역효과대대가 주한미군에 배치되면, 한미 합의에 한반도 밖 임무 범위가 명시되는가? <time>11.28 추가</time></p>
+  <dl><dt>왜</dt><dd>세종연구소는 이 부대의 배치로 한국이 미국의 인도-태평양 작전체계에 더 깊이 연결되며, 대만해협 위기 때 활용 범위가 쟁점이 된다고 봤다(세종포커스 MDTF 카드의 "정리자의 질문")</dd><dt>답이 될 자료</dt><dd>주한미군 전력 조정과 한미 국방 협의 결과를 다룬 분석</dd></dl>
+  <p class="empty">아직 답이나 단서가 된 자료가 없습니다.</p>
+</li><li id="q5"><p class="q"><b>Q5</b> 국회 국방위원회의 핵추진잠수함 특별법 통합 대안에 독립된 안전규제 책임자와 사용후핵연료 '인출' 사전승인이 들어가는가? <time>12.01 추가</time></p>
+  <dl><dt>왜</dt><dd>세종연구소는 정부안(국방부장관)과 의원안(원자력안전위원회) 사이에서 국방장관 곁의 독립 규제책임자를 두는 프랑스형 모델을 제안했다(세종포커스 핵잠 특별법 카드의 "정리자의 질문")</dd><dt>답이 될 자료</dt><dd>국방위원회 통합 대안과 법안 심사 결과를 다룬 분석</dd></dl>
+  <p class="empty">아직 답이나 단서가 된 자료가 없습니다.</p>
+</li></ol></article>
+    </div>
+    <p class="caption">“먼저 볼 것”의 기준 5는 관심 주제를, 기준 6은 추적 질문을 근거로 합니다. 정리자의 관심사일 뿐 기관의 의견이나 자료의 중요도 평가가 아니며, 관심사만 보지 않도록 세 칸 중 한 칸은 관심 밖 자료로 채웁니다.</p>
+  </section>
+  <section class="method" aria-labelledby="method">
+    <h2 id="method">이 브리핑을 만드는 방법</h2>
+    <p class="ai-use"><b>AI 사용 범위.</b> 노트와 요약은 정리자가 AI(Claude)의 도움을 받아 씁니다. '원문 대조' 자료의 수치는 원문 문장과 맞춰 본 것만 싣고 쪽수를 붙이며, 이 검사를 통과하지 못하면 페이지를 만들지 않습니다. NKIS '초록 요약'은 초록을 바탕으로 AI의 도움을 받아 정리한 것으로, 원문과 대조하지 않았습니다. 2026-12-01에 요약 104건 중 20건을 무작위로 골라 초록 전문과 대조했습니다. 초록과 어긋나는 내용은 없었지만 초록 뒷부분의 결론이 빠졌거나 일반론에 그친 5건이 있어 고쳤습니다.</p>
+    <p>각 기관 게시판에 새 글이 올라오면 원문을 내려받아 보관하고, 그 원문을 읽고 카드를 씁니다. 카드에는 원문이 말한 것과 정리자의 해석을 섞지 않고, 실제로 읽은 범위를 적습니다.</p>
+    <ol class="steps">
+      <li><b>새 글 확인</b>: 프로그램이 각 기관 게시판의 최신 목록을 보고 새 보고서의 원문을 저장합니다. 이 단계에는 AI를 쓰지 않습니다.</li>
+      <li><b>카드 작성</b>: AI(Claude)의 도움을 받아 원문을 요약합니다. 짧은 자료는 전문을, 긴 전망 보고서는 요약·총론·전망표·한국 관련 부분을 먼저 읽습니다.</li>
+      <li><b>수치 대조</b>: 카드에 옮긴 수치는 원문 해당 쪽의 문장과 하나씩 대조합니다. 원문에서 찾지 못한 수치는 싣지 않습니다.</li>
+      <li><b>순서 정하기</b>: 아래 여섯 기준으로 먼저 볼 자료를 고르고, 항목마다 해당 기준을 표시합니다.</li>
+    </ol>
+    <p>카드는 “원문이 말한 것”과 “정리자의 질문”을 나눠 적습니다. 다만 어떤 자료를 싣고 무엇을 먼저 볼 것으로 고를지는 정리자가 정하므로, 그 선별 자체도 하나의 해석입니다.</p>
+    <p>쪽 표시는 원문 PDF의 쪽입니다. “p. 12 (PDF 13)”처럼 적은 것은 인쇄된 쪽과 PDF 쪽을 함께 밝힌 것이고, “요약 3번”은 원문 PDF를 보지 못해 게시판 요약문의 항목 번호를 적은 것입니다.</p>
+    <dl class="legend">
+      <dt>기준 1</dt><dd>기관 간 견해차가 큰가</dd>
+      <dt>기준 2</dt><dd>직전 호보다 전망이나 논조가 바뀌었는가</dd>
+      <dt>기준 3</dt><dd>한국에 미치는 영향이 큰가</dd>
+      <dt>기준 4</dt><dd>임박한 회의·선거·정책 결정과 맞닿아 있는가</dd>
+      <dt>기준 5</dt><dd>정리자가 관심 장부에 적은 주제인가</dd>
+      <dt>기준 6</dt><dd>정리자가 따라가는 질문(추적 질문 장부의 Q 번호)에 답하거나 단서를 주는가</dd>
+      <dt>관심 밖</dt><dd>세 칸 중 한 칸은 기준 5·6에 해당하지 않으면서 기준 1~3이 강한 자료로 채웁니다. 관심사만 보게 되는 것을 막기 위해서입니다.</dd>
+    </dl>
+    <div class="part">
+      <h4 style="font-size:var(--step--1);color:var(--muted);margin-bottom:0.375rem;">살펴보는 간행물</h4>
+      <div class="table-wrap"><table><thead><tr><th>기관</th><th>간행물</th></tr></thead><tbody><tr><td>한국개발연구원 (KDI)</td><td>KDI 경제전망, KDI 경제동향, KDI FOCUS, KDI 현안분석</td></tr><tr><td>한국은행 (BOK)</td><td>경제전망보고서, 통화신용정책보고서, 금융안정보고서, BOK 이슈노트</td></tr><tr><td>세종연구소</td><td>세종정책브리프, 세종포커스</td></tr><tr><td>통일연구원 (KINU)</td><td>온라인시리즈, 연례정세전망</td></tr><tr><td>국회예산정책처 (NABO)</td><td>경제전망·정책분석, NABO Focus</td></tr><tr><td>에너지경제연구원 (KEEI)</td><td>세계 에너지시장 인사이트</td></tr><tr><td>자본시장연구원 (KCMI)</td><td>자본시장포커스</td></tr></tbody></table></div>
+    </div>
+    <p class="caption">제외: 국제금융센터 (KCIF). 사이트가 자동 수집을 허용하지 않습니다(robots.txt). 각 게시판의 최신 목록만 보므로 기관의 모든 자료를 다루지는 않습니다.</p>
+  </section>
+  </details>
 
   <section aria-labelledby="all">
     <h2 id="all">자료 찾기<small>원문 대조 카드 먼저, 그다음 NKIS 목록</small></h2>
@@ -1408,139 +1542,6 @@ section > h2 { font-family: var(--font-display); font-weight: 700; letter-spacin
       <p class="meta nkis-credit">목록 출처: <a href="https://www.nkis.re.kr/" target="_blank" rel="noopener">국가정책연구포털(NKIS)</a>, 경제·인문사회연구회. 제목·기관·연도·분류를 옮겼고, 일부 자료는 초록을 읽고 세 줄로 새로 요약했습니다. 원문과 대조하지 않았으니 인용하기 전에 원문을 확인하세요.</p>
     </div>
   </section>
-
-
-  <section class="fresh" aria-labelledby="fresh">
-    <style>
-    .fresh { margin: 2.5rem 0; }
-    .fresh .bar { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: baseline; justify-content: space-between; }
-    .fresh .refresh { font-family: var(--font-mono); font-size: 0.875rem; border: 1px solid var(--accent); border-radius: 3px;
-      padding: 0.2rem 0.7rem; text-decoration: none; white-space: nowrap; }
-    .fresh .refresh:hover { background: var(--accent-soft); }
-    .fresh h2 small { font-size: var(--step--1); font-weight: 400; color: var(--muted); margin-left: 0.5rem; }
-    .fresh .meta { color: var(--muted); font-size: 0.875rem; margin: 0.25rem 0 0.75rem; }
-    .fresh ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-    .fresh li { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: 0 0.75rem; padding: 0.45rem 0;
-      border-bottom: 1px solid var(--line); }
-    .fresh li time, .fresh li .who { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--muted); }
-    .fresh li .who { grid-column: 2; }
-    .fresh li a { grid-column: 2; grid-row: 1; min-width: 0; overflow-wrap: anywhere; }
-    @media (max-width: 30rem) { .fresh li { grid-template-columns: minmax(0, 1fr); } .fresh li a, .fresh li .who { grid-column: 1; grid-row: auto; } }
-    </style>
-    <div class="bar">
-      <h2 id="fresh">새로 올라온 자료<small>아직 카드를 쓰지 않은 최근 30일 자료</small></h2>
-      <a class="refresh" href="https://github.com/windwave51/kr-research-briefing/actions/workflows/collect.yml" target="_blank" rel="noopener">동향 갱신 ↗</a>
-    </div>
-    <p class="meta" id="fresh-meta">수집 기록을 불러오는 중입니다.</p>
-    <ol id="fresh-list"></ol>
-    <p class="meta">동향 갱신은 기관 게시판의 최신 목록만 다시 확인합니다(요약·판단 없음). 버튼을 누르면 GitHub 실행 화면이 열리고, 저장소 소유자가 "Run workflow"를 누르면 3~5분 뒤 이 목록이 바뀝니다.</p>
-    <script>
-    (function () {
-      var meta = document.getElementById("fresh-meta"), list = document.getElementById("fresh-list");
-      function kst(iso) {
-        var d = new Date(iso); if (isNaN(d)) return "";
-        return new Intl.DateTimeFormat("ko-KR", {timeZone: "Asia/Seoul", dateStyle: "medium", timeStyle: "short"}).format(d);
-      }
-      fetch("new.json", {cache: "no-store"}).then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function (d) {
-        var problems = [];
-        (d.institutions || []).forEach(function (i) { if (i.problems && i.problems.length) problems.push(i.problems.join(", ")); });
-        meta.textContent = "마지막 확인 " + kst(d.updated_at) + " · " + (d.items || []).length + "건" +
-          (problems.length ? " · 확인 안 된 곳: " + problems.join(", ") : "");
-        (d.items || []).forEach(function (it) {
-          if (!/^https?:[/][/]/.test(it.url || "")) return;
-          var li = document.createElement("li"), t = document.createElement("time"), a = document.createElement("a"),
-              who = document.createElement("span");
-          t.textContent = it.published || "날짜 없음";
-          a.href = it.url; a.target = "_blank"; a.rel = "noopener"; a.textContent = it.title + " ↗";
-          who.className = "who"; who.textContent = it.institution + " · " + it.publication;
-          li.append(t, a, who); list.append(li);
-        });
-        if (!(d.items || []).length) meta.textContent += " · 정리 전 자료가 없습니다.";
-        // 머리글 기간 줄에도 정리 전 건수를 붙이고 이 절로 잇는다(2026-11-27, 아티팩트판에는 이 자리가 비어 있다)
-        var head = document.getElementById("fresh-count");
-        if (head && (d.items || []).length) {
-          var link = document.createElement("a");
-          link.href = "#fresh"; link.textContent = "정리 전 새 자료 " + d.items.length + "건";
-          head.replaceChildren(" · ", link); head.hidden = false;
-        }
-      }).catch(function () { meta.textContent = "수집 기록을 불러오지 못했습니다."; });
-    })();
-    </script>
-  </section>
-
-
-  <details class="curator" id="curator">
-  <summary><h2>정리자 노트</h2><small>정리자가 먼저 본 자료, 따라가는 주제와 질문, 이 페이지를 만드는 방법</small></summary>
-  <section aria-labelledby="first">
-    <h2 id="first">먼저 볼 것<small>우선순위 기준 번호는 아래 “만드는 방법”에 있습니다</small></h2>
-    <ol class="priority"><li><div class="body">
-  <a class="title" href="#2026-11-30-sejong-nuclear-submarine-act">[세종포커스] 대한민국 핵추진잠수함 특별법의 핵심 입법 과제 ― 프랑스 군용원자력 법제의 시사점과 한국형 제도 설계 ―</a>
-  <span class="src">세종연구소 · 세종포커스 · <time>2026-11-30</time><span class="criteria"><span class="crit">3 한국 영향</span><span class="crit">4 시의성</span><span class="crit">5 관심 주제 · 안보·국방</span></span></span>
-  <span class="sum">국회에 계류된 두 핵잠 특별법안을 '전 수명주기 국가책임법'으로 만들어야 하며, 프랑스처럼 국방 영역 안에서도 사업 추진 조직과 안전규제 조직을 나눠야 한다는 주장이다.</span>
-  <span class="ask"><b>질문</b> 국방위원회 통합 대안에 사용후핵연료 '인출' 사전승인과 독립 규제책임자 조항이 들어갈까?</span>
-</div></li><li><div class="body">
-  <a class="title" href="#2026-11-29-bok-semiconductor-income-distribution">[제2026-31호] 반도체發 소득개선의 분배 및 지출 파급경로</a>
-  <span class="src">한국은행 (BOK) · BOK 이슈노트 · <time>2026-11-29</time><span class="criteria"><span class="crit">3 한국 영향</span><span class="crit outside" title="관심 장부 밖에서 고른 칸">관심 밖</span></span></span>
-  <span class="sum">올해 반도체 '초과' 부가가치 약 576조원은 약 90%가 기업이익으로 가고 기업에 귀속된 소득의 81%가 저축되지만, 성과급·배당·정부지출을 거쳐 내년 이후 내수를 받칠 것이라는 분석이다.</span>
-  <span class="ask"><b>질문</b> 기업에 쌓인 저축 266조원이 내년 설비투자로 얼마나 이어질까?</span>
-</div></li><li><div class="body">
-  <a class="title" href="#2026-11-30-keei-eu-energy-transition-industry">EU의 산업 경쟁력 지원을 위한 에너지전환 정책 방향과 국내 시사점</a>
-  <span class="src">에너지경제연구원 (KEEI) · 세계 에너지시장 인사이트 · <time>2026-11-30</time><span class="criteria"><span class="crit">3 한국 영향</span></span></span>
-  <span class="sum">유럽이 높은 에너지비용과 중국의 제조업 부상으로 제조업이 위축되자 에너지전환 정책을 산업 경쟁력 강화 쪽으로 돌리고 있으며, CBAM 대상을 457개 최종소비재로 넓히는 안을 의회가 승인했다고 정리한다.</span>
-  <span class="ask"><b>질문</b> CBAM 대상이 넓어지면 한국의 대EU 수출 중 어느 품목이 새로 걸릴까?</span>
-</div></li></ol>
-  </section>
-  <section aria-labelledby="ledger">
-    <h2 id="ledger">정리자가 따라가는 것<small>2026-12-01 갱신</small></h2>
-    <div class="issues">
-      <article class="issue-box"><h3>관심 주제</h3><h4>더 볼 주제</h4><ul class="ledger-list"><li><span class="tag">안보·국방</span> 핵 의제와 확장억제가 한반도에 미치는 영향을 더 따라간다 <time>11.24</time></li><li><span class="tag">국제질서</span> 강대국 간 핵 군비통제·정상회의 흐름을 더 따라간다 <time>11.24</time></li></ul></article>
-      <article class="issue-box"><h3>추적 질문</h3><ol class="questions"><li id="q1"><p class="q"><b>Q1</b> 외국인 인구 증가는 지방재정(세입과 공공서비스 비용)에 어떤 영향을 주는가? <time>11.24 추가</time></p>
-  <dl><dt>왜</dt><dd>국회예산정책처는 2045년 비수도권 외국인이 수도권보다 많아진다고 전망했다(NABO 지역인구전망 카드의 "질문으로" 반응)</dd><dt>답이 될 자료</dt><dd>외국인 납세 현황(지방세 항목별), 외국인 인구와 지방재정을 함께 다룬 분석, 외국인 증가에 따른 교육·복지 수요 분석</dd></dl>
-  <ul class="q-log"><li><time>12.01</time> <a href="#2026-12-01-nabo-regional-aging-fiscal">NABO Focus 제182호</a>: 충북·충남·인천·경기를 순유입과 생산연령 중심의 외국인 인구 증가가 자연감소를 일부 완충하는 '유입·완충형'으로 분류했으나, 지역별 세입·세출 영향은 추계하지 않았다고 밝힘</li></ul>
-</li><li id="q2"><p class="q"><b>Q2</b> 북미대화가 재개되면 첫 합의는 시험 유예에 그치는가, 핵물질 생산 중단과 검증까지 들어가는가? <time>11.24 추가</time></p>
-  <dl><dt>왜</dt><dd>세종연구소 2026-28과 2026-30 브리프가 북미 협상의 초기 목표를 다르게 강조했다(세종 2026-30 카드의 "정리자의 질문")</dd><dt>답이 될 자료</dt><dd>북미 협상 동향과 합의문을 다룬 분석</dd></dl>
-  <ul class="q-log"><li><time>11.28</time> <a href="#2026-11-24-sejong-takaichi-stability-korea-japan">세종 2026-32</a>: 한국은 핵물질 생산·핵실험 중단을 첫 단계로 보지만, 일본은 미사일 사거리·배치·검증이 빠진 중간합의를 불충분하다고 볼 수 있다고 짚음</li></ul>
-</li><li id="q3"><p class="q"><b>Q3</b> 러·우 휴전 논의가 진전돼도 발트 3국은 국방비를 GDP 대비 5% 안팎으로 유지하는가? <time>11.24 추가</time></p>
-  <dl><dt>왜</dt><dd>세종연구소는 종전 뒤에도 발트 3국의 방위투자가 이어진다고 전망했다(세종 2026-31 카드의 "정리자의 질문")</dd><dt>답이 될 자료</dt><dd>발트 3국과 NATO의 국방예산, 휴전 이후 유럽 안보를 다룬 분석</dd></dl>
-  <p class="empty">아직 답이나 단서가 된 자료가 없습니다.</p>
-</li><li id="q4"><p class="q"><b>Q4</b> 미 육군 다영역효과대대가 주한미군에 배치되면, 한미 합의에 한반도 밖 임무 범위가 명시되는가? <time>11.28 추가</time></p>
-  <dl><dt>왜</dt><dd>세종연구소는 이 부대의 배치로 한국이 미국의 인도-태평양 작전체계에 더 깊이 연결되며, 대만해협 위기 때 활용 범위가 쟁점이 된다고 봤다(세종포커스 MDTF 카드의 "정리자의 질문")</dd><dt>답이 될 자료</dt><dd>주한미군 전력 조정과 한미 국방 협의 결과를 다룬 분석</dd></dl>
-  <p class="empty">아직 답이나 단서가 된 자료가 없습니다.</p>
-</li><li id="q5"><p class="q"><b>Q5</b> 국회 국방위원회의 핵추진잠수함 특별법 통합 대안에 독립된 안전규제 책임자와 사용후핵연료 '인출' 사전승인이 들어가는가? <time>12.01 추가</time></p>
-  <dl><dt>왜</dt><dd>세종연구소는 정부안(국방부장관)과 의원안(원자력안전위원회) 사이에서 국방장관 곁의 독립 규제책임자를 두는 프랑스형 모델을 제안했다(세종포커스 핵잠 특별법 카드의 "정리자의 질문")</dd><dt>답이 될 자료</dt><dd>국방위원회 통합 대안과 법안 심사 결과를 다룬 분석</dd></dl>
-  <p class="empty">아직 답이나 단서가 된 자료가 없습니다.</p>
-</li></ol></article>
-    </div>
-    <p class="caption">“먼저 볼 것”의 기준 5는 관심 주제를, 기준 6은 추적 질문을 근거로 합니다. 정리자의 관심사일 뿐 기관의 의견이나 자료의 중요도 평가가 아니며, 관심사만 보지 않도록 세 칸 중 한 칸은 관심 밖 자료로 채웁니다.</p>
-  </section>
-  <section class="method" aria-labelledby="method">
-    <h2 id="method">이 브리핑을 만드는 방법</h2>
-    <p class="ai-use"><b>AI 사용 범위.</b> 노트와 요약은 정리자가 AI(Claude)의 도움을 받아 씁니다. '원문 대조' 자료의 수치는 원문 문장과 맞춰 본 것만 싣고 쪽수를 붙이며, 이 검사를 통과하지 못하면 페이지를 만들지 않습니다. NKIS '초록 요약'은 초록을 바탕으로 AI의 도움을 받아 정리한 것으로, 원문과 대조하지 않았습니다. 2026-12-01에 요약 104건 중 20건을 무작위로 골라 초록 전문과 대조했습니다. 초록과 어긋나는 내용은 없었지만 초록 뒷부분의 결론이 빠졌거나 일반론에 그친 5건이 있어 고쳤습니다.</p>
-    <p>각 기관 게시판에 새 글이 올라오면 원문을 내려받아 보관하고, 그 원문을 읽고 카드를 씁니다. 카드에는 원문이 말한 것과 정리자의 해석을 섞지 않고, 실제로 읽은 범위를 적습니다.</p>
-    <ol class="steps">
-      <li><b>새 글 확인</b>: 프로그램이 각 기관 게시판의 최신 목록을 보고 새 보고서의 원문을 저장합니다. 이 단계에는 AI를 쓰지 않습니다.</li>
-      <li><b>카드 작성</b>: AI(Claude)의 도움을 받아 원문을 요약합니다. 짧은 자료는 전문을, 긴 전망 보고서는 요약·총론·전망표·한국 관련 부분을 먼저 읽습니다.</li>
-      <li><b>수치 대조</b>: 카드에 옮긴 수치는 원문 해당 쪽의 문장과 하나씩 대조합니다. 원문에서 찾지 못한 수치는 싣지 않습니다.</li>
-      <li><b>순서 정하기</b>: 아래 여섯 기준으로 먼저 볼 자료를 고르고, 항목마다 해당 기준을 표시합니다.</li>
-    </ol>
-    <p>카드는 “원문이 말한 것”과 “정리자의 질문”을 나눠 적습니다. 다만 어떤 자료를 싣고 무엇을 먼저 볼 것으로 고를지는 정리자가 정하므로, 그 선별 자체도 하나의 해석입니다.</p>
-    <p>쪽 표시는 원문 PDF의 쪽입니다. “p. 12 (PDF 13)”처럼 적은 것은 인쇄된 쪽과 PDF 쪽을 함께 밝힌 것이고, “요약 3번”은 원문 PDF를 보지 못해 게시판 요약문의 항목 번호를 적은 것입니다.</p>
-    <dl class="legend">
-      <dt>기준 1</dt><dd>기관 간 견해차가 큰가</dd>
-      <dt>기준 2</dt><dd>직전 호보다 전망이나 논조가 바뀌었는가</dd>
-      <dt>기준 3</dt><dd>한국에 미치는 영향이 큰가</dd>
-      <dt>기준 4</dt><dd>임박한 회의·선거·정책 결정과 맞닿아 있는가</dd>
-      <dt>기준 5</dt><dd>정리자가 관심 장부에 적은 주제인가</dd>
-      <dt>기준 6</dt><dd>정리자가 따라가는 질문(추적 질문 장부의 Q 번호)에 답하거나 단서를 주는가</dd>
-      <dt>관심 밖</dt><dd>세 칸 중 한 칸은 기준 5·6에 해당하지 않으면서 기준 1~3이 강한 자료로 채웁니다. 관심사만 보게 되는 것을 막기 위해서입니다.</dd>
-    </dl>
-    <div class="part">
-      <h4 style="font-size:var(--step--1);color:var(--muted);margin-bottom:0.375rem;">살펴보는 간행물</h4>
-      <div class="table-wrap"><table><thead><tr><th>기관</th><th>간행물</th></tr></thead><tbody><tr><td>한국개발연구원 (KDI)</td><td>KDI 경제전망, KDI 경제동향, KDI FOCUS, KDI 현안분석</td></tr><tr><td>한국은행 (BOK)</td><td>경제전망보고서, 통화신용정책보고서, 금융안정보고서, BOK 이슈노트</td></tr><tr><td>세종연구소</td><td>세종정책브리프, 세종포커스</td></tr><tr><td>통일연구원 (KINU)</td><td>온라인시리즈, 연례정세전망</td></tr><tr><td>국회예산정책처 (NABO)</td><td>경제전망·정책분석, NABO Focus</td></tr><tr><td>에너지경제연구원 (KEEI)</td><td>세계 에너지시장 인사이트</td></tr><tr><td>자본시장연구원 (KCMI)</td><td>자본시장포커스</td></tr></tbody></table></div>
-    </div>
-    <p class="caption">제외: 국제금융센터 (KCIF). 사이트가 자동 수집을 허용하지 않습니다(robots.txt). 각 게시판의 최신 목록만 보므로 기관의 모든 자료를 다루지는 않습니다.</p>
-  </section>
-  </details>
 
   <footer class="notice">
     <ul>
