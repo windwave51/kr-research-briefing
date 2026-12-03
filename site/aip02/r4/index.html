@@ -232,10 +232,10 @@ html.deck .frame{position:fixed;inset:0;display:grid;place-items:center;overflow
 html.deck .frame.on{opacity:1;visibility:visible}
 html.deck .frame.f-top{background:var(--sea)}
 html.deck .frame.f-eod{background:#13242e}
-html.deck .frame>.band{width:1600px;min-height:900px;box-sizing:border-box;padding:64px 80px;border-top:0;display:flex;flex-direction:column;justify-content:center;transform-origin:center center}
+html.deck .frame>.band{width:1400px;box-sizing:border-box;padding:48px 80px;border-top:0;display:flex;flex-direction:column;justify-content:center;transform-origin:center center}
 html.deck .frame>.band>.wrap{width:100%}
 html.deck .frame>.prodpage{display:grid;justify-content:stretch}
-html.deck .frame>.eod{width:1600px;min-height:900px;height:900px;transform-origin:center center}
+html.deck .frame>.eod{width:1400px;transform-origin:center center}
 .deckbar{display:none}
 html.deck .deckbar{display:flex;position:fixed;right:18px;bottom:16px;z-index:10;align-items:center;gap:6px;background:color-mix(in srgb,var(--card) 88%,transparent);border:1px solid var(--line);border-radius:999px;padding:4px 6px;font-size:13px;color:var(--muted);box-shadow:0 4px 14px rgba(0,0,0,.08)}
 html.deck .deckbar button{all:unset;cursor:pointer;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:var(--ink)}
@@ -586,7 +586,7 @@ html.deck .deckprog{display:block;position:fixed;left:0;bottom:0;height:3px;back
 <div class="deckprog" aria-hidden="true"></div>
 <script>
 (function(){
-  var W=1600,H=900,root=document.documentElement;
+  var W=1400,root=document.documentElement;
   var slides=[].slice.call(document.querySelectorAll('body>header.band,body>section'));
   var frames=[],cur=0,on=false;
   var count=document.querySelector('.deckbar .count'),prog=document.querySelector('.deckprog');
@@ -600,15 +600,18 @@ html.deck .deckprog{display:block;position:fixed;left:0;bottom:0;height:3px;back
     });
   }
   function unbuild(){
-    frames.forEach(function(f,i){var s=slides[i];s.style.transform='';f.parentNode.insertBefore(s,f);f.remove();});
+    frames.forEach(function(f,i){var s=slides[i];s.style.transform='';s.style.minHeight='';s.style.height='';f.parentNode.insertBefore(s,f);f.remove();});
     frames=[];
   }
   function fit(){
     if(!on)return;
     slides.forEach(function(s){
-      s.style.transform='';
-      var h=Math.max(H,s.offsetHeight);
-      var k=Math.min(innerWidth/W,innerHeight/h);
+      // 폭을 화면에 꽉 채우고, 높이는 화면 비율에 맞춘다. 내용이 더 길면 그 장만 조금 줄인다
+      var k=innerWidth/W,H=Math.ceil(innerHeight/k);
+      s.style.transform='';s.style.minHeight=H+'px';
+      if(s.classList.contains('eod'))s.style.height=H+'px';
+      var h=s.offsetHeight;
+      if(h>H)k=innerHeight/h;
       s.style.transform='scale('+k+')';
     });
   }
