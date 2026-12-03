@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>R4 문제 정의와 가설</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  작업 기록 문서: 결론 먼저, 차분한 본문, 표와 도식은 정확하게
+   IDEA   측량 지도의 범례와 경로: 여러 갈래 가운데 이번에 걷는 길 하나를 자홍색 선으로 표시
+   PICTURE 첫 화면 전체 너비의 이슈 트리(질문 → 원인 → 세부 원인 → 해결 단계), 선택한 길만 자홍색
+   COLOUR 종이 #fbfbf2 바탕, 잉크 #13242e, 바다색 #bfe3ee 머리 띠, 등고선 갈색 #a8551b, 경로 자홍 #d6127e
+   TYPE   Noto Sans KR 800 제목 + 400 본문
+   LAYOUT 노트북: 머리 띠 아래 트리가 한 줄로 가로지름 / 휴대폰: 트리를 세로로 쌓고 화살표를 아래로 */
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--ink:light-dark(#13242e,#e8eef0);--muted:light-dark(#4b5961,#a9b8be);--card:light-dark(#ffffff,#13272f);--line:light-dark(#d3d8cc,#2e4954);--sea:light-dark(#bfe3ee,#123441);--brown:light-dark(#a8551b,#e39a63);--mag:light-dark(#c4106f,#ff6db5);--magsoft:light-dark(#fbe6f1,#3a1730);--paper:light-dark(#efeee2,#1a2f38)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-weight:800;line-height:1.15;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(28px,4.2vw,46px)}
+h2{font-size:clamp(22px,2.6vw,30px);margin-bottom:14px}
+h3{font-size:18px;margin-bottom:6px}
+p{margin:0 0 12px}
+.top{background:var(--sea)}
+.top .lead{font-size:clamp(17px,1.6vw,19px);max-width:46em;margin-top:16px}
+.top .point,.band>.wrap>.point{color:var(--muted);max-width:46em;margin-bottom:22px}
+.meta{color:var(--muted);font-size:14px;margin-top:14px}
+.nav{display:flex;gap:6px 18px;flex-wrap:wrap;margin-top:22px;font-size:14px}
+.nav a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);padding:4px 0}
+.nav a:hover{border-color:var(--mag);color:var(--mag)}
+.sec{border-top:1px solid var(--line)}
+.eyebrow{font-size:13.5px;font-weight:800;color:var(--mag);letter-spacing:.02em;margin-bottom:6px}
+.eyebrow.round{color:var(--ink);font-size:15px;letter-spacing:.06em;margin-bottom:10px}
+.sec .point{color:var(--muted);max-width:46em;margin-bottom:22px}
+/* 첫 화면 흐름 */
+.journey{display:grid;grid-template-columns:minmax(0,1fr) 26px minmax(0,1fr) 26px minmax(0,1.1fr) 26px minmax(0,1fr);align-items:stretch;margin-top:26px}
+.jc{background:var(--card);color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;transition:transform .15s}
+.jc:hover{transform:translateY(-2px)}
+.jc .st{font-size:12.5px;font-weight:800;letter-spacing:.03em;color:var(--muted)}
+.jc b{font-size:clamp(15.5px,1.35vw,18px);font-weight:800;line-height:1.4}
+.jc small{font-size:13.5px;color:var(--muted);line-height:1.5;margin-top:auto}
+.jc.was{background:transparent;border:1.5px dashed color-mix(in srgb,var(--ink) 35%,transparent)}
+.jc.was b{color:var(--muted)}
+.jc.now{border:2px solid var(--brown)}
+.jc.now .st{color:var(--brown)}
+.jc.res{border:2px solid var(--mag)}
+.jc.res .st{color:var(--mag)}
+.jc.go{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.jc.go .st,.jc.go small{color:color-mix(in srgb,var(--bg) 72%,var(--ink))}
+.jarrow{display:flex;align-items:center;justify-content:center;color:var(--ink);opacity:.55}
+.jarrow svg{width:18px;height:18px}
+.mini{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;font-weight:600}
+.mini span{display:inline-flex;align-items:center;gap:5px}
+.mini i{width:11px;height:11px;border-radius:50%;display:inline-block}
+.mini .m1{background:var(--mag)}
+.mini .m2{background:var(--brown)}
+.mini .m3{border:1.5px solid var(--muted)}
+@media(max-width:900px){
+.journey{grid-template-columns:minmax(0,1fr);gap:0}
+.jarrow{transform:rotate(90deg);height:26px}
+}
+/* 이슈 트리 */
+.treewrap{overflow-x:auto;margin-top:8px;padding-bottom:4px}
+.tree{display:grid;grid-template-columns:minmax(0,.9fr) 22px minmax(0,1.15fr) 22px minmax(0,1.15fr) 22px minmax(0,1.2fr);align-items:center;min-width:620px}
+.swipe{display:none;font-size:13px;color:var(--muted);margin:0 0 8px}
+.col{display:flex;flex-direction:column;gap:8px}
+.arrow{display:flex;justify-content:center;color:var(--mag)}
+.arrow svg{width:18px;height:18px}
+.node{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:clamp(13.5px,1.15vw,15px)}
+.node b{display:block;font-weight:600;line-height:1.45}
+.node small{display:block;color:var(--muted);font-size:13px;line-height:1.45;margin-top:4px}
+.node.root{background:var(--ink);color:var(--bg);border-color:var(--ink);font-size:clamp(14.5px,1.35vw,17px)}
+.node.root small{color:color-mix(in srgb,var(--bg) 75%,var(--ink))}
+.node.pick{background:var(--magsoft);border:2px solid var(--mag)}
+.node.pick .tag{display:inline-block;margin-top:4px;font-size:13px;font-weight:800;color:var(--mag)}
+.steps{counter-reset:s}
+.step{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;align-items:start}
+.step::before{counter-increment:s;content:counter(s);width:24px;height:24px;border-radius:50%;background:var(--mag);color:#fff;font-weight:800;font-size:14px;display:grid;place-items:center;margin-top:2px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--muted);margin-top:18px}
+.legend span::before{content:"";display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px;border:1px solid var(--line);background:var(--card)}
+.legend .lp::before{background:var(--magsoft);border:2px solid var(--mag)}
+/* 처음 생각과 실제 장면 */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+.card .k{font-size:14px;font-weight:600;color:var(--muted);margin-bottom:6px}
+.card.was{border-style:dashed}
+.card.was p{color:var(--muted)}
+.card.now{border-color:var(--brown)}
+.card.now .k{color:var(--brown)}
+.quote{border-left:3px solid var(--brown);padding:2px 0 2px 14px;margin:14px 0 0}
+.strip{margin-top:28px}
+.bar{position:relative;height:46px;border-radius:6px;background:repeating-linear-gradient(90deg,var(--paper) 0 3px,var(--card) 3px 5px);border:1px solid var(--line)}
+.bar .read{position:absolute;left:0;top:0;bottom:0;width:4%;background:var(--brown);border-radius:6px 0 0 6px}
+.bar .pin{position:absolute;top:-8px;bottom:-8px;width:3px;background:var(--mag);border-radius:2px}
+.scale{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:8px}
+.keys{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;margin-top:10px}
+.keys i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+/* 문제 정의 */
+.def{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.def div{padding:14px 16px;border-right:1px solid var(--line)}
+.def div:last-child{border-right:0}
+.def .q{font-size:13.5px;color:var(--muted);margin-bottom:4px}
+.def .last{background:var(--magsoft)}
+.sentence{font-size:clamp(18px,1.9vw,22px);font-weight:600;line-height:1.5;margin-top:18px;max-width:44em}
+/* 가설 층 */
+.layers{display:grid;gap:14px}
+.layer{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+.layer .lv{font-weight:800;font-size:15px}
+.layer .lv small{display:block;font-weight:400;color:var(--muted);font-size:13.5px;margin-top:4px}
+.layer ul{margin:6px 0 0;padding-left:1.2em}
+.layer li{margin-bottom:4px}
+.layer.l3{border:2px solid var(--mag)}
+.core{background:var(--ink);color:var(--bg);border-radius:12px;padding:clamp(20px,3vw,32px);margin-top:22px}
+.core .k{font-size:14px;opacity:.8;margin-bottom:8px}
+.core p{font-size:clamp(18px,2vw,24px);font-weight:800;line-height:1.45;margin:0}
+.core .sub{font-size:15px;font-weight:400;opacity:.85;margin-top:12px}
+/* 표 */
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}
+th{font-size:14px;font-weight:600;color:var(--muted);background:var(--paper)}
+tr:last-child td{border-bottom:0}
+.hold{color:var(--brown);font-weight:600;white-space:nowrap}
+.ok{font-weight:600;white-space:nowrap}
+/* 확인 방법 */
+.msg{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+.msg blockquote{margin:0 0 14px;padding:12px 16px;background:var(--paper);border-radius:8px}
+.qs{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.qs li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:10px}
+.qs li:last-child{border-bottom:0;padding-bottom:0}
+.qs em{font-style:normal;font-size:13px;font-weight:600;color:var(--mag);white-space:nowrap}
+.note{font-size:14px;color:var(--muted);margin-top:12px}
+/* 다음 */
+.next{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+/* 피드백 */
+.voices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.voice{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.voice .who{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.voice .who b{font-size:17px}
+.voice .who span{font-size:13px;color:var(--muted)}
+.voice dl{margin:0;display:grid;gap:8px}
+.voice dt{font-size:13px;font-weight:600;color:var(--muted)}
+.voice dd{margin:0;font-size:15px}
+.voice .first{border-left:3px solid var(--brown);padding-left:12px}
+.verdict{display:inline-block;font-size:13px;font-weight:800;border-radius:999px;padding:2px 10px;border:1px solid var(--line)}
+.verdict.same{background:var(--magsoft);border-color:var(--mag);color:var(--mag)}
+.verdict.rej{background:var(--paper);color:var(--brown);border-color:var(--brown)}
+.verdict.na{color:var(--muted)}
+.common{margin-top:22px}
+.common ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.common>ul>li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+.dots{display:flex;gap:4px}
+.dots i{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--brown)}
+.dots i.on{background:var(--brown)}
+/* 검증 결과 */
+.tally{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:6px 0 10px}
+.tally>div{padding:14px 16px;background:var(--card);border-right:1px solid var(--line)}
+.tally>div:last-child{border-right:0}
+.tally .n{font-size:30px;font-weight:800;line-height:1}
+.tally .same{background:var(--magsoft)}
+.tally .same .n{color:var(--mag)}
+.tally small{display:block;color:var(--muted);font-size:13.5px;margin-top:6px}
+.res{display:grid;gap:14px}
+.res .layer .tagline{font-weight:800;font-size:17px;margin-bottom:8px}
+.after{font-size:14px;color:var(--brown);margin-top:10px}
+.change{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);gap:10px;align-items:center;margin-top:22px}
+.change .arrow svg{width:26px;height:26px}
+/* 넥스트 스텝 */
+.plan{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;counter-reset:n}
+.plan>li{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--mag);border-radius:10px;padding:18px 20px}
+.plan>li::before{counter-increment:n;content:"0" counter(n);display:block;font-weight:800;color:var(--mag);font-size:14px;margin-bottom:6px}
+.plan ul{margin:8px 0 0;padding-left:1.1em;font-size:15px}
+.foot{font-size:14px;color:var(--muted)}
+@media(max-width:900px){
+.two{grid-template-columns:minmax(0,1fr)}
+.next,.voices,.plan{grid-template-columns:minmax(0,1fr)}
+.change{grid-template-columns:minmax(0,1fr)}
+.change .arrow{transform:rotate(90deg)}
+}
+@media(max-width:600px){
+.tally{grid-template-columns:minmax(0,1fr)}
+.tally>div{border-right:0;border-bottom:1px solid var(--line)}
+.tally>div:last-child{border-bottom:0}
+.common>ul>li{grid-template-columns:minmax(0,1fr);gap:4px}
+}
+@media(max-width:660px){
+.swipe{display:block}
+.def{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.def div:nth-child(2){border-right:0}
+.def div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+.layer{grid-template-columns:minmax(0,1fr);gap:8px}
+}
+@media(max-width:600px){
+table{font-size:14px}
+.stack thead{display:none}
+.stack tr{display:grid;padding:10px 12px;border-bottom:1px solid var(--line)}
+.stack td{border:0;padding:3px 0}
+.stack td::before{content:attr(data-l);display:block;font-size:13px;color:var(--muted)}
+.qs li{grid-template-columns:minmax(0,1fr);gap:4px}
+}
+.prod{display:flex;flex-direction:column;gap:14px;max-width:760px}
+.btn{display:flex;align-items:center;justify-content:space-between;gap:16px;text-decoration:none;border-radius:12px;padding:18px 22px;font-weight:800;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible{outline:3px solid var(--mag);outline-offset:3px}
+.btn svg{width:22px;height:22px;flex:none}
+.btn.main{background:#b30e65;color:#fff;font-size:clamp(17px,1.6vw,21px);padding:22px 26px}
+.btn.main small{display:block;font-weight:400;font-size:13.5px;opacity:.85;margin-top:2px;}
+.subbtns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.btn.sub{background:var(--card);color:var(--ink);border:1.5px solid var(--line);font-size:15.5px}
+.btn.sub:hover{border-color:var(--mag);color:var(--mag)}
+.btn.sub small{display:block;font-weight:400;font-size:13px;color:var(--muted);margin-top:2px}
+@media(max-width:700px){.subbtns{grid-template-columns:1fr}}
+.eod{min-height:100vh;min-height:100svh;display:grid;place-items:center;background:#13242e;color:#fbfbf2;margin:0}
+.eod p{margin:0;font-weight:800;font-size:clamp(48px,9vw,120px);letter-spacing:.12em}
+</style>
+</head>
+<body>
+
+<header class="band top">
+  <div class="wrap">
+    <div class="eyebrow round">AIP02 R4</div>
+    <h1>보고서를 찾는 게 아니라,<br>열고 나서 어디부터 볼지에서 막혔다</h1>
+    <p class="lead">뉴스보다 깊이 세상을 보고 싶어 국책연구기관 보고서를 열었는데, 정작 막힌 건 그다음이었다. 같은 불편을 겪는 사람이 또 있는지 확인해 봤다.</p>
+    <div class="journey" aria-label="R4 흐름 한눈에 보기">
+      <a class="jc was" href="#scene"><span class="st">① 처음 생각</span><b>연구기관을 매번 찾아 들어가기 번거롭다</b><small>보고서에 닿기까지가 문제라고 봤다</small></a>
+      <div class="jarrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h15m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <a class="jc now" href="#scene"><span class="st">② 실제 장면</span><b>열고 나서 어디부터 볼지 엄두가 안 났다</b><small>많게는 수백 페이지에 이르는 보고서 분량 앞에서 초록만 보고 덮었다</small></a>
+      <div class="jarrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h15m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <a class="jc res" href="#result"><span class="st">③ 검증: 3명에게 물었다</span><b>1명이 같은 곳에서 막혔다</b>
+        <span class="mini"><span><i class="m1"></i>같은 불편 1</span><span><i class="m2"></i>AI로 해결 1</span><span><i class="m3"></i>보고서를 안 봄 1</span></span>
+        <small>끝까지 못 읽는 게 아니라, 필요한 부분을 못 찾는 게 문제였다</small></a>
+      <div class="jarrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h15m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <a class="jc go" href="#next"><span class="st">④ 다음</span><b>기능은 고치고, 금융논술·면접 준비생의 목소리를 더 모은다</b><small>금융논술·면접 준비생 대상 유저 테스트 확대</small></a>
+    </div>
+    <nav class="nav" aria-label="이 페이지의 절">
+      <a href="#tree">이슈 트리</a><a href="#scene">처음 생각과 실제 장면</a><a href="#define">문제 정의</a><a href="#hypo">가설</a><a href="#criteria">판단 기준</a><a href="#test">검증 방법</a><a href="#voice">피드백</a><a href="#result">검증 결과</a><a href="#next">넥스트 스텝</a><a href="#product">프로덕트</a>
+    </nav>
+  </div>
+</header>
+
+<section class="band" id="tree" aria-labelledby="h-tree">
+  <div class="wrap">
+    <div class="eyebrow">이슈 트리</div>
+    <h2 id="h-tree">왜 보고서를 읽고도 자기 근거로 말하지 못할까</h2>
+    <p class="point">원인을 세 갈래로 나눠 보고, 실제로 막혔던 '읽지 못한다'를 한 번 더 나눴다. 자홍색이 이번에 따라간 길이고, 맨 오른쪽은 그 길에서 사이트가 해 주는 일이다.</p>
+    <p class="swipe">좁은 화면에서는 옆으로 밀어서 본다.</p>
+    <div class="treewrap"><div class="tree">
+      <div class="col">
+        <div class="node root"><b>국책연구기관 보고서를 읽고도 근거를 갖춰 판단을 말하지 못하는 이유는?</b><small>뉴스보다 깊이 세상을 보고 싶은 사람의 질문</small></div>
+      </div>
+      <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h15m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="col">
+        <div class="node"><b>1. 닿지 못한다: 연구기관을 매번 찾아 들어가기 번거롭다</b><small>처음 떠올린 원인. 실제로는 보고서에 들어가는 데까지는 했다</small></div>
+        <div class="node pick"><b>2. 읽지 못한다: 많게는 수백 페이지라 엄두가 안 나거나 끝까지 못 읽는다</b><small>실제로 막힌 곳. 앞부분 초록만 보고 넘어갔다</small><span class="tag">선택</span></div>
+        <div class="node"><b>3. 잇지 못한다: 읽어도 말하거나 쓸 일이 없다</b><small>이번엔 다루지 않는다</small></div>
+      </div>
+      <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h15m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="col">
+        <div class="node pick"><b>2-1. 어디부터 볼지 모른다: 어디서부터 읽으면 되는지 알려 주는 길잡이가 없다</b><small>"양이 방대해서 어디부터 볼지 엄두가 나지 않았다"</small><span class="tag">선택</span></div>
+        <div class="node"><b>2-2. 한 번에 읽기엔 양이 많다</b><small>여러 기관을 돌아가며 매일 조금씩 읽는 방식. 이번엔 다루지 않는다</small></div>
+      </div>
+      <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h15m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="col steps">
+        <div class="node step"><div><b>이슈 한 장</b><small>같은 이슈를 두고 기관마다 어디서 갈리는지 본다</small></div></div>
+        <div class="node step"><div><b>정리 카드</b><small>핵심 수치와 그게 원문 몇 쪽에 있는지 본다</small></div></div>
+        <div class="node step"><div><b>원문 열기</b><small>처음부터가 아니라 표시된 쪽부터 읽는다</small></div></div>
+        <div class="node step"><div><b>근거 대며 판단 말하기</b><small>원문에서 확인한 근거로 말해 본다</small></div></div>
+      </div>
+    </div>
+    </div>
+    <div class="legend"><span class="lp">이번에 따라간 길</span><span>나눠만 두고 이번엔 다루지 않은 길</span></div>
+  </div>
+</section>
+
+<section class="band sec" id="scene" aria-labelledby="h-scene">
+  <div class="wrap">
+    <div class="eyebrow">처음 생각과 실제 장면</div>
+    <h2 id="h-scene">막힌 곳은 생각했던 곳과 달랐다</h2>
+    <p class="point">머리로 적어 본 문제와 최근에 실제로 겪은 일을 나란히 놓아 보니, 막힌 곳이 달랐다. 그래서 트리의 1번이 아니라 2번을 골랐다.</p>
+    <div class="two">
+      <div class="card was">
+        <div class="k">처음 생각</div>
+        <p>국책연구기관이 발간한 양질의 보고서 하나하나를 읽으면 뉴스로만 세상을 보는 것보다 더 깊이 있게 이해할 수 있을 것 같은데, 연구기관을 하나하나 매번 찾아 들어가기가 번거롭다.</p>
+      </div>
+      <div class="card now">
+        <div class="k">실제 장면</div>
+        <p>한국은행 경제전망보고서, KDI 경제전망을 각각 들어가 봤지만, 양이 방대해서 어디부터 볼지 엄두가 나지 않기도 했고 끝까지 읽지도 못했다. 결국 앞부분 초록 정도로 학회 동료와 얘기를 나눴다.</p>
+        <p class="quote">"좀 더 스스로 근거가 떠오르면 좋겠다고 생각했다. 끝까지 읽었다면 보다 다양한 근거와 맥락으로 심층적인 대화를 이끌어낼 수 있었을 것이다."</p>
+      </div>
+    </div>
+    <div class="strip" aria-label="200쪽 보고서에서 읽은 곳과 원문 입구를 나타낸 그림">
+      <h3>200쪽짜리 보고서에서 실제로 읽은 곳</h3>
+      <div class="bar">
+        <span class="read"></span>
+        <span class="pin" style="left:4.5%"></span><span class="pin" style="left:14%"></span><span class="pin" style="left:31.5%"></span><span class="pin" style="left:55%"></span>
+      </div>
+      <div class="scale"><span>1쪽</span><span>100쪽</span><span>200쪽</span></div>
+      <div class="keys">
+        <span><i style="background:var(--brown)"></i>읽은 곳: 앞부분 초록</span>
+        <span><i style="background:var(--mag)"></i>원문 입구: 핵심 수치가 있는 쪽(위치는 예시)</span>
+      </div>
+      <p class="note">끝까지 다 읽는 게 목표는 아니다. 기자나 AI의 요약이 아니라 자기만의 사고력으로 세상을 보는 해상도를 높이고, 내년 경제가 어떨지 간접적이고 얕게나마 내다볼 실마리를 얻고 싶었다. 그래서 '필요한 쪽을 골라 읽기'를 성공으로 본다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="define" aria-labelledby="h-define">
+  <div class="wrap">
+    <div class="eyebrow">문제 정의</div>
+    <h2 id="h-define">누가, 언제, 무엇을 하려다 막히나</h2>
+    <p class="point">이 불편은 목적성이 있는 사람이 느낀다고 예상했다. 시사나 현상에 대해 본인만의 판단을 하려는 사람 가운데, 이번엔 금융논술·면접 준비생으로 좁혔다.</p>
+    <div class="def">
+      <div><div class="q">누가</div>본인만의 판단을 세우려는 금융논술·면접 준비생</div>
+      <div><div class="q">언제</div>시사·경제 이슈에 대해 근거를 대야 할 때</div>
+      <div><div class="q">무엇을 하려다</div>한국은행·KDI 보고서를 읽으려다</div>
+      <div class="last"><div class="q">어디서 막히나</div>수백 페이지에 이르는 분량이라 읽을 엄두가 안 나거나, 읽다가 끝까지 못 읽는다</div>
+    </div>
+    <p class="sentence">한국은행이나 KDI에서 보고서가 나오는 건 알지만, 많게는 수백 페이지에 이르는 분량 앞에서 어디부터 볼지 엄두가 안 나 아예 안 열거나 끝까지 못 읽는다. 그래서 앞부분 요약만 보고 넘어가게 되고, 스스로 근거를 들어 판단을 말하기가 어렵다.</p>
+  </div>
+</section>
+
+<section class="band sec" id="hypo" aria-labelledby="h-hypo">
+  <div class="wrap">
+    <div class="eyebrow">가설</div>
+    <h2 id="h-hypo">프로덕트보다 문제가 먼저다</h2>
+    <p class="point">프로덕트를 먼저 만들어 두면 기능 개선에서 끝날 수 있다. 만든 사람의 불편에서 출발한 사이트를 다른 사람도 정말 쓸지, 그 불편이 진짜 문제인지부터 확인하려고 가설을 세 층으로 나눴다.</p>
+    <div class="layers">
+      <div class="layer">
+        <div class="lv">층 1<small>출발점이 된 경험</small></div>
+        <div>내년 경제전망 보고서에 들어갔지만 양이 방대해 어디부터 볼지 엄두가 안 났고, 끝까지 읽지 못했다. 사이트가 이걸 줄여 주는지는 아직 확인하지 않았다. 수집기를 만들어 놓고 보니 고치고 싶은 게 더 많이 보여서, 자꾸 이것저것 기능만 손봤기 때문이다.</div>
+      </div>
+      <div class="layer">
+        <div class="lv">층 2<small>비슷한 불편을 겪는 사람이 있나</small></div>
+        <div>금융논술·면접 준비생도 보고서가 나오는 건 알지만, 읽을 엄두가 안 나 아예 안 열거나 읽다가 끝까지 못 읽을 것으로 예상한다.
+          <ul><li>보고서가 나오는 걸 아예 모르는 사람은 대상에서 뺀다.</li><li>"AI 요약이나 기사로 충분하다"고 하면 같은 불편이 아닌 걸로 본다.</li></ul></div>
+      </div>
+      <div class="layer l3">
+        <div class="lv">층 3<small>해결 가설: 사이트는 원문 입구</small></div>
+        <div><ul>
+          <li><b>3-1 행동.</b> 사이트 카드에서 '이 수치는 원문 몇 쪽'이라는 표시를 본 준비생은 보고서를 처음부터 읽지 않고, 표시된 쪽을 골라 원문을 연다.</li>
+          <li><b>3-2 결과.</b> 그렇게 원문을 연 사람은 평소보다 원문에서 확인한 근거(기관·수치)를 더 대며 판단을 말한다.</li>
+          <li><b>대립 가설.</b> 쪽 표시가 있어도 카드 요약만 읽고 원문은 안 연다. 그러면 사이트는 입구가 아니라 또 하나의 요약이 되고, '요약이 아니라 자기만의 사고력'이라는 처음 생각과 부딪힌다.</li>
+        </ul></div>
+      </div>
+    </div>
+    <div class="core">
+      <div class="k">핵심 가설</div>
+      <p>금융논술·면접 준비생에게 핵심 수치와 원문 쪽을 짚어 주는 입구를 주면, 보고서를 처음부터 읽지 않고 필요한 쪽만 골라 열어 원문 근거로 판단을 말할 것으로 예상한다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="criteria" aria-labelledby="h-criteria">
+  <div class="wrap">
+    <div class="eyebrow">판단 기준</div>
+    <h2 id="h-criteria">결과를 보기 전에 정해 둔 것</h2>
+    <p class="point">'쓸 사람이 너무 적다'는 결과가 나와도 그것 역시 결론이다. 그래서 기각 쪽을 넓게 잡았다.</p>
+    <div class="scroll">
+      <table class="stack">
+        <thead><tr><th>항목</th><th>기준</th><th>상태</th></tr></thead>
+        <tbody>
+          <tr><td data-l="항목">대상</td><td data-l="기준">한국은행·KDI에서 보고서가 나온다는 걸 아예 모르면 뺀다</td><td data-l="상태" class="ok">정함</td></tr>
+          <tr><td data-l="항목">같은 불편</td><td data-l="기준">보고서가 나오는 건 알지만 엄두가 안 나 안 열었거나, 열었다가 끝까지 못 읽었다<p class="after">결과를 보고 고침: 열었는데 필요한 부분을 못 찾았다</p></td><td data-l="상태" class="ok">고침</td></tr>
+          <tr><td data-l="항목">기각</td><td data-l="기준">AI 요약이나 기사로 충분하다고 한다. 같은 불편과 같이 나와도 기각으로 본다<p class="after">결과를 보고 더함: 보고서가 필요하면 AI한테 찾아 달라고 하겠다는 답도 기각</p></td><td data-l="상태" class="ok">더함</td></tr>
+          <tr><td data-l="항목">몇 명 중 몇 명</td><td data-l="기준">몇 명한테 물을 수 있을지 몰라 미뤘다<p class="after">결과 전에 못 정해서, 이번엔 맞다·틀리다를 판정하지 않는다</p></td><td data-l="상태" class="hold">유보</td></tr>
+          <tr><td data-l="항목">층 3 효과</td><td data-l="기준">사이트를 보고 원문을 직접 열었는지를 무엇으로 셀지</td><td data-l="상태" class="hold">유보</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="test" aria-labelledby="h-test">
+  <div class="wrap">
+    <div class="eyebrow">검증 방법</div>
+    <h2 id="h-test">메신저로 10분, 문제부터 묻고 사이트는 그다음에</h2>
+    <p class="point">문제정의가 꽤 뾰족해져서 사이트와 함께 묻기로 했다. 다만 사이트를 먼저 보여 주면 답이 화면 얘기로 흐르니까, 문제 문장을 먼저 보여 주고 비슷한 경험이 있는지부터 물었다. 사이트를 디테일하게 검증하지는 않았다.</p>
+    <div class="two">
+      <div class="msg">
+        <h3>참여자에게 보여 준 문제</h3>
+        <blockquote>"한국은행·KDI 같은 연구기관 보고서가 나온다는 건 알지만, 100~200쪽이라 어디부터 볼지 엄두가 안 나서 아예 안 열거나, 열었다가 끝까지 못 읽는 경우가 있다. 그래서 앞부분 요약 정도만 보고 넘어가게 되고, 내 근거로 판단을 말하기가 어렵다."</blockquote>
+        <p class="note">대상은 금융논술·면접 준비생. 메신저로 한 번에 보내 10분 안에 끝나게 했다.</p>
+      </div>
+      <div class="msg">
+        <h3>물어본 다섯 가지</h3>
+        <ol class="qs">
+          <li><span>사이트를 열기 전에, 비슷한 경험이 있는지</span><em>층 2</em></li>
+          <li><span>있다면, 이 사이트로 해결될 것 같은지</span><em>층 3</em></li>
+          <li><span>좋았던 점과 별로였던 점</span></li>
+          <li><span>개선 아이디어</span></li>
+          <li><span>앞으로 쓸 것 같은지, 아예 안 쓸 것 같은지</span></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="voice" aria-labelledby="h-voice">
+  <div class="wrap">
+    <div class="eyebrow">피드백</div>
+    <h2 id="h-voice">세 명 중 한 명이 같은 곳에서 막혔다</h2>
+    <p class="point">세 명 다 이전 라운드에서 사이트를 본 사람이다. 카드 첫 줄은 사이트를 열기 전에 받은 1번 답이다.</p>
+    <div class="voices">
+      <article class="voice">
+        <div class="who"><b>김OO (남)</b><span class="verdict na">해당 없음</span></div>
+        <p class="first">"연구기관 보고서를 직접 찾아보는 경우가 많지 않음"</p>
+        <dl>
+          <div><dt>좋았던 점</dt><dd>"주요 이슈 부분은 유용한 것 같음." 주제별 최근 흐름을 짧게 알려 줘서 읽기 편했다</dd></div>
+          <div><dt>별로였던 점</dt><dd>들어왔을 때 뭘 해야 할지 모르겠고, 머리글 설명이 정돈이 안 됐고, 정리자 노트 뒤로는 의도를 모르겠다</dd></div>
+          <div><dt>쓸지</dt><dd>"'주요 이슈'까지는 궁금… 그 밑으로는 안읽어도 괜찮겠다"</dd></div>
+        </dl>
+      </article>
+      <article class="voice">
+        <div class="who"><b>고OO</b><span class="verdict same">같은 불편</span></div>
+        <p class="first">"페이지 수가 너무 많아서 내가 필요한 부분만 추출하기 어려운 측면이 있었음"</p>
+        <dl>
+          <div><dt>좋았던 점</dt><dd>"요약을 해서 알려주니까 훨씬 읽기 좋았음"</dd></div>
+          <div><dt>별로였던 점</dt><dd>위 버튼을 누르면 아래로 쭉 내려가고, 새로 올라온 자료는 할 게 없다. 갈리는 지점에서 "판단까지 해줬으면 좋겠음"</dd></div>
+          <div><dt>쓸지</dt><dd>답 없음</dd></div>
+        </dl>
+      </article>
+      <article class="voice">
+        <div class="who"><b>김OO (여)</b><span class="verdict rej">기각</span></div>
+        <p class="first">"없어요"</p>
+        <dl>
+          <div><dt>좋았던 점</dt><dd>요약이 있고 "보고서로 연결이 되기 때문에" 접근성이 좋다. 낱말·주제 빈도도 좋았다</dd></div>
+          <div><dt>별로였던 점</dt><dd>자료가 많아 직관적으로 와닿지 않는다. 탭으로 나누면 좋겠다</dd></div>
+          <div><dt>쓸지</dt><dd>"쓸 일이 아직은 없지만", 보고서는 AI한테 찾아 달라고 할 것 같다. "주제 찾기나 시의성 있는 자료들 찾을 때 이걸 사용할수도?"</dd></div>
+        </dl>
+      </article>
+    </div>
+    <div class="common">
+      <h3>여러 명이 짚은 것</h3>
+      <ul>
+        <li><span class="dots" aria-label="3명 중 3명"><i class="on"></i><i class="on"></i><i class="on"></i></span><span>다들 요약을 좋게 봤다</span></li>
+        <li><span class="dots" aria-label="3명 중 3명"><i class="on"></i><i class="on"></i><i class="on"></i></span><span>페이지가 길어서 처음 들어왔을 때 뭘 해야 할지 바로 안 보인다</span></li>
+        <li><span class="dots" aria-label="3명 중 2명"><i class="on"></i><i class="on"></i><i></i></span><span>정리자 노트가 뭐 하는 곳인지 모르겠다</span></li>
+        <li><span class="dots" aria-label="3명 중 2명"><i class="on"></i><i class="on"></i><i></i></span><span>새로 올라온 자료는 많기만 하고 할 게 없다</span></li>
+        <li><span class="dots" aria-label="3명 중 3명"><i class="on"></i><i class="on"></i><i class="on"></i></span><span>2번(이 사이트로 해결될 것 같은지)엔 아무도 답하지 않았다</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="result" aria-labelledby="h-result">
+  <div class="wrap">
+    <div class="eyebrow">검증 결과</div>
+    <h2 id="h-result">불편은 확인했지만, 해결 가설은 아직 확인하지 못했다</h2>
+    <div class="res">
+      <div class="layer">
+        <div class="lv">층 2<small>비슷한 불편을 겪는 사람이 있나</small></div>
+        <div>
+          <div class="tally">
+            <div class="same"><span class="n">1</span><small>같은 불편: 열었는데 필요한 부분을 못 찾음</small></div>
+            <div><span class="n">1</span><small>기각: 보고서는 AI한테 찾아 달라고 하겠다</small></div>
+            <div><span class="n">1</span><small>해당 없음: 보고서를 직접 찾아보지 않음</small></div>
+          </div>
+          <ul>
+            <li><b>막힌 모양이 달랐다.</b> '끝까지 못 읽는다'가 아니라 '필요한 부분을 못 찾는다'였고, 이는 층 1의 '어디부터 볼지'와 같은 얘기다.</li>
+            <li><b>판정은 하지 않는다.</b> 몇 명이면 맞다고 볼지 미리 못 정했고, 세 명이 금융논술·면접 준비생인지도 확인하지 못했다.</li>
+            <li>나머지 두 명은 막히기 전 단계, 그러니까 보고서를 찾아보지 않거나 쓸 일이 없는 쪽이었다. 이번 결과의 중심에는 두지 않는다.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="layer l3">
+        <div class="lv">층 3<small>사이트는 원문 입구</small></div>
+        <div>
+          <div class="tagline">아직 확인하지 못했다. 답은 대립 가설 쪽으로 기울었다</div>
+          <ul>
+            <li><b>원문을 열었나.</b> 메신저라 볼 수 없었고, 2번엔 세 명 모두 답하지 않았다. 고OO는 갈리는 지점을 옮기면서 원문 쪽수("PDF p. 8")까지 적었지만, 그 쪽을 열었는지는 알 수 없다.</li>
+            <li><b>원문으로 가는 입구가 아니라, 요약을 읽는 곳으로 쓰였다.</b> 세 명 모두 요약을 좋게 봤다. '보고서로 연결돼서 좋다'고 한 사람은 정작 같은 불편이 없었다.</li>
+            <li><b>쓰겠다는 답은 없었다.</b> 쓸 수도 있다고 한 건 원문 읽기가 아니라 주제 찾기였다.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="layer">
+        <div class="lv">방향<small>판단은 읽는 사람 몫</small></div>
+        <div>같은 불편을 겪은 사람은 "판단까지 해줬으면 좋겠음"이라고 했다. 불편은 같아도 바라는 건 달랐다. 그래도 이 프로젝트가 붙잡을 건 <b>자기만의 사고력</b>이다. 사이트는 기관마다 어디서 갈리는지까지만 보여 주고, 판단은 읽는 사람 몫으로 남긴다.</div>
+      </div>
+      <div class="layer">
+        <div class="lv">아쉬운 점<small>검증 방식</small></div>
+        <div><ul>
+          <li>문제부터 물었는데도 사이트를 같이 보여 주니 답이 다시 화면 얘기로 흘렀다.</li>
+          <li>세 명 다 이전 참여자라 "저번보다"처럼 비교하는 말이 섞였다.</li>
+          <li>금융논술·면접을 준비하는지 묻지 않아서, 대상이 맞는지 알 수 없었다.</li>
+        </ul></div>
+      </div>
+    </div>
+    <div class="change" aria-label="가장 크게 달라진 판단">
+      <div class="card was"><div class="k">결과 전, 처음 세운 불편</div><p>수백 페이지 분량 앞에서 엄두가 안 나 안 열거나 끝까지 못 읽는다</p></div>
+      <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h15m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="card now"><div class="k">결과 후, 고쳐 쓴 불편</div><p>보고서를 열어도 필요한 부분을 못 찾는다</p><p class="quote">"페이지 수가 너무 많아서 내가 필요한 부분만 추출하기 어려운 측면이 있었음" (고OO)</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="next" aria-labelledby="h-next">
+  <div class="wrap">
+    <div class="eyebrow">넥스트 스텝</div>
+    <h2 id="h-next">기능은 고치고, 준비생의 리얼 보이스는 더 모은다</h2>
+    <p class="point">이번엔 금융논술·면접 준비생의 답이 충분히 모이지 않았다. 그들의 리얼 보이스를 더 모으면 가설을 더 깊이 검증할 수 있다고 예상한다.</p>
+    <ol class="plan">
+      <li><h3>기능상 지적된 내용 개선</h3><p>여러 명이 짚은 것부터 고친다.</p>
+        <ul><li>처음 들어왔을 때 뭘 할지 바로 보이게</li><li>정리자 노트가 뭐 하는 곳인지 알 수 있게</li><li>새로 올라온 자료는 줄이거나 쓸모를 분명하게</li></ul></li>
+      <li><h3>준비생 리얼 보이스 수집</h3><p>금융논술·면접을 준비하는지부터 묻는다.</p>
+        <ul><li>필요한 부분을 못 찾는 불편을 실제로 겪는지</li><li>판단을 대신 받고 싶은지, 스스로 판단할 실마리를 원하는지</li></ul></li>
+      <li><h3>유저 테스트 더 확보</h3><p>이전 참여자가 아닌 사람까지 넓힌다.</p>
+        <ul><li>몇 명이면 맞다고 볼지는 결과 보기 전에 정한다</li></ul></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band sec" id="product" aria-labelledby="h-product">
+  <div class="wrap">
+    <div class="eyebrow">프로덕트</div>
+    <h2 id="h-product">사이트에서 직접 열어 보기</h2>
+    <div class="prod">
+      <a class="btn main" href="https://windwave51.github.io/kr-research-briefing/" target="_blank" rel="noopener"><span>국내 연구기관 리포트 브리핑 열기<small>windwave51.github.io/<wbr>kr-research-briefing</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <div class="subbtns">
+        <a class="btn sub" href="https://windwave51.github.io/kr-research-briefing/#topic" target="_blank" rel="noopener"><span>주제 찾기<small>요즘 많이 나온 낱말</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="btn sub" href="https://windwave51.github.io/kr-research-briefing/#issues" target="_blank" rel="noopener"><span>주요 이슈<small>이슈 한 장</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="btn sub" href="https://windwave51.github.io/kr-research-briefing/#all" target="_blank" rel="noopener"><span>자료 찾기<small>원문 대조 카드</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="eod" id="eod" aria-label="끝">
+  <p>E.O.D</p>
+</section>
+
+</body>
+</html>
