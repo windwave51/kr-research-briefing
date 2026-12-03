@@ -1,7 +1,87 @@
 {
- "updated_at": "2026-11-30T09:11:10+00:00",
+ "updated_at": "2026-12-03T14:08:32+00:00",
  "window_since": "2026-11-03",
  "items": [
+  {
+   "institution": "국회예산정책처 (NABO)",
+   "publication": "NABO Focus",
+   "title": "[NABO Focus 제183호] 반도체 중소·중견기업이 원하는 정부 지원은 무엇인가?",
+   "published": "2026-12-03",
+   "url": "https://www.nabo.go.kr/ko/periodical/focusView.do?idx=9578&key=2507040015",
+   "first_seen": "2026-12-03T14:08:28+00:00"
+  },
+  {
+   "institution": "한국은행 (BOK)",
+   "publication": "BOK 이슈노트",
+   "title": "[제2026-33호] 우리 경제의 잠재성장률 재추정",
+   "published": "2026-12-02",
+   "url": "https://www.bok.or.kr/portal/bbs/P0002353/view.do?nttId=11067301&menuNo=200433",
+   "first_seen": "2026-12-03T14:08:01+00:00"
+  },
+  {
+   "institution": "세종연구소",
+   "publication": "세종포커스",
+   "title": "[세종포커스] 미국의 중간선거와 미중 경쟁: 분열과 딜레마",
+   "published": "2026-12-01",
+   "url": "https://www.sejong.org/web/boad/1/egoread.php?bd=1&seq=13302",
+   "first_seen": "2026-12-03T14:08:11+00:00"
+  },
+  {
+   "institution": "자본시장연구원 (KCMI)",
+   "publication": "자본시장포커스",
+   "title": "국내 상장기업 사외이사 경력 특징과 전문성 공시",
+   "published": "2026-11-30",
+   "url": "https://www.kcmi.re.kr/publications/pub_detail_view?syear=2026&zcd=002001016&zno=1950&cno=6895",
+   "first_seen": "2026-12-03T14:08:40+00:00"
+  },
+  {
+   "institution": "자본시장연구원 (KCMI)",
+   "publication": "자본시장포커스",
+   "title": "임베디드 금융(Embedded Finance) 국내 규제 현황",
+   "published": "2026-11-30",
+   "url": "https://www.kcmi.re.kr/publications/pub_detail_view?syear=2026&zcd=002001016&zno=1950&cno=6896",
+   "first_seen": "2026-12-03T14:08:38+00:00"
+  },
+  {
+   "institution": "에너지경제연구원 (KEEI)",
+   "publication": "세계 에너지시장 인사이트",
+   "title": "미국 정책단체 Project 2029, 차기 대선 정책으로 ‘전력망 시장 개방’ 발표",
+   "published": "2026-11-30",
+   "url": "https://www.keei.re.kr/board.es?mid=a10103020000&bid=0014&act=view&list_no=128659",
+   "first_seen": "2026-12-03T14:08:32+00:00"
+  },
+  {
+   "institution": "에너지경제연구원 (KEEI)",
+   "publication": "세계 에너지시장 인사이트",
+   "title": "캐나다 앨버타주, 오일샌드 투자 확대 위해 로열티 감면제도 도입 계획 발표",
+   "published": "2026-11-30",
+   "url": "https://www.keei.re.kr/board.es?mid=a10103020000&bid=0014&act=view&list_no=128658",
+   "first_seen": "2026-12-03T14:08:32+00:00"
+  },
+  {
+   "institution": "에너지경제연구원 (KEEI)",
+   "publication": "세계 에너지시장 인사이트",
+   "title": "COP31, 화석연료 전환 관련 국가 간 이견으로 최종 포괄합의문 채택 실패",
+   "published": "2026-11-30",
+   "url": "https://www.keei.re.kr/board.es?mid=a10103020000&bid=0014&act=view&list_no=128657",
+   "first_seen": "2026-12-03T14:08:32+00:00"
+  },
+  {
+   "institution": "에너지경제연구원 (KEEI)",
+   "publication": "세계 에너지시장 인사이트",
+   "title": "EU, 재생에너지 및 전력망 사업 인허가 절차 간소화 잠정 합의",
+   "published": "2026-11-30",
+   "url": "https://www.keei.re.kr/board.es?mid=a10103020000&bid=0014&act=view&list_no=128656",
+   "first_seen": "2026-12-03T14:08:32+00:00"
+  },
+  {
+   "institution": "에너지경제연구원 (KEEI)",
+   "publication": "세계 에너지시장 인사이트",
+   "title": "EU, 화석연료 수입 관련 메탄 배출 규제 2년 연기 잠정 합의",
+   "published": "2026-11-30",
+   "url": "https://www.keei.re.kr/board.es?mid=a10103020000&bid=0014&act=view&list_no=128655",
+   "first_seen": "2026-12-03T14:08:32+00:00"
+  },
   {
    "institution": "에너지경제연구원 (KEEI)",
    "publication": "세계 에너지시장 인사이트",
@@ -38,37 +118,37 @@
  "institutions": [
   {
    "institution": "한국개발연구원 (KDI)",
-   "checked_at": "2026-11-30T09:10:29+00:00",
+   "checked_at": "2026-12-03T14:07:47+00:00",
    "problems": []
   },
   {
    "institution": "한국은행 (BOK)",
-   "checked_at": "2026-11-30T09:10:38+00:00",
+   "checked_at": "2026-12-03T14:07:56+00:00",
    "problems": []
   },
   {
    "institution": "세종연구소",
-   "checked_at": "2026-11-30T09:10:45+00:00",
+   "checked_at": "2026-12-03T14:08:06+00:00",
    "problems": []
   },
   {
    "institution": "통일연구원 (KINU)",
-   "checked_at": "2026-11-30T09:10:57+00:00",
+   "checked_at": "2026-12-03T14:08:17+00:00",
    "problems": []
   },
   {
    "institution": "국회예산정책처 (NABO)",
-   "checked_at": "2026-11-30T09:11:04+00:00",
+   "checked_at": "2026-12-03T14:08:26+00:00",
    "problems": []
   },
   {
    "institution": "에너지경제연구원 (KEEI)",
-   "checked_at": "2026-11-30T09:11:06+00:00",
+   "checked_at": "2026-12-03T14:08:28+00:00",
    "problems": []
   },
   {
    "institution": "자본시장연구원 (KCMI)",
-   "checked_at": "2026-11-30T09:11:10+00:00",
+   "checked_at": "2026-12-03T14:08:32+00:00",
    "problems": []
   }
  ]
